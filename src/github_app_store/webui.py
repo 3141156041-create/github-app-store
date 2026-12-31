@@ -21,7 +21,7 @@ from pathlib import Path
 from .catalog_data import CATALOG
 from .store_html import HTML
 
-TITLE = "GitHub App Store"
+TITLE = "GitHub Software Store"
 
 
 def render_html(desktop=False):
@@ -152,7 +152,7 @@ def self_test():
         url = f"http://127.0.0.1:{srv.server_address[1]}/"
         with urllib.request.urlopen(url, timeout=10) as resp:
             body = resp.read().decode("utf-8")
-        assert resp.status == 200 and "GitHub App Store" in body
+        assert resp.status == 200 and "GitHub Software Store" in body
     finally:
         srv.shutdown()
         srv.server_close()

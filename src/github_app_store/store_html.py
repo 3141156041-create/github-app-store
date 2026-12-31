@@ -1,4 +1,4 @@
-"""Clean Mac App Store style store page (single-file HTML template).
+"""Clean Clean minimal store page (single-file HTML template).
 
 White, quiet, lots of whitespace: light sidebar, hairline separators,
 rounded app icons and pill "Get" buttons. No flashy effects.
@@ -10,7 +10,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub App Store</title>
+<title>GitHub Software Store</title>
 <style>
 :root{
   --bg:#fff; --side:#f5f5f7; --text:#1d1d1f; --sub:#86868b; --line:#e8e8ed;
@@ -23,7 +23,7 @@ HTML = r"""<!DOCTYPE html>
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
+body{font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;
   background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;font-size:14px}
 button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 a{color:var(--link);text-decoration:none}

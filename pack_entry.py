@@ -17,7 +17,7 @@ import traceback
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 
-APP_NAME = "GitHub 应用商店"
+APP_NAME = "GitHub 软件商店"
 LOG_NAME = "github-app-store.log"
 ONLINE_URL = "https://3141156041-create.github.io/github-app-store/"
 

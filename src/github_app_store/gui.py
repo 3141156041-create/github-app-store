@@ -1,4 +1,4 @@
-"""GitHub 应用商店 图形界面：深色科技风 + 玻璃拟态商店窗口。
+"""GitHub 软件商店 图形界面：深色科技风 + 玻璃拟态商店窗口。
 
 双击 exe 打开窗口；带参数运行时仍走命令行（见 pack_entry.py）。
 视觉：深空蓝底、玻璃卡片（多层阴影/高光边）、渐变图标与榜单横幅、
@@ -18,7 +18,7 @@ from pathlib import Path
 
 from .cli import main as _cli_main
 
-TITLE = 'GitHub 应用商店'
+TITLE = 'GitHub 软件商店'
 SUBTITLE = '搜全 GitHub 软件、看榜单与代码、一键下载适合本机系统的最新版；我们的 9 个软件置顶。下载到 Downloads 文件夹。'
 FIELDS = [{'key': 'query', 'label': '搜索关键词', 'hint': '如 yt-dlp、ai chat'}, {'key': 'app', 'label': '软件名 / owner/repo', 'default': 'agent-guard', 'hint': '置顶软件名或 owner/repo'}, {'key': 'chart', 'label': '榜单', 'kind': 'combo', 'choices': ['top', 'ai', 'security', 'productivity', 'system', 'dev', 'game', 'media', 'rising'], 'default': 'top'}, {'key': 'code_path', 'label': '代码路径（可空）', 'hint': '如 README.md、src'}]
 ACTIONS = [('pinned', '📌 我们的软件', False), ('charts', '🏆 榜单列表', False), ('chart', '看榜单', False), ('search', '🔍 搜索全 GitHub', False), ('show', '软件详情', False), ('code', '看代码', False), ('download', '⬇️ 一键下载最新版', True), ('online', '🌐 打开在线商店', False)]  # (id, 按钮文字, 是否需确认)
@@ -120,7 +120,7 @@ BANNERS = {
     "productivity": ("#7c2d12", "#a16207", "PRODUCTIVITY · 效率生活",
                      "效率生活", "第二大脑与防骗助手，日常小事快人一步"),
     "system": ("#1e293b", "#155e75", "SYSTEM · 系统工具",
-               "系统工具", "黑苹果适配、硬件检测——折腾之前先摸清底细"),
+               "系统工具", "兼容适配、硬件检测——折腾之前先摸清底细"),
     "search": ("#0c4a6e", "#4c1d95", "SEARCH · 全 GitHub",
                "搜索结果", "点卡片看详情与代码 · 点「获取」下载适合本机系统的最新版"),
 }
@@ -332,7 +332,7 @@ class App:
         self.tk, self.ttk, self.messagebox = tk, ttk, messagebox
         self.root = root
         families = set(tkfont.families(root))
-        self.font = next((f for f in ("Microsoft YaHei UI", "PingFang SC",
+        self.font = next((f for f in ("Microsoft YaHei UI", 
                                       "Noto Sans CJK SC", "Segoe UI",
                                       "DejaVu Sans") if f in families), "")
         root.title(TITLE)

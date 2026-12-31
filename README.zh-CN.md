@@ -1,4 +1,4 @@
-# github-app-store（GitHub 软件应用商店）
+# github-app-store（GitHub 软件商店）
 
 > 🖥️ **图形窗口版**：下载 Releases 的 `github-app-store-windows.exe` 后**双击即打开窗口**，填好点按钮就能用，无需命令行；带参数运行仍是原命令行。源码双击 `start-windows.bat` / `start-mac.command` 也打开窗口。
 
@@ -6,11 +6,11 @@
 
 ## 📥 下载直接使用
 
-- **免安装**：Releases 下载 `github-app-store-windows.exe` / `-macos` / `-linux` 双击即用；双击打开 Mac App Store 式干净商店窗口；或用浏览器打开单文件 **`index.html`**（也可 GitHub Pages 部署 `docs/`）。
+- **免安装**：Releases 下载 `github-app-store-windows.exe` / `-macos` / `-linux` 双击即用；双击打开 简约式干净商店窗口；或用浏览器打开单文件 **`index.html`**（也可 GitHub Pages 部署 `docs/`）。
 - **源码一键启动**（Python 3.10+）：双击 `start-windows.bat` / `start-mac.command`，或 `./start-linux.sh`，自动打开商店。
 - 打包说明见 [PACKAGING.md](PACKAGING.md)。
 
-**全 GitHub 软件应用商店**：我们 9 个开源软件**置顶**，下方**探索全 GitHub**——GitHub API 搜索收录所有公开软件（支持 `topic:ai language:python stars:>1000` 搜索语法）、**分类榜单**（热门总榜/AI/安全/效率/系统命令行/开发工具/游戏/影音/近30天新星）、按星标/Fork/更新排序、加载更多；任意软件都能看详情、**页内看代码**（GitHub API 文件浏览）、按 Windows/macOS/Linux **一键下载**最新 Release 对应安装包（智能匹配 exe/msi、dmg/pkg、AppImage/deb/rpm 等，跳过校验文件；无匹配包打开全部版本页，无 Release 下载源码 ZIP）。搜索结果缓存 10 分钟省 API 额度；未登录 GitHub 搜索约 10 次/分钟，限流会明确提示。**10 大语言**切换（阿拉伯文 RTL）。
+**全 GitHub 软件商店**：我们 9 个开源软件**置顶**，下方**探索全 GitHub**——GitHub API 搜索收录所有公开软件（支持 `topic:ai language:python stars:>1000` 搜索语法）、**分类榜单**（热门总榜/AI/安全/效率/系统命令行/开发工具/游戏/影音/近30天新星）、按星标/Fork/更新排序、加载更多；任意软件都能看详情、**页内看代码**（GitHub API 文件浏览）、按 Windows/macOS/Linux **一键下载**最新 Release 对应安装包（智能匹配 exe/msi、dmg/pkg、AppImage/deb/rpm 等，跳过校验文件；无匹配包打开全部版本页，无 Release 下载源码 ZIP）。搜索结果缓存 10 分钟省 API 额度；未登录 GitHub 搜索约 10 次/分钟，限流会明确提示。**10 大语言**切换（阿拉伯文 RTL）。
 
 ## 9 个软件
 
@@ -22,7 +22,7 @@
 - **local-llm-helper** — 一键部署本地大模型：按配置推荐25个模型 / One-click local LLM: 25 models matched to your hardware · [repo](https://github.com/3141156041-create/local-llm-helper) · [releases](https://github.com/3141156041-create/local-llm-helper/releases)
 - **memory-vault** — 本地第二大脑：笔记导入、检索、带出处问答 / Local second brain: import notes, search, cited Q&A · [repo](https://github.com/3141156041-create/memory-vault) · [releases](https://github.com/3141156041-create/memory-vault/releases)
 - **ai-anti-scam** — AI防骗助手：识别换脸语音诈骗，帮爸妈先停核实 / Anti-scam: spot face/voice-clone scams, help parents verify · [repo](https://github.com/3141156041-create/ai-anti-scam) · [releases](https://github.com/3141156041-create/ai-anti-scam/releases)
-- **hackintosh-helper** — 一键黑苹果适配：硬件检测、兼容判断、安装向导 / Hackintosh helper: hardware check, compatibility, install wizard · [repo](https://github.com/3141156041-create/hackintosh-helper) · [releases](https://github.com/3141156041-create/hackintosh-helper/releases)
+- **hackintosh-helper** — 一键兼容适配：硬件检测、兼容判断、安装向导 / Hackintosh helper: hardware check, compatibility, install wizard · [repo](https://github.com/3141156041-create/hackintosh-helper) · [releases](https://github.com/3141156041-create/hackintosh-helper/releases)
 
 ## 本地命令
 

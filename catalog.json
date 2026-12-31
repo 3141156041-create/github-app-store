@@ -14,7 +14,7 @@
  ],
  "ui": {
   "zh-CN": {
-   "title": "GitHub 软件应用商店",
+   "title": "GitHub 软件商店",
    "sub": "全 GitHub 软件 · 搜索收录 · 分类榜单 · 看代码 · 一键下载 · 我们 9 个置顶",
    "search": "筛选置顶 9 个…",
    "all": "全部",
@@ -74,7 +74,7 @@
    "searchHint": "支持 GitHub 搜索语法：topic:ai language:python stars:>1000"
   },
   "en": {
-   "title": "GitHub App Store",
+   "title": "GitHub Software Store",
    "sub": "All of GitHub · search · charts · source code · one-click download · our 9 pinned",
    "search": "Filter the pinned 9…",
    "all": "All",
@@ -134,7 +134,7 @@
    "searchHint": "GitHub search syntax works: topic:ai language:python stars:>1000"
   },
   "ja": {
-   "title": "GitHub アプリストア",
+   "title": "GitHub ソフトウェアストア",
    "sub": "GitHub全体 · 検索 · ランキング · コード · ワンクリックDL · 自作9本を固定",
    "search": "アプリ検索…",
    "all": "すべて",
@@ -194,7 +194,7 @@
    "searchHint": "GitHub検索構文対応: topic:ai language:python stars:>1000"
   },
   "ko": {
-   "title": "GitHub 앱 스토어",
+   "title": "GitHub 소프트웨어 스토어",
    "sub": "GitHub 전체 · 검색 · 차트 · 코드 · 원클릭 다운로드 · 우리 9개 고정",
    "search": "앱 검색…",
    "all": "전체",
@@ -374,7 +374,7 @@
    "searchHint": "Syntaxe GitHub : topic:ai language:python stars:>1000"
   },
   "de": {
-   "title": "GitHub App Store",
+   "title": "GitHub Software Store",
    "sub": "Ganz GitHub · Suche · Charts · Code · Ein-Klick-Download · unsere 9 angeheftet",
    "search": "Apps suchen…",
    "all": "Alle",
@@ -893,7 +893,7 @@
    "color": "#64748b",
    "glyph": "HH",
    "tag": [
-    "一键黑苹果适配：硬件检测、兼容判断、安装向导",
+    "一键兼容适配：硬件检测、兼容判断、安装向导",
     "Hackintosh helper: hardware check, compatibility, install wizard",
     "Hackintosh支援：ハード検出・互換判定・導入ガイド",
     "해킨토시 도우미: 하드웨어·호환성·설치 가이드",
@@ -904,8 +904,8 @@
     "Помощник Hackintosh: железо, совместимость, установка",
     "مساعد هاكنتوش: العتاد والتوافق والتثبيت"
    ],
-   "desc_zh": "检测或手填 CPU/GPU/网卡，给兼容结论与最适配 macOS 版本，OpenCore 官方 macrecovery 从 Apple 服务器下载恢复镜像，USB 启动盘与 EFI 配置建议。不打包分发 macOS 镜像。",
-   "desc_en": "Detect or enter CPU/GPU/network, get a compatibility verdict and best-fit macOS, download the recovery image from Apple via OpenCore macrecovery, plus USB and EFI guidance. No macOS image redistribution.",
+   "desc_zh": "检测或手填 CPU/GPU/网卡，给兼容结论与最适配 macOS 版本，OpenCore 官方 macrecovery 从官方服务器下载恢复镜像，USB 启动盘与 EFI 配置建议。不打包分发 macOS 镜像。",
+   "desc_en": "Detect or enter CPU/GPU/network, get a compatibility verdict and best-fit macOS, download the recovery image from the official server via OpenCore macrecovery, plus USB and EFI guidance. No macOS image redistribution.",
    "feat_zh": [
     "避坑判断先行",
     "官方恢复镜像下载",
