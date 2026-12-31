@@ -17,3 +17,20 @@
 - 若双击闪退：先确认下的是最新版（旧命令行版双击会打印帮助后立刻退出，看起来像闪退）；新版异常会弹窗并在 exe 同目录写 `github-app-store.log`，同时打开在线商店兜底。
 - 打包流水线发布前自动跑 `--self-test` 真创建窗口，失败不发布。
 - 商店自身在线更新：窗口打开时自动查本仓库 GitHub Releases，商店自身（不是商店里的软件）有新版时横幅提示、一键下载对应系统包（`github-app-store-windows.exe` / `-macos.zip` / `-linux`）到「下载」文件夹，不静默替换正在运行的程序；侧边栏「检查商店自身更新」可手动检查，离线不影响打开。命令行 `github-app-store update`（`--check` 只检查）。Windows 打包带 `--windowed --icon assets/icon.ico`；侧边栏品牌区嵌入新图标。
+
+## 代码保护（混淆 / 加密打包 / 签名校验）
+
+发布包（Releases 的 exe 等）不含源码：CI 打包前运行
+`python tools/protect_build.py build`，把业务代码去注释/文档字符串、
+字节码优化编译、抹除源码路径与行号后逐模块加密（随机 nonce、
+encrypt-then-MAC），生成带 HMAC 签名的 `payload.bin` + `manifest.json`，
+PyInstaller 以 `--exclude-module` 排除源码包、只把加密载荷打进发布包。
+启动时 `protected_loader.py` 先校验签名与每模块哈希，通过才在内存中
+解密加载；载荷被篡改会拒绝启动并写日志。本地验证：
+`python tools/protect_build.py build && python tools/protect_build.py verify`。
+
+边界（说实话）：这是提高逆向门槛的保护，不是 DRM——密钥随程序分发，
+有决心的逆向者仍可提取；源码仓库本身公开（MIT），保护对象是发布包
+不被直接解包抄走、以及防篡改冒充。更强一层是操作系统代码签名
+（Windows Authenticode / macOS 公证），需要购买开发者证书后在 CI
+配置签名密钥启用；未配置前发布包附 `.sha256` 校验文件供核对真伪。
