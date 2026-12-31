@@ -13,20 +13,37 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.parse
 import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from . import __version__, updates
 from .catalog_data import CATALOG
 from .store_html import HTML
 
 TITLE = "GitHub Software Store"
+# Same glyph as assets/icon.svg, flattened to a solid fill for the
+# clean UI (no gradient / glass / glow anywhere in the window).
+_ICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">'
+    '<rect width="1024" height="1024" rx="232" fill="#2b3448"/>'
+    '<g stroke="none"><rect x="300" y="300" width="176" height="176" '
+    'rx="52" fill="#fff"/><rect x="548" y="300" width="176" height="176" '
+    'rx="52" fill="#fff"/><rect x="300" y="548" width="176" height="176" '
+    'rx="52" fill="#fff"/><rect x="548" y="548" width="176" height="176" '
+    'rx="52" fill="#5b8def"/></g></svg>'
+)
 
 
 def render_html(desktop=False):
     catalog = json.dumps(CATALOG, ensure_ascii=False).replace("</", "<\\/")
     return (HTML.replace("__CATALOG_JSON__", catalog)
+                .replace("__ICON_SVG__", _ICON_SVG)
+                .replace("__ICON_URI__",
+                         urllib.parse.quote(_ICON_SVG, safe=""))
+                .replace("__VERSION__", __version__)
                 .replace("__DESKTOP__", "true" if desktop else "false"))
 
 
@@ -57,6 +74,39 @@ def make_server(port=0):
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(body)
+
+        def _send_json(self, payload, status=200):
+            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_POST(self):
+            # Store self-update only (not downloads of apps in the store).
+            self.server.last_ping = time.time()
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                if length:
+                    self.rfile.read(length)
+            except Exception:
+                pass
+            if self.path == "/api/check-update":
+                return self._send_json(updates.check_software_update())
+            if self.path == "/api/download-update":
+                info = updates.check_software_update()
+                if not info["asset"]:
+                    return self._send_json({"error": "no asset"}, 400)
+                try:
+                    path = updates.download_update(info["asset"])
+                except Exception as exc:
+                    return self._send_json({"error": str(exc)}, 500)
+                updates.open_path(os.path.dirname(path))
+                return self._send_json({"ok": True, "path": path,
+                                        "latest": info["latest"]})
+            return self._send_json({"error": "not found"}, 404)
 
         def log_message(self, *args):
             pass
@@ -143,7 +193,8 @@ def self_test():
     html = render_html(desktop=True)
     for token in ("search/repositories", "chartQuery", "data-chart", "loadMore",
                   "pinned", "pickAsset", "assetScore", "gas-search:",
-                  "agent-skill-auditor", "hackintosh-helper"):
+                  "agent-skill-auditor", "hackintosh-helper",
+                  "checkStoreUpdate", "/api/check-update", "bicon"):
         assert token in html, token
     srv = make_server()
     thread = threading.Thread(target=srv.serve_forever, daemon=True)

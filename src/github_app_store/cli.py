@@ -224,6 +224,33 @@ def index_html_path():
         if p.exists(): return p
     return None
 
+def cmd_update(args):
+    """Store self-update (not an app in the store): check Releases,
+    download this system's package unless --check."""
+    from . import updates
+    zh = args.lang == "zh-CN"
+    info = updates.check_software_update()
+    if info["error"]:
+        print(("商店更新检查失败（可能离线）: " if zh else
+               "Store update check failed (offline?): ") + info["error"],
+              file=sys.stderr)
+        return 1
+    if not info["update"]:
+        print(("商店已是最新版（%s）。" if zh else
+               "The store is up to date (%s).") % info["current"])
+        return 0
+    print(("商店自身有新版 %s（当前 %s）。" if zh else
+           "A new version of the store itself is available: %s (you have %s).")
+          % (info["latest"], info["current"]))
+    if args.check:
+        print(info["url"]); return 0
+    if not info["asset"]:
+        print(info["url"], file=sys.stderr); return 1
+    path = updates.download_update(info["asset"])
+    print(("已下载到 %s，运行它即可替换当前商店。" if zh else
+           "Downloaded to %s — run it to replace this store.") % path)
+    return 0
+
 def cmd_serve(args):
     import functools, http.server, socketserver
     p = index_html_path()
@@ -264,11 +291,13 @@ def main(argv=None):
     p = sub.add_parser("serve"); p.add_argument("--port", type=int, default=8765)
     p.add_argument("--no-open", action="store_true")
     p = sub.add_parser("open"); p.add_argument("--no-open", action="store_true")
+    p = sub.add_parser("update", help="check/download a newer store itself")
+    p.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     args.lang = normalize_lang(args.lang)
     fn = {"list": cmd_list, "charts": cmd_charts, "search": cmd_search, "show": cmd_show,
           "code": cmd_code, "download": cmd_download,
-          "serve": cmd_serve, "open": cmd_open}.get(args.cmd)
+          "serve": cmd_serve, "open": cmd_open, "update": cmd_update}.get(args.cmd)
     if not fn: ap.print_help(); return 0
     return fn(args)
 

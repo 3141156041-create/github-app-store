@@ -10,7 +10,7 @@
 - **Source one-click** (Python 3.10+): `start-windows.bat` / `start-mac.command` / `./start-linux.sh` — opens the store.
 - Packaging notes: [PACKAGING.md](PACKAGING.md)
 
-**An app store for all of GitHub**: our 9 open-source tools are **pinned** on top, and below them **Explore all GitHub** searches every public repo via the GitHub API (full search syntax: `topic:ai language:python stars:>1000`), with **category charts** (Top / AI / Security / Productivity / System-CLI / Dev tools / Games / Media / Rising-30d), sort by stars/forks/updated and load-more. Any app: details, **read source in-page** (GitHub API file browser), **one-click download** of the latest Release installer for Windows/macOS/Linux (smart asset matching for exe/msi, dmg/pkg, AppImage/deb/rpm, skipping checksums; no matching asset opens all releases, no release falls back to source ZIP). Search results are cached 10 minutes; unauthenticated GitHub search is ~10 req/min and rate limits are reported clearly. **10 languages** (中文/English/日本語/한국어/Español/Français/Deutsch/Português/Русский/العربية, RTL for Arabic).
+**An app store for all of GitHub**: our 9 open-source tools are **pinned** on top, and below them **Explore all GitHub** searches every public repo via the GitHub API (full search syntax: `topic:ai language:python stars:>1000`), with **category charts** (Top / AI / Security / Productivity / System-CLI / Dev tools / Games / Media / Rising-30d), sort by stars/forks/updated and load-more. Any app: details, **read source in-page** (GitHub API file browser), **one-click download** of the latest Release installer for Windows/macOS/Linux (smart asset matching for exe/msi, dmg/pkg, AppImage/deb/rpm, skipping checksums; no matching asset opens all releases, no release falls back to source ZIP). Search results are cached 10 minutes; unauthenticated GitHub search is ~10 req/min and rate limits are reported clearly. **10 languages** (中文/English/日本語/한국어/Español/Français/Deutsch/Português/Русский/العربية, RTL for Arabic). **Store self-update**: the window checks this repo's GitHub Releases on open — if a newer version of the store itself (not an app in the store) exists, a banner offers one-click download of your system's package; the sidebar button re-checks manually, and being offline never blocks opening. CLI: `github-app-store update` (`--check` = check only).
 
 ## The 9 apps
 
@@ -38,6 +38,7 @@ github-app-store download agent-guard            # auto-detect OS, latest Releas
 github-app-store download ai-wallet-guard --os windows --dry-run
 github-app-store serve --port 8765              # local web store
 github-app-store open                           # open index.html
+github-app-store update                         # update the store itself (--check = check only)
 python -m github_app_store --lang ja list       # without installing
 ```
 

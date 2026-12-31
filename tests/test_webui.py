@@ -4,11 +4,12 @@ import sys
 import threading
 import unittest
 import urllib.request
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
-from github_app_store import webui  # noqa: E402
+from github_app_store import cli, updates, webui  # noqa: E402
 
 
 class WebuiTest(unittest.TestCase):
@@ -45,6 +46,114 @@ class WebuiTest(unittest.TestCase):
 
     def test_self_test(self):
         self.assertEqual(webui.self_test(), 0)
+
+    def test_sidebar_icon_and_store_self_update_ui(self):
+        html = webui.render_html(desktop=True)
+        for token in ("bicon", "updsw", "checkStoreUpdate",
+                      "storeNewVersion", "downloadStoreUpdate",
+                      "/api/check-update", "/api/download-update",
+                      "3141156041-create/github-app-store"):
+            self.assertIn(token, html)
+        # wording must not confuse store update with apps in the store
+        self.assertIn("商店自身有新版（不是商店里的软件）", html)
+        self.assertIn("检查商店自身更新", html)
+        for token in ("linear-gradient", "backdrop-filter"):
+            self.assertNotIn(token, html)
+
+
+STORE_ASSETS = [
+    {"name": "github-app-store-windows.exe",
+     "browser_download_url": "https://example.com/w.exe"},
+    {"name": "github-app-store-macos.zip",
+     "browser_download_url": "https://example.com/m.zip"},
+    {"name": "github-app-store-linux",
+     "browser_download_url": "https://example.com/l"},
+]
+
+
+class StoreUpdatesTest(unittest.TestCase):
+    def test_pick_asset_per_os(self):
+        self.assertEqual(updates.pick_asset(STORE_ASSETS, "Windows")["name"],
+                         "github-app-store-windows.exe")
+        self.assertEqual(updates.pick_asset(STORE_ASSETS, "Darwin")["name"],
+                         "github-app-store-macos.zip")
+        self.assertEqual(updates.pick_asset(STORE_ASSETS, "Linux")["name"],
+                         "github-app-store-linux")
+        self.assertTrue(updates.is_newer("v9.9.9"))
+        self.assertFalse(updates.is_newer("v0.0.1"))
+
+    def test_check_update_mocked_and_offline(self):
+        payload = {"tag_name": "v9.9.9",
+                   "html_url": "https://example.com",
+                   "assets": STORE_ASSETS}
+        with mock.patch.object(updates, "_fetch_json",
+                               return_value=payload):
+            info = updates.check_software_update()
+        self.assertTrue(info["update"])
+        self.assertEqual(info["latest"], "9.9.9")
+        self.assertIsNotNone(info["asset"])
+        with mock.patch.object(updates, "_fetch_json",
+                               side_effect=OSError("offline")):
+            info = updates.check_software_update()
+        self.assertFalse(info["update"])
+        self.assertIn("offline", info["error"])
+
+    def test_server_check_update_mocked(self):
+        info = {"current": "0.6.0", "latest": "9.9.9", "update": True,
+                "url": "https://example.com", "asset": None, "error": ""}
+        srv = webui.make_server()
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            base = f"http://127.0.0.1:{srv.server_address[1]}"
+            req = urllib.request.Request(
+                base + "/api/check-update", data=b"{}",
+                headers={"Content-Type": "application/json"})
+            with mock.patch.object(updates, "check_software_update",
+                                   return_value=info):
+                with urllib.request.urlopen(req, timeout=5) as r:
+                    import json
+                    self.assertTrue(json.loads(r.read())["update"])
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_cli_update_check_mocked(self):
+        info = {"current": "0.6.0", "latest": "9.9.9", "update": True,
+                "url": "https://example.com", "asset": None, "error": ""}
+        with mock.patch.object(updates, "check_software_update",
+                               return_value=info):
+            self.assertEqual(cli.main(["update", "--check"]), 0)
+
+    def test_detect_os_and_pinned_latest(self):
+        self.assertIn(cli.detect_os(), ("windows", "macos", "linux"))
+        app = cli.find("memory-vault")
+        self.assertIsNotNone(app)
+
+        class FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                pass
+
+            def read(self):
+                import json
+                return json.dumps(
+                    {"tag_name": "v9.9.9", "assets": [
+                        {"name": "memory-vault-linux",
+                         "browser_download_url": "https://example.com/l",
+                         "size": 1},
+                        {"name": "memory-vault-windows.exe",
+                         "browser_download_url": "https://example.com/w",
+                         "size": 1}]}).encode()
+
+        tag, assets = cli.latest_assets(
+            app, opener=lambda req, timeout=20: FakeResp())
+        self.assertEqual(tag, "v9.9.9")  # pinned apps pull latest release
+        self.assertEqual(cli.pick_asset(assets, "linux")["url"],
+                         "https://example.com/l")
+        self.assertEqual(cli.pick_asset(assets, "windows")["url"],
+                         "https://example.com/w")
 
 
 if __name__ == "__main__":

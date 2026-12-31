@@ -11,6 +11,7 @@ HTML = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GitHub Software Store</title>
+<link rel="icon" href="data:image/svg+xml,__ICON_URI__">
 <style>
 :root{
   --bg:#fff; --side:#f5f5f7; --text:#1d1d1f; --sub:#86868b; --line:#e8e8ed;
@@ -32,8 +33,19 @@ a:hover{text-decoration:underline}
 /* ---------- sidebar ---------- */
 #side{width:236px;flex:0 0 236px;background:var(--side);border-right:1px solid var(--line);
   padding:18px 14px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
-#side .brand{font-size:15px;font-weight:700;padding:2px 10px 14px;letter-spacing:-.01em}
+#side .brand{display:flex;gap:11px;align-items:center;padding:2px 8px 16px}
+#side .brand .bicon{width:44px;height:44px;border-radius:10px;overflow:hidden;flex:0 0 44px}
+#side .brand .bicon svg{width:100%;height:100%;display:block}
+#side .brand b{font-size:15px;font-weight:700;letter-spacing:-.01em;display:block}
 #side .brand span{display:block;font-size:11px;font-weight:400;color:var(--sub);margin-top:2px}
+.sidebtn{display:block;width:100%;text-align:left;padding:6px 10px;border-radius:7px;
+  font-size:13px;color:var(--link)}
+.sidebtn:hover{background:var(--hover)}
+.sidebtn:disabled{color:var(--sub)}
+.banner{display:none;background:var(--pill);border-radius:12px;padding:12px 16px;
+  margin-bottom:22px;font-size:13px;align-items:center;gap:12px}
+.banner.show{display:flex}
+.banner b{flex:1}
 .searchbox{position:relative;margin:0 2px 16px}
 .searchbox svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);opacity:.45}
 .searchbox input{width:100%;border:0;outline:0;background:var(--search);border-radius:8px;
@@ -123,12 +135,14 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
 <body>
 <div id="app">
   <aside id="side">
-    <div class="brand" id="brand"></div>
+    <div class="brand"><div class="bicon">__ICON_SVG__</div>
+      <div><b id="btitle"></b><span id="bsub"></span></div></div>
     <div class="searchbox">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" autocomplete="off">
     </div>
     <div id="nav"></div>
+    <button class="sidebtn" id="updsw"></button>
     <div class="spacer"></div>
     <select id="lang" aria-label="Language"></select>
     <div class="sidefoot" id="sidefoot"></div>
@@ -140,6 +154,8 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
 "use strict";
 const CATALOG = __CATALOG_JSON__;
 const DESKTOP = __DESKTOP__;
+const VERSION = "__VERSION__";
+const STORE_REPO = "3141156041-create/github-app-store";
 const API = "https://api.github.com";
 const LANG_NAMES = {"zh-CN":"简体中文","en":"English","ja":"日本語","ko":"한국어","es":"Español",
   "fr":"Français","de":"Deutsch","pt":"Português","ru":"Русский","ar":"العربية"};
@@ -147,11 +163,19 @@ const EXTRA = {
   discover:{"zh-CN":"发现","en":"Discover","ja":"見つける","ko":"둘러보기","es":"Descubrir","fr":"Découvrir","de":"Entdecken","pt":"Descobrir","ru":"Обзор","ar":"اكتشف"},
   get:{"zh-CN":"获取","en":"GET","ja":"入手","ko":"받기","es":"OBTENER","fr":"OBTENIR","de":"LADEN","pt":"OBTER","ru":"СКАЧАТЬ","ar":"احصل"},
   ours:{"zh-CN":"我们的软件","en":"Our apps","ja":"自作アプリ","ko":"우리 앱","es":"Nuestras apps","fr":"Nos applis","de":"Unsere Apps","pt":"Nossos apps","ru":"Наши приложения","ar":"تطبيقاتنا"},
+  checkStoreUpdate:{"zh-CN":"检查商店自身更新","en":"Check for store updates","ja":"ストア自体の更新を確認","ko":"스토어 자체 업데이트 확인","es":"Buscar actualizaciones de la tienda","fr":"Mises à jour de la boutique","de":"Store-Updates prüfen","pt":"Verificar atualizações da loja","ru":"Проверить обновления магазина","ar":"التحقق من تحديثات المتجر"},
+  storeNewVersion:{"zh-CN":"商店自身有新版（不是商店里的软件）","en":"A new version of the store itself is available (not an app in the store)","ja":"ストア自体の新バージョンがあります（ストア内のアプリではありません）","ko":"스토어 자체의 새 버전이 있습니다(스토어 안 앱이 아님)","es":"Hay una nueva versión de la tienda misma (no de una app)","fr":"Nouvelle version de la boutique elle-même (pas d'une appli)","de":"Neue Version des Stores selbst verfügbar (keine App im Store)","pt":"Nova versão da própria loja disponível (não de um app)","ru":"Доступна новая версия самого магазина (не приложения в нём)","ar":"يتوفر إصدار جديد من المتجر نفسه (ليس تطبيقًا فيه)"},
+  downloadStoreUpdate:{"zh-CN":"下载商店新版","en":"Download store update","ja":"ストア新版をダウンロード","ko":"스토어 새 버전 다운로드","es":"Descargar la tienda nueva","fr":"Télécharger la boutique","de":"Store-Update herunterladen","pt":"Baixar a loja nova","ru":"Скачать обновление магазина","ar":"تنزيل تحديث المتجر"},
+  storeUpToDate:{"zh-CN":"商店已是最新版","en":"The store is up to date","ja":"ストアは最新版です","ko":"스토어가 최신 버전입니다","es":"La tienda está actualizada","fr":"La boutique est à jour","de":"Der Store ist aktuell","pt":"A loja está atualizada","ru":"Магазин уже последней версии","ar":"المتجر على أحدث إصدار"},
+  storeUpdateFailed:{"zh-CN":"商店更新检查失败（可能离线）","en":"Store update check failed (offline?)","ja":"ストア更新の確認に失敗（オフライン？）","ko":"스토어 업데이트 확인 실패(오프라인?)","es":"Falló la comprobación de la tienda (¿sin conexión?)","fr":"Échec de la vérification de la boutique (hors ligne ?)","de":"Store-Update-Prüfung fehlgeschlagen (offline?)","pt":"Falha ao verificar a loja (offline?)","ru":"Проверка обновлений магазина не удалась (нет сети?)","ar":"فشل التحقق من تحديث المتجر (غير متصل؟)"},
+  updating:{"zh-CN":"正在更新…","en":"Updating…","ja":"更新中…","ko":"업데이트 중…","es":"Actualizando…","fr":"Mise à jour…","de":"Aktualisiert…","pt":"Atualizando…","ru":"Обновление…","ar":"جارٍ التحديث…"},
+  versionLabel:{"zh-CN":"版本","en":"Version","ja":"バージョン","ko":"버전","es":"Versión","fr":"Version","de":"Version","pt":"Versão","ru":"Версия","ar":"الإصدار"},
   pinnedNote:{"zh-CN":"置顶 · 以后上传的软件都会更新到这里","en":"Pinned · every app we ship lands here","ja":"固定 · 新作はここに追加","ko":"고정 · 새 앱은 여기에 추가","es":"Fijado · cada app nueva llega aquí","fr":"Épinglé · chaque nouveauté arrive ici","de":"Angeheftet · jede neue App landet hier","pt":"Fixado · cada app novo chega aqui","ru":"Закреплено · каждое новое приложение — сюда","ar":"مثبّت · كل تطبيق جديد يصل هنا"}
 };
 let lang = localStorage.getItem("gas-lang") || "zh-CN";
 if (!CATALOG.langs.includes(lang)) lang = "zh-CN";
 let view = {kind:"discover"};
+let detailOpen = false;
 let chartId = "top", searchState = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -176,7 +200,10 @@ function renderSide(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.title = u.title;
-  $("#brand").textContent = u.title;
+  $("#btitle").textContent = u.title;
+  $("#bsub").textContent = extra("versionLabel") + " " + VERSION;
+  const us = $("#updsw"); us.textContent = "↓ " + extra("checkStoreUpdate");
+  us.onclick = () => checkStoreUpdate(true);
   $("#q").placeholder = clean(u.globalSearch).split("，")[0].split(",")[0];
   const item = (kind, key, label, icon) =>
     `<button class="nav ${view.kind===kind && (view.key||"")===key ? "on":""}"
@@ -197,7 +224,10 @@ function renderSide(){
 }
 
 /* ---------- rows ---------- */
+const APP_GLYPHS = {"agent-skill-auditor": "<rect x=\"302\" y=\"262\" width=\"420\" height=\"528\" rx=\"52\" fill=\"none\"/><rect x=\"412\" y=\"208\" width=\"200\" height=\"136\" rx=\"48\" fill=\"#fff\" stroke=\"none\"/><path d=\"M420 548 L492 620 L618 486\" fill=\"none\"/>", "agent-guard": "<path d=\"M300 276 H724 C724 560 640 700 512 800 C384 700 300 560 300 276Z\" fill=\"none\"/><path d=\"M424 528 L496 600 L618 462\" fill=\"none\"/>", "agent-undo": "<path d=\"M380 728 A230 230 0 1 0 324 408\" fill=\"none\"/><path d=\"M324 252 V408 H480\" fill=\"none\"/>", "ai-privacy-scrub": "<path d=\"M372 452 V405 A140 140 0 0 1 652 405 V452\" fill=\"none\"/><rect x=\"322\" y=\"452\" width=\"380\" height=\"340\" rx=\"56\" fill=\"none\"/><circle cx=\"512\" cy=\"586\" r=\"36\" fill=\"#fff\" stroke=\"none\"/><path d=\"M512 600 V676\" stroke-width=\"48\"/>", "ai-wallet-guard": "<rect x=\"262\" y=\"336\" width=\"500\" height=\"376\" rx=\"64\" fill=\"none\"/><path d=\"M306 452 H700\"/><rect x=\"592\" y=\"512\" width=\"132\" height=\"124\" rx=\"48\" fill=\"none\"/><circle cx=\"658\" cy=\"574\" r=\"28\" fill=\"#fff\" stroke=\"none\"/>", "local-llm-helper": "<rect x=\"342\" y=\"342\" width=\"340\" height=\"340\" rx=\"64\" fill=\"none\"/><rect x=\"452\" y=\"452\" width=\"120\" height=\"120\" rx=\"36\" fill=\"#fff\" stroke=\"none\"/><path d=\"M412 342 V252 M512 342 V252 M612 342 V252 M412 682 V772 M512 682 V772 M612 682 V772 M342 412 H252 M342 512 H252 M342 612 H252 M682 412 H772 M682 512 H772 M682 612 H772\" stroke-width=\"48\"/>", "memory-vault": "<rect x=\"252\" y=\"302\" width=\"520\" height=\"150\" rx=\"44\" fill=\"none\"/><path d=\"M332 452 V762 H692 V452\" fill=\"none\"/><path d=\"M452 572 H572\" stroke-width=\"52\"/>", "ai-anti-scam": "<path d=\"M300 276 H724 C724 560 640 700 512 800 C384 700 300 560 300 276Z\" fill=\"none\"/><path d=\"M512 424 V568\"/><circle cx=\"512\" cy=\"642\" r=\"34\" fill=\"#fff\" stroke=\"none\"/>", "hackintosh-helper": "<circle cx=\"430\" cy=\"380\" r=\"130\" fill=\"none\"/><path d=\"M512 512 L742 742\" stroke-width=\"86\"/>"};
 function iconHTML(a, big){
+  const g = APP_GLYPHS[a.id];
+  if (g) return `<div class="icon ${big?"dicon":""}" style="background:${esc(a.color||"#8e8e93")}"><svg viewBox="0 0 1024 1024" width="72%" height="72%" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round">${g}</svg></div>`;
   const color = a.color || "#8e8e93", glyph = a.glyph || (a.id||"?").slice(0,2).toUpperCase();
   return `<div class="icon ${big?"dicon":""}" style="background:${esc(color)}">${esc(glyph)}</div>`;
 }
@@ -265,13 +295,15 @@ function pageSearch(){
     <button class="more" id="searchMore" hidden>${esc(u.loadMore)}</button></section>${footer()}`;
 }
 function render(){
+  detailOpen = false;
   renderSide();
   const page = $("#page");
-  page.innerHTML = view.kind === "cat" ? pageCat(view.key)
+  page.innerHTML = storeBanner() + (view.kind === "cat" ? pageCat(view.key)
     : view.kind === "charts" ? pageCharts()
     : view.kind === "search" ? pageSearch()
-    : pageDiscover();
+    : pageDiscover());
   $("#main").scrollTop = 0;
+  bindStoreBanner(page);
   bindRows(page);
   page.querySelectorAll("[data-chart]").forEach(b => b.onclick = () => {
     chartId = b.dataset.chart; view = {kind:"charts"}; render(); });
@@ -334,7 +366,9 @@ $("#q").addEventListener("keydown", e => {
 
 /* ---------- detail ---------- */
 function detailShell(head, body){
-  $("#page").innerHTML = `<button class="back" id="backBtn">‹ ${esc(ui().back)}</button>${head}${body}${footer()}`;
+  detailOpen = true;
+  $("#page").innerHTML = storeBanner() + `<button class="back" id="backBtn">‹ ${esc(ui().back)}</button>${head}${body}${footer()}`;
+  bindStoreBanner($("#page"));
   $("#main").scrollTop = 0;
   $("#backBtn").onclick = render;
   bindRows($("#page"));
@@ -448,12 +482,67 @@ async function download(id, btn){
   } finally { btn.disabled = false; btn.textContent = old; }
 }
 
+/* ---------- store self-update (not the apps in the store) ---------- */
+let storeUpdate = null;
+function parseVer(t){ return String(t||"").replace(/^v/,"").split(".")
+  .map(x => parseInt(x, 10) || 0); }
+function verNewer(a, b){ const x = parseVer(a), y = parseVer(b);
+  for (let i = 0; i < 3; i++){ if ((x[i]||0) !== (y[i]||0)) return (x[i]||0) > (y[i]||0); }
+  return false; }
+function storeBanner(){
+  if (!storeUpdate || !storeUpdate.update) return "";
+  return `<div class="banner show"><b>${esc(extra("storeNewVersion"))} ${esc(storeUpdate.latest)}</b>
+    <button class="get" id="dlstoreupd">${esc(extra("downloadStoreUpdate"))}</button></div>`;
+}
+function bindStoreBanner(scope){
+  const dl = scope.querySelector("#dlstoreupd"); if (!dl) return;
+  dl.onclick = async () => { dl.disabled = true; dl.textContent = extra("updating");
+    try {
+      if (DESKTOP){
+        const r = await fetch("/api/download-update", {method:"POST",
+          headers:{"Content-Type":"application/json"}, body:"{}"});
+        const d = await r.json().catch(()=>({}));
+        if (!r.ok) throw new Error(d.error || r.status);
+        toast(d.path || extra("downloadStoreUpdate"));
+      } else if (storeUpdate.asset && storeUpdate.asset.url){
+        location.href = storeUpdate.asset.url; toast(storeUpdate.asset.name);
+      }
+    } catch(e){ toast(String(e.message || e)); }
+    dl.disabled = false; dl.textContent = extra("downloadStoreUpdate"); };
+}
+async function checkStoreUpdate(manual){
+  const btn = $("#updsw");
+  if (manual && btn){ btn.disabled = true; btn.textContent = extra("updating"); }
+  try {
+    if (DESKTOP){
+      const r = await fetch("/api/check-update", {method:"POST",
+        headers:{"Content-Type":"application/json"}, body:"{}"});
+      storeUpdate = await r.json();
+    } else {
+      const rel = await gh(`${API}/repos/${STORE_REPO}/releases/latest`);
+      const asset = pickAsset(rel.assets, detectOS());
+      storeUpdate = {current: VERSION,
+        latest: String(rel.tag_name || "").replace(/^v/, ""),
+        update: verNewer(rel.tag_name, VERSION),
+        asset: asset ? {name: asset.name, url: asset.browser_download_url} : null,
+        error: ""};
+    }
+    if (storeUpdate.update){ if (!detailOpen) render();
+      if (manual) toast(extra("storeNewVersion") + " " + storeUpdate.latest); }
+    else if (manual)
+      toast(storeUpdate.error ? extra("storeUpdateFailed") : extra("storeUpToDate"));
+  } catch(e){ if (manual) toast(extra("storeUpdateFailed")); }
+  if (btn){ btn.disabled = false;
+    btn.textContent = "↓ " + extra("checkStoreUpdate"); }
+}
+
 const _params = new URLSearchParams(location.search);
 if (_params.get("view") === "charts") view = {kind:"charts"};
 if (_params.get("chart")) chartId = _params.get("chart");
 render();
 if (_params.get("detail")) openPinned(_params.get("detail"));
 if (DESKTOP) setInterval(() => fetch("/__ping").catch(()=>{}), 4000);
+checkStoreUpdate(false);  // auto-check on open; offline never blocks
 </script>
 </body>
 </html>
