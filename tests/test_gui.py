@@ -69,3 +69,44 @@ class StoreCardsTest(unittest.TestCase):
         self.assertEqual(c["id"], "yt-dlp/yt-dlp")
         self.assertIn("★ 10", c["meta"])
         self.assertTrue(c["releases"].endswith("/releases"))
+
+
+class DarkStoreVisualTest(unittest.TestCase):
+    def test_color_mix_and_gradient_endpoints(self):
+        self.assertEqual(gui.mix("#000000", "#ffffff", 0), "#000000")
+        self.assertEqual(gui.mix("#000000", "#ffffff", 1), "#ffffff")
+        self.assertEqual(gui.mix("#000000", "#ffffff", 0.5), "#808080")
+
+    def test_format_count_and_truncate(self):
+        self.assertEqual(gui.format_count(999), "999")
+        self.assertEqual(gui.format_count(12345), "1.2万")
+        self.assertTrue(gui.truncate("a" * 50, 10).endswith("…"))
+
+    def test_banners_and_symbols_cover_store(self):
+        for key in ("discover", "charts", "security", "ai",
+                    "productivity", "system", "search"):
+            self.assertIn(key, gui.BANNERS)
+        self.assertEqual(set(gui.CHART_BANNERS),
+                         {c for c, _ in gui.CHART_LABELS})
+        for card in gui.pinned_cards("zh-CN"):
+            self.assertTrue(card["symbol"])
+
+    def test_ranked_repo_card(self):
+        c = gui.card_from_repo({
+            "full_name": "a/b", "description": "d", "stargazers_count": 25000,
+            "forks_count": 10, "language": "Go", "license": None,
+            "html_url": "https://github.com/a/b"}, rank=1)
+        self.assertEqual(c["rank"], 1)
+        self.assertIn("2.5万", c["meta"])
+
+
+class AnimationTest(unittest.TestCase):
+    def test_ease_out_curve(self):
+        self.assertEqual(gui.ease_out(0), 0)
+        self.assertEqual(gui.ease_out(1), 1)
+        self.assertGreater(gui.ease_out(0.5), 0.5)  # 先快后慢
+        self.assertEqual(gui.ease_out(2), 1)
+
+    def test_fade_toward_background(self):
+        self.assertEqual(gui._fade("#ffffff", 0), gui.BG)
+        self.assertEqual(gui._fade("#ffffff", 1), "#ffffff")
