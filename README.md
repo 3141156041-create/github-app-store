@@ -43,3 +43,10 @@ python -m github_app_store --lang ja list       # without installing
 ```
 
 Zero dependencies. Downloads come straight from GitHub Releases; source is public and auditable in the store itself. Sponsor: https://afdian.com/a/musediary
+
+## Copyright & License
+
+Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create). Licensed under the MIT License (see
+`LICENSE`); copyright notice and watermark (`MUSE-WM-f57d2a4b-86f2dc2a`) must be retained.
+Name/icon are not licensed under MIT. See `NOTICE.md`; verify integrity
+with `python pack_entry.py --verify-integrity`.

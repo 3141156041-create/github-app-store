@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-f57d2a4b-86f2dc2a
 """Local GitHub Software Store: our pinned 9 + search all of GitHub.
 
 list / charts / search / show / code / download / serve / open. Zero dependencies.

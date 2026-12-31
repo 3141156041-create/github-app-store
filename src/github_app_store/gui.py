@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-f57d2a4b-86f2dc2a
 """GitHub 软件商店 图形界面：深色科技风 + 玻璃拟态商店窗口。
 
 双击 exe 打开窗口；带参数运行时仍走命令行（见 pack_entry.py）。

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-f57d2a4b-86f2dc2a
 """Clean Clean minimal store page (single-file HTML template).
 
 White, quiet, lots of whitespace: light sidebar, hairline separators,

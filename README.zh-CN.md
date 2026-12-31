@@ -42,3 +42,9 @@ python -m github_app_store --lang ja list
 ```
 
 零依赖。下载直达 GitHub Releases，代码在商店里就能公开查。赞助：https://afdian.com/a/musediary
+
+## 版权与许可证
+
+Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)。MIT 许可证（见 `LICENSE`）；使用与分发
+必须保留版权声明与水印（`MUSE-WM-f57d2a4b-86f2dc2a`），名称/图标不随 MIT 授权。详见
+`NOTICE.md`；防篡改校验：`python pack_entry.py --verify-integrity`。

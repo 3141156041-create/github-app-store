@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-f57d2a4b-86f2dc2a
 """打包入口：双击（无参数）打开图形窗口；带参数走原命令行。
 
 防闪退：Windows ``--windowed`` exe 没有控制台，启动时任何未捕获异常都会
@@ -146,6 +148,19 @@ def _fail(exc):
 def main(argv=None):
     ensure_streams()
     args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] in ("--about", "--verify-integrity"):
+        _attach_console()
+        from github_app_store.provenance import about_text, verify_manifest
+        print(about_text())
+        if args[0] == "--verify-integrity":
+            import os as _os
+            _root = _os.path.dirname(_os.path.abspath(__file__))
+            _ok, _problems = verify_manifest(_root)
+            print("Integrity:", "OK" if _ok else "FAILED")
+            for _p in _problems:
+                print(" -", _p)
+            return 0 if _ok else 1
+        return 0
     if args == ["--self-test"]:
         try:
             return self_test()
