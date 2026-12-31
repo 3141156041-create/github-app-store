@@ -1,0 +1,16 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="github-app-store"
+version="0.1.0"
+description="App store for 9 open-source tools: browse, view source, one-click download from GitHub Releases. 10 languages."
+readme="README.md"
+requires-python=">=3.10"
+license={text="MIT"}
+authors=[{name="Muse"}]
+keywords=["github","app-store","releases","open-source"]
+[project.scripts]
+github-app-store="github_app_store.cli:main"
+[tool.setuptools.packages.find]
+where=["src"]
