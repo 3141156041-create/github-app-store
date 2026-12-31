@@ -45,3 +45,27 @@ class GuiTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StoreCardsTest(unittest.TestCase):
+    def test_pinned_cards_nine(self):
+        cards = gui.pinned_cards("zh-CN")
+        self.assertEqual(len(cards), 9)
+        for c in cards:
+            self.assertTrue(c["name"] and c["tagline"] and c["repo"])
+            self.assertTrue(c["pinned"])
+
+    def test_category_filter(self):
+        cards = gui.pinned_cards("zh-CN", "security")
+        self.assertTrue(cards)
+        self.assertTrue(all(c["cat"] == "security" for c in cards))
+
+    def test_card_from_repo(self):
+        c = gui.card_from_repo({
+            "full_name": "yt-dlp/yt-dlp", "description": "downloader",
+            "stargazers_count": 10, "forks_count": 2, "language": "Python",
+            "license": {"spdx_id": "Unlicense"},
+            "html_url": "https://github.com/yt-dlp/yt-dlp", "topics": ["cli"]})
+        self.assertEqual(c["id"], "yt-dlp/yt-dlp")
+        self.assertIn("★ 10", c["meta"])
+        self.assertTrue(c["releases"].endswith("/releases"))
