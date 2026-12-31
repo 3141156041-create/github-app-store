@@ -7,6 +7,7 @@
 - `index.html` / Releases: `github-app-store-windows.exe` · `-macos` · `-linux`
 - `github-app-store --lang fr list`
 - `github-app-store --lang fr download agent-guard`
+- `github-app-store charts` · `github-app-store search --chart ai` · `github-app-store search <words>` · `github-app-store code owner/repo` · `github-app-store download owner/repo`
 - `github-app-store serve` / `github-app-store open`
 
 - **agent-skill-auditor** — AI技能安全审计：安装前查危险行为 / Audit AI skills for dangerous behaviour before installing · [repo](https://github.com/3141156041-create/agent-skill-auditor) · [releases](https://github.com/3141156041-create/agent-skill-auditor/releases)

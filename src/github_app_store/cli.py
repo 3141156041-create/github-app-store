@@ -1,10 +1,15 @@
-"""Local GitHub App Store: list / show / download / serve. Zero dependencies."""
-import argparse, json, os, platform, sys, urllib.request, webbrowser
+"""Local GitHub App Store: our pinned 9 + search all of GitHub.
+
+list / charts / search / show / code / download / serve / open. Zero dependencies.
+Optional GITHUB_TOKEN env var raises the GitHub API rate limit.
+"""
+import argparse, base64, datetime, json, os, platform, re, sys, urllib.parse, urllib.request, webbrowser
 from pathlib import Path
 from .catalog_data import CATALOG
 
 LANGS = CATALOG["langs"]
 ALIASES = {"zh": "zh-CN", "cn": "zh-CN", "jp": "ja", "kr": "ko", "pt-br": "pt"}
+API = "https://api.github.com"
 
 def normalize_lang(v):
     if not v: return "zh-CN"
@@ -29,60 +34,183 @@ def detect_os():
     s = platform.system().lower()
     return "windows" if s.startswith("win") else "macos" if s == "darwin" else "linux"
 
+# ---- any GitHub repo (pinned id or owner/repo) ----
+def resolve_app(name):
+    """Pinned app by id, or any 'owner/repo' on GitHub. None if neither."""
+    a = find(name)
+    if a: return a
+    if re.fullmatch(r"[\w.-]+/[\w.-]+", name or ""):
+        return {"id": name, "repo": f"https://github.com/{name}",
+                "releases": f"https://github.com/{name}/releases",
+                "zip": f"{API}/repos/{name}/zipball",
+                "api": f"{API}/repos/{name}"}
+    return None
+
+def github_get_json(url, opener=None):
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "github-app-store"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token: headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(url, headers=headers)
+    with (opener or urllib.request.urlopen)(req, timeout=20) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+# ---- charts + search (all of GitHub) ----
+def chart_query(chart_id, today=None):
+    for c in CATALOG.get("charts", []):
+        if c["id"] == chart_id:
+            since = (today or datetime.date.today()) - datetime.timedelta(days=30)
+            return c["query"].replace("{since30}", since.isoformat())
+    return None
+
+def search_url(query, sort="stars", limit=20, page=1):
+    params = {"q": query, "per_page": max(1, min(limit, 100)), "page": page}
+    if sort: params.update(sort=sort, order="desc")
+    return API + "/search/repositories?" + urllib.parse.urlencode(params)
+
+def search_repositories(query, sort="stars", limit=20, page=1, opener=None):
+    """Return (total_count, [repo dicts]) from the GitHub Search API."""
+    data = github_get_json(search_url(query, sort, limit, page), opener)
+    return data.get("total_count", 0), data.get("items", [])
+
+def print_repo(r, rank=None):
+    lic = (r.get("license") or {}).get("spdx_id") or ""
+    meta = " · ".join(x for x in [f"★{r.get('stargazers_count',0)}",
+                                   f"⑂{r.get('forks_count',0)}",
+                                   r.get("language") or "", lic] if x)
+    print(f"{str(rank)+'. ' if rank else ''}{r['full_name']}  {meta}")
+    if r.get("description"): print("   ", r["description"])
+    print("   ", r["html_url"], "· download:", r["html_url"] + "/releases")
+
+# ---- releases / download ----
 def latest_assets(a, opener=None):
     """Return (tag, [{name,url,size}]) from GitHub API, or (None, [])."""
-    req = urllib.request.Request(a["api"] + "/releases/latest",
-                                 headers={"Accept": "application/vnd.github+json",
-                                          "User-Agent": "github-app-store"})
     try:
-        with (opener or urllib.request.urlopen)(req, timeout=15) as r:
-            data = json.loads(r.read().decode("utf-8"))
+        data = github_get_json(a["api"] + "/releases/latest", opener)
     except Exception:
         return None, []
     return data.get("tag_name"), [{"name": x["name"], "url": x["browser_download_url"],
                                     "size": x.get("size", 0)} for x in data.get("assets", [])]
 
+def asset_score(name, os_key):
+    n = name.lower()
+    if re.search(r"sha256|sha512|checksum|\.sig$|\.asc$|sbom|source", n): return -1
+    s = 0
+    if os_key == "windows":
+        if re.search(r"darwin|macos|linux|android", n): return -1
+        if re.search(r"windows|win32|win64|[-_]win[-_.]", n): s += 4
+        if n.endswith((".exe", ".msi")): s += 5
+    elif os_key == "macos":
+        if re.search(r"windows|win32|win64|linux|android", n): return -1
+        if re.search(r"darwin|macos|[-_]mac[-_.]", n): s += 4
+        if n.endswith((".dmg", ".pkg")): s += 5
+    elif os_key == "linux":
+        if re.search(r"windows|win32|win64|darwin|macos|android", n): return -1
+        if "linux" in n: s += 4
+        if n.endswith((".appimage", ".deb", ".rpm")): s += 5
+    if re.search(r"x86_64|amd64|x64|universal", n): s += 1
+    if n.endswith((".zip", ".tar.gz", ".tgz")): s += 1
+    return s
+
 def pick_asset(assets, os_key):
-    for x in assets:
-        if os_key in x["name"].lower(): return x
-    return None
+    best, bs = None, 0
+    for x in assets or []:
+        s = asset_score(x["name"], os_key)
+        if s > bs: best, bs = x, s
+    return best
 
 def download_url(a, os_key, opener=None):
     tag, assets = latest_assets(a, opener)
     x = pick_asset(assets, os_key)
-    return (x["url"], x["name"], tag) if x else (a["zip"], a["id"] + "-main.zip", tag)
+    if x: return x["url"], x["name"], tag
+    return a["zip"], a["id"].split("/")[-1] + "-source.zip", tag
 
+# ---- commands ----
 def cmd_list(args):
     u = ui(args.lang)
-    print(u["title"], "·", u["sub"])
+    print(u["pinned"], "·", u["sub"])
     for a in apps():
         if args.category and a["cat"] != args.category: continue
         print(f"- {a['id']:<22} [{u[a['cat']]}] {tagline(a, args.lang)}")
     return 0
 
-def cmd_show(args):
-    a = find(args.app)
-    if not a: print("unknown app:", args.app, file=sys.stderr); return 2
+def cmd_charts(args):
     u = ui(args.lang)
-    print(a["id"], "·", tagline(a, args.lang))
-    print(a["desc_zh"] if args.lang == "zh-CN" else a["desc_en"])
-    print(u["features"] + ":")
-    for f in (a["feat_zh"] if args.lang == "zh-CN" else a["feat_en"]): print(" -", f)
+    print(u["charts"])
+    for c in CATALOG.get("charts", []):
+        print(f"- {c['id']:<14} {u.get('chart_' + c['id'], c['id'])}  ({chart_query(c['id'])})")
+    return 0
+
+def cmd_search(args):
+    u = ui(args.lang)
+    query = chart_query(args.chart) if args.chart else " ".join(args.query).strip()
+    if not query:
+        print("usage: search <words...> | search --chart top|ai|security|productivity|system|dev|game|media|rising",
+              file=sys.stderr); return 2
+    try:
+        total, items = search_repositories(query, sort=args.sort, limit=args.limit, page=args.page)
+    except Exception as e:
+        print(u["rateLimit"] if "403" in str(e) or "429" in str(e) else f"{u['offline']} ({e})",
+              file=sys.stderr); return 1
+    print(f"{total} {u['results']} · {query}")
+    base = (args.page - 1) * args.limit
+    for i, r in enumerate(items, 1): print_repo(r, base + i)
+    return 0
+
+def cmd_show(args):
+    a = resolve_app(args.app)
+    if not a: print("unknown app (use a pinned id or owner/repo):", args.app, file=sys.stderr); return 2
+    u = ui(args.lang)
+    if "tag" in a:  # pinned
+        print(a["id"], "·", tagline(a, args.lang))
+        print(a["desc_zh"] if args.lang == "zh-CN" else a["desc_en"])
+        print(u["features"] + ":")
+        for f in (a["feat_zh"] if args.lang == "zh-CN" else a["feat_en"]): print(" -", f)
+    else:
+        try:
+            r = github_get_json(a["api"])
+            print_repo(r)
+            if r.get("topics"): print("topics:", ", ".join(r["topics"]))
+        except Exception as e:
+            print(a["id"], f"({u['offline']}: {e})")
     print(u["repo"] + ":", a["repo"]); print(u["releases"] + ":", a["releases"])
     print(u["code"] + ":", a["repo"] + "/tree/main")
     return 0
 
+def cmd_code(args):
+    a = resolve_app(args.app)
+    if not a: print("unknown app (use a pinned id or owner/repo):", args.app, file=sys.stderr); return 2
+    path = (args.path or "").strip("/")
+    url = a["api"] + "/contents/" + urllib.parse.quote(path)
+    try:
+        data = github_get_json(url)
+    except Exception as e:
+        print(ui(args.lang)["offline"], f"({e})", file=sys.stderr); return 1
+    if isinstance(data, list):
+        for x in sorted(data, key=lambda x: (x["type"] != "dir", x["name"])):
+            print(("▸ " if x["type"] == "dir" else "· ") + x["path"],
+                  f"({x['size']} B)" if x.get("size") else "")
+    else:  # single file
+        if data.get("encoding") == "base64" and data.get("content"):
+            text = base64.b64decode(data["content"]).decode("utf-8", "replace")
+            print(text[:60000])
+        else:
+            print(data.get("download_url") or data.get("html_url") or "")
+    return 0
+
 def cmd_download(args):
-    a = find(args.app)
-    if not a: print("unknown app:", args.app, file=sys.stderr); return 2
+    a = resolve_app(args.app)
+    if not a: print("unknown app (use a pinned id or owner/repo):", args.app, file=sys.stderr); return 2
     os_key = args.os or detect_os()
     url, name, tag = download_url(a, os_key)
     print(f"{a['id']} {tag or ''} ({os_key}): {url}")
     if args.dry_run: return 0
     dest = Path(args.dest or ".").expanduser(); dest.mkdir(parents=True, exist_ok=True)
     out = dest / name
-    req = urllib.request.Request(url, headers={"User-Agent": "github-app-store"})
-    with urllib.request.urlopen(req, timeout=120) as r, open(out, "wb") as f:
+    headers = {"User-Agent": "github-app-store"}
+    if os.environ.get("GITHUB_TOKEN") and "api.github.com" in url:
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=300) as r, open(out, "wb") as f:
         while True:
             chunk = r.read(1 << 16)
             if not chunk: break
@@ -118,20 +246,28 @@ def cmd_open(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="github-app-store",
-        description="Browse, inspect and download 9 open-source apps (10 languages)")
+        description="App store for all of GitHub: search, charts, code, one-click Release download; our 9 pinned (10 languages)")
     ap.add_argument("--lang", default=os.environ.get("GITHUB_APP_STORE_LANG", "zh-CN"))
     sub = ap.add_subparsers(dest="cmd")
-    p = sub.add_parser("list"); p.add_argument("--category", choices=["security", "ai", "productivity", "system"])
-    p = sub.add_parser("show"); p.add_argument("app")
-    p = sub.add_parser("download"); p.add_argument("app")
-    p.add_argument("--os", choices=["windows", "macos", "linux"]); p.add_argument("--dest")
-    p.add_argument("--dry-run", action="store_true")
+    p = sub.add_parser("list", help="our pinned 9"); p.add_argument("--category", choices=["security", "ai", "productivity", "system"])
+    sub.add_parser("charts", help="category charts")
+    p = sub.add_parser("search", help="search all of GitHub")
+    p.add_argument("query", nargs="*"); p.add_argument("--chart", choices=[c["id"] for c in CATALOG.get("charts", [])])
+    p.add_argument("--sort", choices=["stars", "forks", "updated", ""], default="stars")
+    p.add_argument("--limit", type=int, default=20); p.add_argument("--page", type=int, default=1)
+    p = sub.add_parser("show", help="pinned id or owner/repo"); p.add_argument("app")
+    p = sub.add_parser("code", help="list/read code: pinned id or owner/repo [path]")
+    p.add_argument("app"); p.add_argument("path", nargs="?")
+    p = sub.add_parser("download", help="pinned id or owner/repo: latest Release for your OS")
+    p.add_argument("app"); p.add_argument("--os", choices=["windows", "macos", "linux"])
+    p.add_argument("--dest"); p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("serve"); p.add_argument("--port", type=int, default=8765)
     p.add_argument("--no-open", action="store_true")
     p = sub.add_parser("open"); p.add_argument("--no-open", action="store_true")
     args = ap.parse_args(argv)
     args.lang = normalize_lang(args.lang)
-    fn = {"list": cmd_list, "show": cmd_show, "download": cmd_download,
+    fn = {"list": cmd_list, "charts": cmd_charts, "search": cmd_search, "show": cmd_show,
+          "code": cmd_code, "download": cmd_download,
           "serve": cmd_serve, "open": cmd_open}.get(args.cmd)
     if not fn: ap.print_help(); return 0
     return fn(args)

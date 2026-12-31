@@ -8,7 +8,7 @@
 - **源码一键启动**（Python 3.10+）：双击 `start-windows.bat` / `start-mac.command`，或 `./start-linux.sh`，自动打开商店。
 - 打包说明见 [PACKAGING.md](PACKAGING.md)。
 
-**我们 9 个开源软件的应用商店**（github.com/3141156041-create）：卡片浏览、搜索、分类筛选、看详情、**页内看代码**（GitHub API 文件浏览）、按 Windows/macOS/Linux **一键下载**对应 Release（暂无 Release 时下载源码 ZIP）。星标/最新版实时从 GitHub API 加载，离线用内置目录。**10 大语言**切换（阿拉伯文 RTL）。
+**全 GitHub 软件应用商店**：我们 9 个开源软件**置顶**，下方**探索全 GitHub**——GitHub API 搜索收录所有公开软件（支持 `topic:ai language:python stars:>1000` 搜索语法）、**分类榜单**（热门总榜/AI/安全/效率/系统命令行/开发工具/游戏/影音/近30天新星）、按星标/Fork/更新排序、加载更多；任意软件都能看详情、**页内看代码**（GitHub API 文件浏览）、按 Windows/macOS/Linux **一键下载**最新 Release 对应安装包（智能匹配 exe/msi、dmg/pkg、AppImage/deb/rpm 等，跳过校验文件；无匹配包打开全部版本页，无 Release 下载源码 ZIP）。搜索结果缓存 10 分钟省 API 额度；未登录 GitHub 搜索约 10 次/分钟，限流会明确提示。**10 大语言**切换（阿拉伯文 RTL）。
 
 ## 9 个软件
 
@@ -25,8 +25,13 @@
 ## 本地命令
 
 ```bash
-github-app-store list
-github-app-store show agent-guard
+github-app-store list                            # 我们置顶 9 个
+github-app-store charts                          # 分类榜单
+github-app-store search --chart ai --limit 10    # AI 榜
+github-app-store search 视频下载 language:python  # 搜全 GitHub
+github-app-store show yt-dlp/yt-dlp              # 任意 owner/repo
+github-app-store code yt-dlp/yt-dlp              # 看代码（可加路径读文件）
+github-app-store download yt-dlp/yt-dlp          # 一键下最新版（自动识别系统）
 github-app-store download agent-guard            # 自动识别系统下最新版
 github-app-store download ai-wallet-guard --os windows --dry-run
 github-app-store serve --port 8765              # 本地网页商店

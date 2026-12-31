@@ -75,3 +75,62 @@ class TestCli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestAllGithub(unittest.TestCase):
+    def test_charts_catalog(self):
+        ids=[c["id"] for c in CATALOG["charts"]]
+        self.assertEqual(ids,["top","ai","security","productivity","system","dev","game","media","rising"])
+        for lang in CATALOG["langs"]:
+            for cid in ids: self.assertTrue(CATALOG["ui"][lang]["chart_"+cid])
+        import datetime
+        q=cli.chart_query("rising", today=datetime.date(2026,12,31))
+        self.assertIn("created:>2026-12-01", q)
+        self.assertIsNone(cli.chart_query("nope"))
+    def test_search_url_and_parse(self):
+        url=cli.search_url("video downloader language:python", sort="stars", limit=5, page=2)
+        self.assertIn("api.github.com/search/repositories", url)
+        self.assertIn("sort=stars", url); self.assertIn("per_page=5", url); self.assertIn("page=2", url)
+        self.assertNotIn("sort=", cli.search_url("x", sort=""))
+        seen={}
+        def opener(req, timeout=20):
+            seen["url"]=req.full_url
+            return FakeResp(json.dumps({"total_count":42,"items":[
+                {"full_name":"yt-dlp/yt-dlp","html_url":"https://github.com/yt-dlp/yt-dlp",
+                 "stargazers_count":1,"forks_count":2,"description":"d"}]}).encode())
+        total,items=cli.search_repositories("yt-dlp", opener=opener)
+        self.assertEqual((total,items[0]["full_name"]),(42,"yt-dlp/yt-dlp"))
+        self.assertIn("q=yt-dlp", seen["url"])
+    def test_resolve_external(self):
+        a=cli.resolve_app("yt-dlp/yt-dlp")
+        self.assertEqual(a["api"],"https://api.github.com/repos/yt-dlp/yt-dlp")
+        self.assertEqual(a["releases"],"https://github.com/yt-dlp/yt-dlp/releases")
+        self.assertEqual(cli.resolve_app("agent-guard")["id"],"agent-guard")  # pinned wins
+        self.assertIsNone(cli.resolve_app("nope"))
+        self.assertIsNone(cli.resolve_app("a/b/c"))
+    def test_pick_asset_real_world_names(self):
+        assets=[{"name":n,"url":n,"size":1} for n in
+            ["app-1.0-darwin-arm64.tar.gz","app-1.0-windows-x64.zip","app-1.0-linux-amd64.tar.gz",
+             "app-1.0-windows-x64.zip.sha256","checksums.txt"]]
+        self.assertEqual(cli.pick_asset(assets,"windows")["name"],"app-1.0-windows-x64.zip")
+        self.assertEqual(cli.pick_asset(assets,"macos")["name"],"app-1.0-darwin-arm64.tar.gz")
+        self.assertEqual(cli.pick_asset(assets,"linux")["name"],"app-1.0-linux-amd64.tar.gz")
+        dmgs=[{"name":"App.dmg","url":"d","size":1},{"name":"App-Setup.exe","url":"e","size":1},
+              {"name":"App.AppImage","url":"a","size":1}]
+        self.assertEqual(cli.pick_asset(dmgs,"macos")["url"],"d")
+        self.assertEqual(cli.pick_asset(dmgs,"windows")["url"],"e")
+        self.assertEqual(cli.pick_asset(dmgs,"linux")["url"],"a")
+        self.assertIsNone(cli.pick_asset([{"name":"notes.txt","url":"n","size":1}],"windows"))
+    def test_external_download_and_code(self):
+        a=cli.resolve_app("o/r")
+        url,name,tag=cli.download_url(a,"linux",opener=fake_opener(
+            {"tag_name":"v2","assets":[{"name":"r-linux-x64.tar.gz",
+             "browser_download_url":"https://example.com/r.tgz","size":3}]}))
+        self.assertEqual((url,tag),("https://example.com/r.tgz","v2"))
+        self.assertEqual(cli.main(["charts"]),0)
+        self.assertEqual(cli.main(["search"]),2)
+        self.assertEqual(cli.main(["show","a/b/c"]),2)
+    def test_html_all_github(self):
+        html=(ROOT/"index.html").read_text(encoding="utf-8")
+        for token in ["search/repositories","chartQuery","data-chart","loadMore",
+                      "pinned","pickAsset","assetScore","gas-search:"]:
+            self.assertIn(token,html)

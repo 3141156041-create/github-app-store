@@ -8,7 +8,7 @@
 - **Source one-click** (Python 3.10+): `start-windows.bat` / `start-mac.command` / `./start-linux.sh` — opens the store.
 - Packaging notes: [PACKAGING.md](PACKAGING.md)
 
-**An app store for our 9 open-source tools** (github.com/3141156041-create): browse cards, search and filter by category, open details, **read the source code in-page** (GitHub API file browser), and **one-click download** the right Release asset for Windows/macOS/Linux (falls back to source ZIP when a repo has no release yet). Stars/latest version load live from the GitHub API; offline it uses the built-in catalog. **10 languages** with a switcher (中文/English/日本語/한국어/Español/Français/Deutsch/Português/Русский/العربية, RTL for Arabic).
+**An app store for all of GitHub**: our 9 open-source tools are **pinned** on top, and below them **Explore all GitHub** searches every public repo via the GitHub API (full search syntax: `topic:ai language:python stars:>1000`), with **category charts** (Top / AI / Security / Productivity / System-CLI / Dev tools / Games / Media / Rising-30d), sort by stars/forks/updated and load-more. Any app: details, **read source in-page** (GitHub API file browser), **one-click download** of the latest Release installer for Windows/macOS/Linux (smart asset matching for exe/msi, dmg/pkg, AppImage/deb/rpm, skipping checksums; no matching asset opens all releases, no release falls back to source ZIP). Search results are cached 10 minutes; unauthenticated GitHub search is ~10 req/min and rate limits are reported clearly. **10 languages** (中文/English/日本語/한국어/Español/Français/Deutsch/Português/Русский/العربية, RTL for Arabic).
 
 ## The 9 apps
 
@@ -25,8 +25,13 @@
 ## Local CLI
 
 ```bash
-github-app-store --lang en list
-github-app-store show agent-guard
+github-app-store --lang en list                  # our pinned 9
+github-app-store charts                          # category charts
+github-app-store search --chart ai --limit 10    # AI chart
+github-app-store search video downloader         # search all of GitHub
+github-app-store show yt-dlp/yt-dlp              # any owner/repo
+github-app-store code yt-dlp/yt-dlp              # browse/read code
+github-app-store download yt-dlp/yt-dlp          # latest Release, auto-detect OS
 github-app-store download agent-guard            # auto-detect OS, latest Release
 github-app-store download ai-wallet-guard --os windows --dry-run
 github-app-store serve --port 8765              # local web store
