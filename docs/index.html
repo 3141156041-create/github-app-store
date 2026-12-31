@@ -1,266 +1,452 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GitHub App Store · All of GitHub + our pinned 9</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub App Store</title>
 <style>
-:root{--bg:#0b1020;--card:#151b31;--card2:#1b2340;--text:#eef1ff;--muted:#9aa6c7;--line:#28335c;--accent:#4f7cff;--ok:#22c55e}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#24306b,transparent),var(--bg);color:var(--text)}
-header{max-width:1180px;margin:auto;padding:34px 20px 6px}h1{margin:0;font-size:34px}.sub{color:var(--muted);margin:8px 0 18px}
-h2{font-size:23px;margin:30px 0 6px}.hint{color:var(--muted);font-size:13px;margin:4px 0 14px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}input,select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:15px}
-input{flex:1;min-width:200px}.chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 14px;cursor:pointer}
-.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-main{max-width:1180px;margin:auto;padding:6px 20px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.card.pinned{border-color:#3d529e;box-shadow:0 0 0 1px #2b3c78 inset}
-.top{display:flex;gap:14px;align-items:center}.icon{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;flex:none;overflow:hidden;background:#232c4f}
+:root{
+  --bg:#fff; --side:#f5f5f7; --text:#1d1d1f; --sub:#86868b; --line:#e8e8ed;
+  --blue:#0071e3; --link:#0066cc; --pill:#f0f0f5; --hover:#ececf1; --sel:#e3e3ea;
+  --search:#e8e8ed; --card:#fbfbfd;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1c1c1e;--side:#242426;--text:#f5f5f7;--sub:#98989f;--line:#38383a;
+  --link:#2997ff;--pill:#3a3a3c;--hover:#323234;--sel:#3a3a3c;--search:#3a3a3c;--card:#242426}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;font-size:14px}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+#app{display:flex;height:100vh;overflow:hidden}
+/* ---------- sidebar ---------- */
+#side{width:236px;flex:0 0 236px;background:var(--side);border-right:1px solid var(--line);
+  padding:18px 14px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+#side .brand{font-size:15px;font-weight:700;padding:2px 10px 14px;letter-spacing:-.01em}
+#side .brand span{display:block;font-size:11px;font-weight:400;color:var(--sub);margin-top:2px}
+.searchbox{position:relative;margin:0 2px 16px}
+.searchbox svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);opacity:.45}
+.searchbox input{width:100%;border:0;outline:0;background:var(--search);border-radius:8px;
+  padding:7px 10px 7px 30px;font-size:13px;color:var(--text)}
+.searchbox input::placeholder{color:var(--sub)}
+.nav{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:6px 10px;
+  border-radius:7px;font-size:14px;color:var(--text)}
+.nav:hover{background:var(--hover)}
+.nav.on{background:var(--sel);font-weight:600}
+.nav svg{flex:0 0 auto;opacity:.75}
+.sidehead{font-size:11px;font-weight:600;color:var(--sub);padding:16px 10px 5px}
+#side .spacer{flex:1}
+#lang{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);
+  border-radius:8px;padding:6px 8px;font-size:13px;outline:0}
+.sidefoot{font-size:11px;color:var(--sub);padding:10px 10px 0;line-height:1.5}
+/* ---------- main ---------- */
+#main{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.page{max-width:1020px;margin:0 auto;padding:36px 44px 64px;animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+h1{font-size:32px;font-weight:700;letter-spacing:-.02em}
+.lede{color:var(--sub);font-size:15px;margin-top:6px}
+section{margin-top:38px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;
+  border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.sec-head h2{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.sec-head .hint{font-size:12px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line);
+  text-align:left;width:100%}
+.row:hover .rname{color:var(--link)}
+.icon{width:62px;height:62px;flex:0 0 62px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-weight:700;font-size:19px;letter-spacing:.02em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);overflow:hidden}
 .icon img{width:100%;height:100%;object-fit:cover}
-.name{font-size:19px;font-weight:750;word-break:break-all}.cat{color:var(--muted);font-size:13px}.tag{color:#d6dcf5;line-height:1.55;min-height:48px}
-.meta{color:var(--muted);font-size:13px;line-height:1.6}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}
-button,a.btn{border:0;border-radius:11px;padding:10px 15px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
-button:disabled{opacity:.55;cursor:wait}
-.primary{background:var(--accent);color:#fff;font-weight:700}.ghost{background:#232c4f;color:var(--text)}
-.badge{background:#f59e0b;color:#111;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;vertical-align:2px}
-.topic{background:#1d2a52;color:#a9bfff;border-radius:999px;padding:2px 9px;font-size:12px}
-.notice{max-width:1180px;margin:8px auto 0;padding:0 20px;color:#fbbf24;font-size:14px}
-.status{color:var(--muted);font-size:14px;min-height:20px}.center{text-align:center;margin:22px 0}
-dialog{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:20px;max-width:860px;width:calc(100% - 28px);max-height:90vh;padding:0}
-dialog::backdrop{background:rgba(0,0,0,.65)}.sheet{padding:24px;overflow:auto;max-height:90vh}
-pre{background:#0a0f22;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;max-height:46vh;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.55}
-.file{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer;background:#121936}
-.file:hover{border-color:var(--accent)}footer{max-width:1180px;margin:auto;padding:0 20px 34px;color:var(--muted);font-size:13px}
-[dir=rtl] .bar,[dir=rtl] .top{flex-direction:row-reverse}
-</style></head><body>
-<header><h1 id="title"></h1><p class="sub" id="sub"></p>
-<div class="bar"><input id="q" type="search"><span id="cats"></span>
-<label><span id="langLabel"></span> <select id="lang"></select></label></div></header>
-<p class="notice" id="notice" hidden></p>
-<main>
-<section><h2 id="pinnedTitle"></h2><div class="grid" id="grid"></div><p id="empty" hidden></p></section>
-<section><h2 id="exploreTitle"></h2><p class="hint" id="searchHint"></p>
-<div class="bar"><input id="gq" type="search"><button class="primary" id="searchBtn"></button>
-<select id="sort"></select></div>
-<div class="bar" id="charts"></div>
-<p class="status" id="status"></p>
-<div class="grid" id="grid2"></div>
-<div class="center"><button class="ghost" id="loadMore" hidden></button></div>
-</section></main>
-<footer id="footer"></footer>
-<dialog id="dlg"><div class="sheet" id="sheet"></div></dialog>
+.rmid{flex:1;min-width:0}
+.rname{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtag{font-size:13px;color:var(--sub);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.rmeta{font-size:12px;color:var(--sub);margin-top:3px}
+.get{flex:0 0 auto;background:var(--pill);color:var(--link);font-weight:700;font-size:13px;
+  border-radius:999px;padding:6px 20px;min-width:74px}
+.get:hover{background:var(--hover)}
+.get:disabled{color:var(--sub);cursor:default}
+.rank{width:26px;flex:0 0 26px;text-align:center;font-size:17px;font-weight:600;color:var(--sub)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tab{padding:6px 15px;border-radius:999px;background:var(--pill);font-size:13px;font-weight:500}
+.tab:hover{background:var(--hover)}
+.tab.on{background:var(--text);color:var(--bg)}
+.note{color:var(--sub);font-size:13px;padding:26px 2px;text-align:center}
+.more[hidden]{display:none}
+.more{display:block;margin:22px auto 0;color:var(--link);font-size:14px;font-weight:500}
+footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);
+  margin-top:48px;padding-top:16px}
+/* ---------- detail ---------- */
+.back{color:var(--link);font-size:14px;margin-bottom:22px;display:inline-block}
+.dhead{display:flex;gap:24px;align-items:center}
+.dicon{width:124px;height:124px;flex:0 0 124px;border-radius:27px;font-size:38px}
+.dhead h1{font-size:28px}
+.dhead .lede{margin-top:4px}
+.dactions{display:flex;gap:10px;margin-top:16px;align-items:center}
+.get.big{background:var(--blue);color:#fff;padding:8px 30px;font-size:14px}
+.get.big:hover{opacity:.88}
+.ghost{border:1px solid var(--line);border-radius:999px;padding:7px 18px;font-size:13px;font-weight:500}
+.ghost:hover{background:var(--hover)}
+.desc{font-size:15px;line-height:1.65;margin-top:8px;max-width:760px}
+.feats{list-style:none;margin-top:6px}
+.feats li{padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:8px}
+.info div{padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.info dt{font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+.info dd{font-size:14px;font-weight:600;margin-top:3px;word-break:break-all}
+.files{list-style:none}
+.files li{border-bottom:1px solid var(--line)}
+.files button,.files span{display:block;width:100%;text-align:left;padding:9px 2px;font-size:13.5px}
+.files button{color:var(--link)}
+pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;
+  font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto;
+  max-height:520px;white-space:pre;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:rgba(29,29,31,.92);
+  color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:.22s ease;max-width:82vw;text-align:center;z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){#side{display:none}.grid{grid-template-columns:1fr}
+  .page{padding:24px 20px 48px}.info{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand" id="brand"></div>
+    <div class="searchbox">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off">
+    </div>
+    <div id="nav"></div>
+    <div class="spacer"></div>
+    <select id="lang" aria-label="Language"></select>
+    <div class="sidefoot" id="sidefoot"></div>
+  </aside>
+  <main id="main"><div class="page" id="page"></div></main>
+</div>
+<div id="toast"></div>
 <script>
-const CATALOG={"owner": "3141156041-create", "langs": ["zh-CN", "en", "ja", "ko", "es", "fr", "de", "pt", "ru", "ar"], "ui": {"zh-CN": {"title": "GitHub 软件应用商店", "sub": "全 GitHub 软件 · 搜索收录 · 分类榜单 · 看代码 · 一键下载 · 我们 9 个置顶", "search": "筛选置顶 9 个…", "all": "全部", "security": "安全防护", "ai": "AI 工具", "productivity": "效率生活", "system": "系统工具", "download": "下载", "code": "看代码", "repo": "仓库", "releases": "全部版本", "detail": "详情", "features": "功能", "stars": "星标", "loading": "加载中…", "offline": "网络/API 不可用，已用内置目录；下载将打开 Releases/源码包", "noRelease": "暂无 Release，下载源码包", "pickOS": "选择系统下载", "viewFile": "查看文件", "back": "返回", "sourceZip": "源码 ZIP", "lang": "语言", "footer": "开源 MIT · 下载来自 GitHub Releases · 代码公开可查", "empty": "没找到软件", "latest": "最新版", "files": "仓库文件", "readme": "说明文档", "pinned": "📌 我们 9 个 · 置顶", "explore": "🌐 探索全 GitHub 软件", "globalSearch": "搜索全 GitHub 软件，如：视频下载 / language:python stars:>1000", "searchBtn": "搜索", "charts": "分类榜单", "chart_top": "🏆 热门总榜", "chart_ai": "AI", "chart_security": "安全", "chart_productivity": "效率", "chart_system": "系统/命令行", "chart_dev": "开发工具", "chart_game": "游戏", "chart_media": "影音", "chart_rising": "🔥 近30天新星", "sortStars": "按星标", "sortForks": "按 Fork", "sortUpdated": "最近更新", "sortBest": "最佳匹配", "forks": "Fork", "language": "语言", "license": "许可证", "updated": "更新于", "loadMore": "加载更多", "results": "个结果", "rateLimit": "GitHub API 限流了（未登录搜索约10次/分钟），稍等一分钟再试；置顶 9 个不受影响", "noDesc": "暂无简介", "pinnedBadge": "置顶", "checking": "正在找适合你系统的安装包…", "noAsset": "最新版没有适合你系统的安装包，已打开全部版本页", "searchHint": "支持 GitHub 搜索语法：topic:ai language:python stars:>1000"}, "en": {"title": "GitHub App Store", "sub": "All of GitHub · search · charts · source code · one-click download · our 9 pinned", "search": "Filter the pinned 9…", "all": "All", "security": "Security", "ai": "AI tools", "productivity": "Productivity", "system": "System", "download": "Download", "code": "View code", "repo": "Repo", "releases": "All releases", "detail": "Details", "features": "Features", "stars": "stars", "loading": "Loading…", "offline": "Network/API unavailable — built-in catalog shown; downloads open Releases/source zip", "noRelease": "No release yet — download source zip", "pickOS": "Download for your OS", "viewFile": "View file", "back": "Back", "sourceZip": "Source ZIP", "lang": "Language", "footer": "MIT open source · Downloads from GitHub Releases · Source is public", "empty": "No apps found", "latest": "Latest", "files": "Repository files", "readme": "README", "pinned": "📌 Our 9 · Pinned", "explore": "🌐 Explore all GitHub software", "globalSearch": "Search all GitHub, e.g. video downloader / language:python stars:>1000", "searchBtn": "Search", "charts": "Charts", "chart_top": "🏆 Top overall", "chart_ai": "AI", "chart_security": "Security", "chart_productivity": "Productivity", "chart_system": "System/CLI", "chart_dev": "Dev tools", "chart_game": "Games", "chart_media": "Media", "chart_rising": "🔥 Rising (30d)", "sortStars": "Most stars", "sortForks": "Most forks", "sortUpdated": "Recently updated", "sortBest": "Best match", "forks": "forks", "language": "Language", "license": "License", "updated": "Updated", "loadMore": "Load more", "results": "results", "rateLimit": "GitHub API rate limit (unauthenticated search ≈10/min) — wait a minute; the pinned 9 still work", "noDesc": "No description", "pinnedBadge": "Pinned", "checking": "Finding the installer for your OS…", "noAsset": "No installer for your OS in the latest release — opened all releases", "searchHint": "GitHub search syntax works: topic:ai language:python stars:>1000"}, "ja": {"title": "GitHub アプリストア", "sub": "GitHub全体 · 検索 · ランキング · コード · ワンクリックDL · 自作9本を固定", "search": "アプリ検索…", "all": "すべて", "security": "セキュリティ", "ai": "AIツール", "productivity": "効率", "system": "システム", "download": "ダウンロード", "code": "コードを見る", "repo": "リポジトリ", "releases": "全リリース", "detail": "詳細", "features": "機能", "stars": "スター", "loading": "読込中…", "offline": "API不可 — 内蔵カタログ表示中", "noRelease": "リリースなし — ソースZIP", "pickOS": "OSを選んでDL", "viewFile": "ファイル表示", "back": "戻る", "sourceZip": "ソースZIP", "lang": "言語", "footer": "MIT · GitHub ReleasesからDL · コード公開", "empty": "見つかりません", "latest": "最新", "files": "ファイル", "readme": "README", "pinned": "📌 自作9本 · 固定", "explore": "🌐 GitHub全体を探す", "globalSearch": "GitHub全体を検索（例: language:python stars:>1000）", "searchBtn": "検索", "charts": "ランキング", "chart_top": "🏆 総合人気", "chart_ai": "AI", "chart_security": "セキュリティ", "chart_productivity": "効率", "chart_system": "システム/CLI", "chart_dev": "開発ツール", "chart_game": "ゲーム", "chart_media": "メディア", "chart_rising": "🔥 30日の新星", "sortStars": "スター順", "sortForks": "Fork順", "sortUpdated": "更新順", "sortBest": "関連順", "forks": "Fork", "language": "言語", "license": "ライセンス", "updated": "更新", "loadMore": "もっと見る", "results": "件", "rateLimit": "GitHub API制限（未ログイン検索 約10回/分）。少し待って再試行", "noDesc": "説明なし", "pinnedBadge": "固定", "checking": "OS向けインストーラを探しています…", "noAsset": "OS向け資産なし — 全リリースを開きました", "searchHint": "GitHub検索構文対応: topic:ai language:python stars:>1000"}, "ko": {"title": "GitHub 앱 스토어", "sub": "GitHub 전체 · 검색 · 차트 · 코드 · 원클릭 다운로드 · 우리 9개 고정", "search": "앱 검색…", "all": "전체", "security": "보안", "ai": "AI 도구", "productivity": "생산성", "system": "시스템", "download": "다운로드", "code": "코드 보기", "repo": "저장소", "releases": "모든 릴리스", "detail": "상세", "features": "기능", "stars": "스타", "loading": "로딩 중…", "offline": "API 불가 — 내장 카탈로그 표시", "noRelease": "릴리스 없음 — 소스 ZIP", "pickOS": "OS 선택 다운로드", "viewFile": "파일 보기", "back": "뒤로", "sourceZip": "소스 ZIP", "lang": "언어", "footer": "MIT · GitHub Releases 다운로드 · 코드 공개", "empty": "앱 없음", "latest": "최신", "files": "저장소 파일", "readme": "README", "pinned": "📌 우리 9개 · 고정", "explore": "🌐 GitHub 전체 탐색", "globalSearch": "GitHub 전체 검색 (예: language:python stars:>1000)", "searchBtn": "검색", "charts": "카테고리 차트", "chart_top": "🏆 전체 인기", "chart_ai": "AI", "chart_security": "보안", "chart_productivity": "생산성", "chart_system": "시스템/CLI", "chart_dev": "개발 도구", "chart_game": "게임", "chart_media": "미디어", "chart_rising": "🔥 최근 30일 신성", "sortStars": "스타순", "sortForks": "Fork순", "sortUpdated": "최근 업데이트", "sortBest": "관련도순", "forks": "Fork", "language": "언어", "license": "라이선스", "updated": "업데이트", "loadMore": "더 보기", "results": "개 결과", "rateLimit": "GitHub API 제한(비로그인 검색 분당 약 10회). 잠시 후 다시 시도", "noDesc": "설명 없음", "pinnedBadge": "고정", "checking": "OS용 설치 파일을 찾는 중…", "noAsset": "OS용 파일 없음 — 모든 릴리스를 열었습니다", "searchHint": "GitHub 검색 문법 지원: topic:ai language:python stars:>1000"}, "es": {"title": "Tienda GitHub", "sub": "Todo GitHub · buscar · rankings · código · descarga en un clic · nuestros 9 fijados", "search": "Buscar apps…", "all": "Todo", "security": "Seguridad", "ai": "Herramientas IA", "productivity": "Productividad", "system": "Sistema", "download": "Descargar", "code": "Ver código", "repo": "Repo", "releases": "Versiones", "detail": "Detalles", "features": "Funciones", "stars": "estrellas", "loading": "Cargando…", "offline": "API no disponible — catálogo integrado", "noRelease": "Sin release — ZIP fuente", "pickOS": "Descargar para tu SO", "viewFile": "Ver archivo", "back": "Atrás", "sourceZip": "ZIP fuente", "lang": "Idioma", "footer": "MIT · Descargas de GitHub Releases · Código público", "empty": "Sin resultados", "latest": "Última", "files": "Archivos", "readme": "README", "pinned": "📌 Nuestros 9 · Fijados", "explore": "🌐 Explorar todo GitHub", "globalSearch": "Buscar en todo GitHub (ej. language:python stars:>1000)", "searchBtn": "Buscar", "charts": "Rankings", "chart_top": "🏆 Más populares", "chart_ai": "IA", "chart_security": "Seguridad", "chart_productivity": "Productividad", "chart_system": "Sistema/CLI", "chart_dev": "Desarrollo", "chart_game": "Juegos", "chart_media": "Multimedia", "chart_rising": "🔥 Novedades 30d", "sortStars": "Más estrellas", "sortForks": "Más forks", "sortUpdated": "Actualización reciente", "sortBest": "Mejor coincidencia", "forks": "forks", "language": "Lenguaje", "license": "Licencia", "updated": "Actualizado", "loadMore": "Cargar más", "results": "resultados", "rateLimit": "Límite de la API de GitHub (búsqueda sin login ≈10/min); espera un minuto", "noDesc": "Sin descripción", "pinnedBadge": "Fijado", "checking": "Buscando el instalador para tu SO…", "noAsset": "Sin instalador para tu SO — se abrieron las versiones", "searchHint": "Sintaxis de búsqueda GitHub: topic:ai language:python stars:>1000"}, "fr": {"title": "Boutique GitHub", "sub": "Tout GitHub · recherche · classements · code · téléchargement en un clic · nos 9 épinglés", "search": "Rechercher…", "all": "Tout", "security": "Sécurité", "ai": "Outils IA", "productivity": "Productivité", "system": "Système", "download": "Télécharger", "code": "Voir le code", "repo": "Dépôt", "releases": "Versions", "detail": "Détails", "features": "Fonctions", "stars": "étoiles", "loading": "Chargement…", "offline": "API indisponible — catalogue intégré", "noRelease": "Pas de release — ZIP source", "pickOS": "Télécharger pour votre OS", "viewFile": "Voir le fichier", "back": "Retour", "sourceZip": "ZIP source", "lang": "Langue", "footer": "MIT · Téléchargements GitHub Releases · Code public", "empty": "Aucune appli", "latest": "Dernière", "files": "Fichiers", "readme": "README", "pinned": "📌 Nos 9 · Épinglés", "explore": "🌐 Explorer tout GitHub", "globalSearch": "Rechercher dans tout GitHub (ex. language:python stars:>1000)", "searchBtn": "Rechercher", "charts": "Classements", "chart_top": "🏆 Populaires", "chart_ai": "IA", "chart_security": "Sécurité", "chart_productivity": "Productivité", "chart_system": "Système/CLI", "chart_dev": "Développement", "chart_game": "Jeux", "chart_media": "Médias", "chart_rising": "🔥 Nouveautés 30j", "sortStars": "Plus d'étoiles", "sortForks": "Plus de forks", "sortUpdated": "Mis à jour récemment", "sortBest": "Meilleure correspondance", "forks": "forks", "language": "Langage", "license": "Licence", "updated": "Mis à jour", "loadMore": "Charger plus", "results": "résultats", "rateLimit": "Limite API GitHub (recherche sans connexion ≈10/min) — attendez une minute", "noDesc": "Pas de description", "pinnedBadge": "Épinglé", "checking": "Recherche de l'installateur pour votre OS…", "noAsset": "Aucun installateur pour votre OS — versions ouvertes", "searchHint": "Syntaxe GitHub : topic:ai language:python stars:>1000"}, "de": {"title": "GitHub App Store", "sub": "Ganz GitHub · Suche · Charts · Code · Ein-Klick-Download · unsere 9 angeheftet", "search": "Apps suchen…", "all": "Alle", "security": "Sicherheit", "ai": "KI-Tools", "productivity": "Produktivität", "system": "System", "download": "Herunterladen", "code": "Code ansehen", "repo": "Repo", "releases": "Alle Releases", "detail": "Details", "features": "Funktionen", "stars": "Sterne", "loading": "Lädt…", "offline": "API nicht verfügbar — eingebauter Katalog", "noRelease": "Kein Release — Quell-ZIP", "pickOS": "Für Ihr OS laden", "viewFile": "Datei ansehen", "back": "Zurück", "sourceZip": "Quell-ZIP", "lang": "Sprache", "footer": "MIT · Downloads von GitHub Releases · Code öffentlich", "empty": "Keine Apps", "latest": "Neueste", "files": "Dateien", "readme": "README", "pinned": "📌 Unsere 9 · Angeheftet", "explore": "🌐 Ganz GitHub erkunden", "globalSearch": "Ganz GitHub durchsuchen (z. B. language:python stars:>1000)", "searchBtn": "Suchen", "charts": "Charts", "chart_top": "🏆 Beliebteste", "chart_ai": "KI", "chart_security": "Sicherheit", "chart_productivity": "Produktivität", "chart_system": "System/CLI", "chart_dev": "Entwicklung", "chart_game": "Spiele", "chart_media": "Medien", "chart_rising": "🔥 Neu (30 Tage)", "sortStars": "Meiste Sterne", "sortForks": "Meiste Forks", "sortUpdated": "Zuletzt aktualisiert", "sortBest": "Beste Übereinstimmung", "forks": "Forks", "language": "Sprache", "license": "Lizenz", "updated": "Aktualisiert", "loadMore": "Mehr laden", "results": "Ergebnisse", "rateLimit": "GitHub-API-Limit (Suche ohne Login ≈10/min) — kurz warten", "noDesc": "Keine Beschreibung", "pinnedBadge": "Angeheftet", "checking": "Installer für Ihr OS wird gesucht…", "noAsset": "Kein Installer für Ihr OS — alle Releases geöffnet", "searchHint": "GitHub-Suchsyntax: topic:ai language:python stars:>1000"}, "pt": {"title": "Loja GitHub", "sub": "Todo o GitHub · busca · rankings · código · download em um clique · nossos 9 fixados", "search": "Buscar apps…", "all": "Tudo", "security": "Segurança", "ai": "Ferramentas IA", "productivity": "Produtividade", "system": "Sistema", "download": "Baixar", "code": "Ver código", "repo": "Repo", "releases": "Versões", "detail": "Detalhes", "features": "Recursos", "stars": "estrelas", "loading": "Carregando…", "offline": "API indisponível — catálogo embutido", "noRelease": "Sem release — ZIP fonte", "pickOS": "Baixar para seu SO", "viewFile": "Ver arquivo", "back": "Voltar", "sourceZip": "ZIP fonte", "lang": "Idioma", "footer": "MIT · Downloads do GitHub Releases · Código público", "empty": "Nenhum app", "latest": "Última", "files": "Arquivos", "readme": "README", "pinned": "📌 Nossos 9 · Fixados", "explore": "🌐 Explorar todo o GitHub", "globalSearch": "Buscar em todo o GitHub (ex. language:python stars:>1000)", "searchBtn": "Buscar", "charts": "Rankings", "chart_top": "🏆 Mais populares", "chart_ai": "IA", "chart_security": "Segurança", "chart_productivity": "Produtividade", "chart_system": "Sistema/CLI", "chart_dev": "Desenvolvimento", "chart_game": "Jogos", "chart_media": "Mídia", "chart_rising": "🔥 Novos 30d", "sortStars": "Mais estrelas", "sortForks": "Mais forks", "sortUpdated": "Atualização recente", "sortBest": "Melhor correspondência", "forks": "forks", "language": "Linguagem", "license": "Licença", "updated": "Atualizado", "loadMore": "Carregar mais", "results": "resultados", "rateLimit": "Limite da API do GitHub (busca sem login ≈10/min) — aguarde um minuto", "noDesc": "Sem descrição", "pinnedBadge": "Fixado", "checking": "Procurando instalador para seu SO…", "noAsset": "Sem instalador para seu SO — versões abertas", "searchHint": "Sintaxe de busca GitHub: topic:ai language:python stars:>1000"}, "ru": {"title": "Магазин GitHub", "sub": "Весь GitHub · поиск · рейтинги · код · загрузка в один клик · наши 9 закреплены", "search": "Поиск приложений…", "all": "Все", "security": "Безопасность", "ai": "Инструменты ИИ", "productivity": "Продуктивность", "system": "Система", "download": "Скачать", "code": "Код", "repo": "Репозиторий", "releases": "Все релизы", "detail": "Подробнее", "features": "Функции", "stars": "звёзд", "loading": "Загрузка…", "offline": "API недоступно — встроенный каталог", "noRelease": "Нет релиза — ZIP исходников", "pickOS": "Скачать для вашей ОС", "viewFile": "Файл", "back": "Назад", "sourceZip": "ZIP исходников", "lang": "Язык", "footer": "MIT · Загрузки из GitHub Releases · Код открыт", "empty": "Ничего не найдено", "latest": "Последняя", "files": "Файлы", "readme": "README", "pinned": "📌 Наши 9 · Закреплено", "explore": "🌐 Весь GitHub", "globalSearch": "Поиск по всему GitHub (напр. language:python stars:>1000)", "searchBtn": "Найти", "charts": "Рейтинги", "chart_top": "🏆 Популярные", "chart_ai": "ИИ", "chart_security": "Безопасность", "chart_productivity": "Продуктивность", "chart_system": "Система/CLI", "chart_dev": "Разработка", "chart_game": "Игры", "chart_media": "Медиа", "chart_rising": "🔥 Новые за 30 дней", "sortStars": "По звёздам", "sortForks": "По форкам", "sortUpdated": "Недавно обновлённые", "sortBest": "По релевантности", "forks": "форков", "language": "Язык", "license": "Лицензия", "updated": "Обновлено", "loadMore": "Ещё", "results": "результатов", "rateLimit": "Лимит API GitHub (поиск без входа ≈10/мин) — подождите минуту", "noDesc": "Без описания", "pinnedBadge": "Закреплено", "checking": "Ищем установщик для вашей ОС…", "noAsset": "Нет установщика для вашей ОС — открыты все релизы", "searchHint": "Синтаксис поиска GitHub: topic:ai language:python stars:>1000"}, "ar": {"title": "متجر GitHub", "sub": "كل GitHub · بحث · تصنيفات · كود · تنزيل بنقرة واحدة · تطبيقاتنا 9 مثبّتة", "search": "ابحث عن تطبيق…", "all": "الكل", "security": "الأمان", "ai": "أدوات الذكاء الاصطناعي", "productivity": "الإنتاجية", "system": "النظام", "download": "تنزيل", "code": "عرض الكود", "repo": "المستودع", "releases": "كل الإصدارات", "detail": "التفاصيل", "features": "الميزات", "stars": "نجمة", "loading": "جارٍ التحميل…", "offline": "API غير متاح — الكتالوج المدمج", "noRelease": "لا إصدار بعد — ZIP المصدر", "pickOS": "التنزيل لنظامك", "viewFile": "عرض الملف", "back": "رجوع", "sourceZip": "ZIP المصدر", "lang": "اللغة", "footer": "MIT · التنزيل من GitHub Releases · الكود علني", "empty": "لا تطبيقات", "latest": "الأحدث", "files": "ملفات المستودع", "readme": "README", "pinned": "📌 تطبيقاتنا 9 · مثبّتة", "explore": "🌐 استكشاف كل GitHub", "globalSearch": "ابحث في كل GitHub (مثال: language:python stars:>1000)", "searchBtn": "بحث", "charts": "التصنيفات", "chart_top": "🏆 الأكثر شعبية", "chart_ai": "ذكاء اصطناعي", "chart_security": "الأمان", "chart_productivity": "الإنتاجية", "chart_system": "النظام/CLI", "chart_dev": "أدوات التطوير", "chart_game": "ألعاب", "chart_media": "وسائط", "chart_rising": "🔥 جديد 30 يومًا", "sortStars": "الأكثر نجومًا", "sortForks": "الأكثر نسخًا", "sortUpdated": "الأحدث تحديثًا", "sortBest": "الأفضل تطابقًا", "forks": "نسخ", "language": "اللغة", "license": "الترخيص", "updated": "حُدّث", "loadMore": "تحميل المزيد", "results": "نتيجة", "rateLimit": "حد API GitHub (البحث دون تسجيل ≈10/دقيقة) — انتظر دقيقة", "noDesc": "لا وصف", "pinnedBadge": "مثبّت", "checking": "جارٍ البحث عن مثبّت لنظامك…", "noAsset": "لا مثبّت لنظامك — فُتحت كل الإصدارات", "searchHint": "صيغة بحث GitHub: topic:ai language:python stars:>1000"}}, "apps": [{"id": "agent-skill-auditor", "cat": "security", "color": "#7c5cff", "glyph": "SA", "tag": ["AI技能安全审计：安装前查危险行为", "Audit AI skills for dangerous behaviour before installing", "AIスキルの危険な挙動を事前監査", "AI 스킬 위험 행위 사전 감사", "Audita habilidades de IA antes de instalar", "Auditez les compétences IA avant installation", "KI-Skills vor Installation prüfen", "Audite habilidades de IA antes de instalar", "Проверка навыков ИИ перед установкой", "تدقيق مهارات الذكاء الاصطناعي قبل التثبيت"], "desc_zh": "静态扫描 SKILL.md 与附带脚本，标出读 cookie、curl|sh、外传、遥测等风险，给严重程度、原因与修复建议。零依赖、不执行被扫代码、不联网，在线版可直接在浏览器用。", "desc_en": "Static scan of SKILL.md and bundled scripts: cookie access, curl|sh, exfiltration, telemetry — with severity, why it matters and fixes. Zero dependencies, never executes scanned code, fully offline; an online checker runs in your browser.", "feat_zh": ["10条危险规则+否定表述不误报", "JSON/SARIF输出接CI", "在线版浏览器直接用"], "feat_en": ["10 danger rules, negation-aware", "JSON/SARIF for CI", "Online checker in browser"], "repo": "https://github.com/3141156041-create/agent-skill-auditor", "releases": "https://github.com/3141156041-create/agent-skill-auditor/releases", "zip": "https://github.com/3141156041-create/agent-skill-auditor/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/agent-skill-auditor"}, {"id": "agent-guard", "cat": "security", "color": "#0ea5a4", "glyph": "AG", "tag": ["AI技能/MCP安装前门卫：体检打分放行拦截", "Gatekeeper for skills/MCP: score, allow, restrict or block", "スキル/MCPの門番：採点して許可・制限・遮断", "스킬/MCP 문지기: 점수·허용·제한·차단", "Portero de habilidades/MCP: puntúa y bloquea", "Gardien compétences/MCP : note et bloque", "Türsteher für Skills/MCP: Score & Blockade", "Porteiro de habilidades/MCP: pontua e bloqueia", "Привратник навыков/MCP: оценка и блокировка", "حارس المهارات/MCP: تقييم وسماح أو حظر"], "desc_zh": "安装前体检技能与 MCP 配置，14条规则扫描，权限翻译成人话，0–100安全分与放行/限制/拦截裁决，附禁用清单。密钥脱敏，只显键名。", "desc_en": "Pre-install check for skills and MCP configs: 14 rules, permissions in plain language, 0–100 score with ALLOW / RESTRICT / BLOCK verdict and a disable checklist. Secrets redacted.", "feat_zh": ["权限说人话", "0–100分+A–F评级", "禁用清单可照做"], "feat_en": ["Plain-language permissions", "0–100 score, A–F grade", "Actionable disable checklist"], "repo": "https://github.com/3141156041-create/agent-guard", "releases": "https://github.com/3141156041-create/agent-guard/releases", "zip": "https://github.com/3141156041-create/agent-guard/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/agent-guard"}, {"id": "agent-undo", "cat": "security", "color": "#f59e0b", "glyph": "AU", "tag": ["Agent保险丝：快照、危险命令拦截、一键撤销", "Safety fuse: snapshots, dangerous-command check, one-step undo", "Agentのヒューズ：スナップショットと一括取消", "에이전트 퓨즈: 스냅샷·위험 명령·원클릭 취소", "Fusible del agente: copias, comandos peligrosos, deshacer", "Fusible agent : instantanés, commandes dangereuses, annulation", "Agent-Sicherung: Snapshots, Gefahrenprüfung, Undo", "Fusível do agente: snapshots, comandos perigosos, desfazer", "Предохранитель агента: снимки, опасные команды, откат", "صمام أمان الوكيل: لقطات وأوامر خطيرة وتراجع"], "desc_zh": "Agent 开工前自动快照，16条危险命令规则只判断不执行，改坏一键 diff/恢复，恢复前再快照，误恢复也能撤销。", "desc_en": "Snapshot before your agent works, judge 16 dangerous-command patterns without executing them, diff and restore in one step — restore itself is undoable.", "feat_zh": ["增量快照硬链接复用", "退出码接hook熔断", "恢复前自动快照"], "feat_en": ["Incremental hard-link snapshots", "Hook-friendly exit codes", "Pre-restore auto-snapshot"], "repo": "https://github.com/3141156041-create/agent-undo", "releases": "https://github.com/3141156041-create/agent-undo/releases", "zip": "https://github.com/3141156041-create/agent-undo/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/agent-undo"}, {"id": "ai-privacy-scrub", "cat": "security", "color": "#ec4899", "glyph": "PS", "tag": ["隐私脱敏：发给AI前先打码，答完一键还原", "Scrub private data before AI, restore placeholders after", "AIに送る前に匿名化、回答後に復元", "AI 전송 전 비식별화, 답변 후 복원", "Oculta datos privados antes de la IA y restaura después", "Masquez les données privées avant l'IA, restaurez après", "Private Daten vor KI schwärzen, danach wiederherstellen", "Oculte dados privados antes da IA e restaure depois", "Скрывайте личные данные перед ИИ и восстанавливайте", "إخفاء البيانات الخاصة قبل الذكاء الاصطناعي واستعادتها"], "desc_zh": "本地检测14类敏感信息（身份证/银行卡/API密钥/手机号等，校验位防误报），打码/占位符/假数据三种替换，占位符可把 AI 回复一键还原。零依赖不联网。", "desc_en": "Detect 14 kinds of sensitive data locally (ID, bank card, API keys, phone… with checksum guards), replace by mask/placeholder/fake data, then restore placeholders in the AI reply. Offline, zero dependencies.", "feat_zh": ["校验位防误报", "可还原占位符", "--check退出码接脚本"], "feat_en": ["Checksum-guarded detection", "Restorable placeholders", "Scriptable --check exit codes"], "repo": "https://github.com/3141156041-create/ai-privacy-scrub", "releases": "https://github.com/3141156041-create/ai-privacy-scrub/releases", "zip": "https://github.com/3141156041-create/ai-privacy-scrub/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/ai-privacy-scrub"}, {"id": "ai-wallet-guard", "cat": "ai", "color": "#22c55e", "glyph": "WG", "tag": ["AI钱包管家：记账、预算上限、超支提醒、省钱报告", "AI wallet: cost tracking, budgets, overspend alerts, savings", "AI財布：費用記録・予算・超過警告・節約レポート", "AI 지갑: 비용 기록·예산·초과 알림·절약 보고", "Cartera IA: gastos, presupuestos, alertas y ahorro", "Portefeuille IA : coûts, budgets, alertes, économies", "KI-Geldbeutel: Kosten, Budgets, Warnungen, Sparbericht", "Carteira IA: custos, orçamentos, alertas e economia", "Кошелёк ИИ: расходы, бюджеты, предупреждения, экономия", "محفظة الذكاء الاصطناعي: تكاليف وميزانيات وتنبيهات وتوفير"], "desc_zh": "统一记录各 AI 工具 token 用量与花费，内置12个模型价目表自动算人民币，每日/每月/单工具预算，80%警告超支报警，省钱报告揪闲置订阅。账本只存本机。", "desc_en": "Track token usage and cost across AI tools with a built-in price table for 12 models, daily/monthly/per-tool budgets, 80% warnings and overspend alerts, plus a savings report that finds idle subscriptions. Ledger stays local.", "feat_zh": ["12模型价目可改", "预算熔断退出码", "闲置订阅清单"], "feat_en": ["Editable 12-model prices", "Budget exit codes", "Idle-subscription finder"], "repo": "https://github.com/3141156041-create/ai-wallet-guard", "releases": "https://github.com/3141156041-create/ai-wallet-guard/releases", "zip": "https://github.com/3141156041-create/ai-wallet-guard/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/ai-wallet-guard"}, {"id": "local-llm-helper", "cat": "ai", "color": "#3b82f6", "glyph": "LL", "tag": ["一键部署本地大模型：按配置推荐25个模型", "One-click local LLM: 25 models matched to your hardware", "ローカルLLM一括導入：25モデルを構成に合わせて推薦", "로컬 LLM 원클릭: 사양별 25개 모델 추천", "LLM local en un clic: 25 modelos según tu hardware", "LLM local en un clic : 25 modèles selon votre matériel", "Lokales LLM per Klick: 25 Modelle passend zur Hardware", "LLM local em um clique: 25 modelos para seu hardware", "Локальная LLM в один клик: 25 моделей под железо", "نموذج محلي بنقرة واحدة: 25 نموذجًا حسب جهازك"], "desc_zh": "检测内存/显存/CPU，从阿里、DeepSeek、Meta、Google、微软、OpenAI 等25个开源模型里按中文/代码/推理/看图推荐能跑的，一键装 Ollama 下载开聊。", "desc_en": "Detect RAM/VRAM/CPU and recommend runnable models from 25 open models (Qwen, DeepSeek, Llama, Gemma, Phi, gpt-oss…) by use case, then install Ollama and download in one click.", "feat_zh": ["全速/可跑/跑不动三档", "中文优先Qwen推理DeepSeek", "确认后才安装下载"], "feat_en": ["Full-speed / runnable / no tiers", "Use-case ranking", "Installs only after confirmation"], "repo": "https://github.com/3141156041-create/local-llm-helper", "releases": "https://github.com/3141156041-create/local-llm-helper/releases", "zip": "https://github.com/3141156041-create/local-llm-helper/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/local-llm-helper"}, {"id": "memory-vault", "cat": "productivity", "color": "#a855f7", "glyph": "MV", "tag": ["本地第二大脑：笔记导入、检索、带出处问答", "Local second brain: import notes, search, cited Q&A", "ローカル第二の脳：メモ取込・検索・出典付きQA", "로컬 두 번째 뇌: 노트 가져오기·검색·출처 QA", "Segundo cerebro local: notas, búsqueda y respuestas con fuentes", "Second cerveau local : notes, recherche, réponses sourcées", "Lokales Zweitgehirn: Notizen, Suche, Antworten mit Quellen", "Segundo cérebro local: notas, busca e respostas com fontes", "Локальный второй мозг: заметки, поиск, ответы с источниками", "عقل ثانٍ محلي: ملاحظات وبحث وإجابات بالمصادر"], "desc_zh": "txt/md 一键导入去重，本地 TF-IDF 全文检索，抽取式问答原句摘录带文件:行号出处，无答案明说不编造。纯 Markdown 记忆库，不联网无数据库。", "desc_en": "Import txt/md with dedup, local TF-IDF search, and extractive Q&A quoting your own sentences with file:line citations — no answer means it says so. Plain Markdown vault, no network, no database.", "feat_zh": ["中日文切分检索", "答案必带出处", "Markdown不锁定"], "feat_en": ["CJK-aware indexing", "Every answer cited", "No lock-in Markdown"], "repo": "https://github.com/3141156041-create/memory-vault", "releases": "https://github.com/3141156041-create/memory-vault/releases", "zip": "https://github.com/3141156041-create/memory-vault/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/memory-vault"}, {"id": "ai-anti-scam", "cat": "productivity", "color": "#ef4444", "glyph": "AS", "tag": ["AI防骗助手：识别换脸语音诈骗，帮爸妈先停核实", "Anti-scam: spot face/voice-clone scams, help parents verify", "詐欺対策：顔・声クローン詐欺を見抜く", "사기 방지: 얼굴·음성 복제 사기 탐지", "Antifraude: detecta estafas con cara/voz clonada", "Anti-arnaque : détectez les clones visage/voix", "Anti-Betrug: Gesicht-/Stimmklon-Betrug erkennen", "Antigolpe: detecte golpes de rosto/voz clonada", "Антимошенник: распознавание клонов лица и голоса", "مكافحة الاحتيال: كشف استنساخ الوجه والصوت"], "desc_zh": "粘贴可疑消息或通话转写，14类诈骗信号检测，0–100风险分与疑似骗局类型，--for-parents 大白话模式。离线零依赖，关键词覆盖10语种。", "desc_en": "Paste a suspicious message or call transcript: 14 scam-signal detectors, 0–100 risk score, likely scam type and plain-language advice (--for-parents). Offline, keywords in 10 languages.", "feat_zh": ["14类信号+组合加分", "大白话父母模式", "离线不上传"], "feat_en": ["14 signals + combo scoring", "Plain-language parent mode", "Fully offline"], "repo": "https://github.com/3141156041-create/ai-anti-scam", "releases": "https://github.com/3141156041-create/ai-anti-scam/releases", "zip": "https://github.com/3141156041-create/ai-anti-scam/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/ai-anti-scam"}, {"id": "hackintosh-helper", "cat": "system", "color": "#64748b", "glyph": "HH", "tag": ["一键黑苹果适配：硬件检测、兼容判断、安装向导", "Hackintosh helper: hardware check, compatibility, install wizard", "Hackintosh支援：ハード検出・互換判定・導入ガイド", "해킨토시 도우미: 하드웨어·호환성·설치 가이드", "Ayudante Hackintosh: hardware, compatibilidad e instalación", "Assistant Hackintosh : matériel, compatibilité, installation", "Hackintosh-Helfer: Hardware, Kompatibilität, Installation", "Assistente Hackintosh: hardware, compatibilidade e instalação", "Помощник Hackintosh: железо, совместимость, установка", "مساعد هاكنتوش: العتاد والتوافق والتثبيت"], "desc_zh": "检测或手填 CPU/GPU/网卡，给兼容结论与最适配 macOS 版本，OpenCore 官方 macrecovery 从 Apple 服务器下载恢复镜像，USB 启动盘与 EFI 配置建议。不打包分发 macOS 镜像。", "desc_en": "Detect or enter CPU/GPU/network, get a compatibility verdict and best-fit macOS, download the recovery image from Apple via OpenCore macrecovery, plus USB and EFI guidance. No macOS image redistribution.", "feat_zh": ["避坑判断先行", "官方恢复镜像下载", "SMBIOS/kext清单"], "feat_en": ["Pitfall check first", "Official recovery download", "SMBIOS/kext checklist"], "repo": "https://github.com/3141156041-create/hackintosh-helper", "releases": "https://github.com/3141156041-create/hackintosh-helper/releases", "zip": "https://github.com/3141156041-create/hackintosh-helper/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/hackintosh-helper"}], "charts": [{"id": "top", "query": "stars:>20000 archived:false fork:false"}, {"id": "ai", "query": "topic:artificial-intelligence stars:>500 archived:false fork:false"}, {"id": "security", "query": "topic:security stars:>500 archived:false fork:false"}, {"id": "productivity", "query": "topic:productivity stars:>300 archived:false fork:false"}, {"id": "system", "query": "topic:cli stars:>1000 archived:false fork:false"}, {"id": "dev", "query": "topic:developer-tools stars:>500 archived:false fork:false"}, {"id": "game", "query": "topic:game stars:>1000 archived:false fork:false"}, {"id": "media", "query": "topic:video stars:>500 archived:false fork:false"}, {"id": "rising", "query": "created:>{since30} stars:>100 archived:false fork:false"}]};
-const LANGNAMES={"zh-CN":"简体中文",en:"English",ja:"日本語",ko:"한국어",es:"Español",fr:"Français",de:"Deutsch",pt:"Português",ru:"Русский",ar:"العربية"};
-let lang=localStorage.getItem("gas-lang")||(CATALOG.langs.find(l=>navigator.language&&navigator.language.toLowerCase().startsWith(l.split("-")[0]))||"zh-CN");
-let cat="all", chart="top", page=1, total=0, currentQuery="", external=[], searching=false;
-const registry=new Map(); // key -> normalized app (pinned + external)
-const $=s=>document.querySelector(s), ui=()=>CATALOG.ui[lang]||CATALOG.ui.en;
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>n==null?"":new Intl.NumberFormat(lang,{notation:"compact",maximumFractionDigits:1}).format(n);
-const tagline=a=>a.tag[CATALOG.langs.indexOf(lang)]||a.tag[1];
-const desc=a=>lang==="zh-CN"?a.desc_zh:a.desc_en, feats=a=>lang==="zh-CN"?a.feat_zh:a.feat_en;
-function osKey(){const p=(navigator.platform||"")+" "+navigator.userAgent;return /Win/i.test(p)?"windows":/Mac/i.test(p)?"macos":"linux"}
-const encPath=p=>p.split("/").map(encodeURIComponent).join("/");
+"use strict";
+const CATALOG = {"owner": "3141156041-create", "langs": ["zh-CN", "en", "ja", "ko", "es", "fr", "de", "pt", "ru", "ar"], "ui": {"zh-CN": {"title": "GitHub 软件应用商店", "sub": "全 GitHub 软件 · 搜索收录 · 分类榜单 · 看代码 · 一键下载 · 我们 9 个置顶", "search": "筛选置顶 9 个…", "all": "全部", "security": "安全防护", "ai": "AI 工具", "productivity": "效率生活", "system": "系统工具", "download": "下载", "code": "看代码", "repo": "仓库", "releases": "全部版本", "detail": "详情", "features": "功能", "stars": "星标", "loading": "加载中…", "offline": "网络/API 不可用，已用内置目录；下载将打开 Releases/源码包", "noRelease": "暂无 Release，下载源码包", "pickOS": "选择系统下载", "viewFile": "查看文件", "back": "返回", "sourceZip": "源码 ZIP", "lang": "语言", "footer": "开源 MIT · 下载来自 GitHub Releases · 代码公开可查", "empty": "没找到软件", "latest": "最新版", "files": "仓库文件", "readme": "说明文档", "pinned": "📌 我们 9 个 · 置顶", "explore": "🌐 探索全 GitHub 软件", "globalSearch": "搜索全 GitHub 软件，如：视频下载 / language:python stars:>1000", "searchBtn": "搜索", "charts": "分类榜单", "chart_top": "🏆 热门总榜", "chart_ai": "AI", "chart_security": "安全", "chart_productivity": "效率", "chart_system": "系统/命令行", "chart_dev": "开发工具", "chart_game": "游戏", "chart_media": "影音", "chart_rising": "🔥 近30天新星", "sortStars": "按星标", "sortForks": "按 Fork", "sortUpdated": "最近更新", "sortBest": "最佳匹配", "forks": "Fork", "language": "语言", "license": "许可证", "updated": "更新于", "loadMore": "加载更多", "results": "个结果", "rateLimit": "GitHub API 限流了（未登录搜索约10次/分钟），稍等一分钟再试；置顶 9 个不受影响", "noDesc": "暂无简介", "pinnedBadge": "置顶", "checking": "正在找适合你系统的安装包…", "noAsset": "最新版没有适合你系统的安装包，已打开全部版本页", "searchHint": "支持 GitHub 搜索语法：topic:ai language:python stars:>1000"}, "en": {"title": "GitHub App Store", "sub": "All of GitHub · search · charts · source code · one-click download · our 9 pinned", "search": "Filter the pinned 9…", "all": "All", "security": "Security", "ai": "AI tools", "productivity": "Productivity", "system": "System", "download": "Download", "code": "View code", "repo": "Repo", "releases": "All releases", "detail": "Details", "features": "Features", "stars": "stars", "loading": "Loading…", "offline": "Network/API unavailable — built-in catalog shown; downloads open Releases/source zip", "noRelease": "No release yet — download source zip", "pickOS": "Download for your OS", "viewFile": "View file", "back": "Back", "sourceZip": "Source ZIP", "lang": "Language", "footer": "MIT open source · Downloads from GitHub Releases · Source is public", "empty": "No apps found", "latest": "Latest", "files": "Repository files", "readme": "README", "pinned": "📌 Our 9 · Pinned", "explore": "🌐 Explore all GitHub software", "globalSearch": "Search all GitHub, e.g. video downloader / language:python stars:>1000", "searchBtn": "Search", "charts": "Charts", "chart_top": "🏆 Top overall", "chart_ai": "AI", "chart_security": "Security", "chart_productivity": "Productivity", "chart_system": "System/CLI", "chart_dev": "Dev tools", "chart_game": "Games", "chart_media": "Media", "chart_rising": "🔥 Rising (30d)", "sortStars": "Most stars", "sortForks": "Most forks", "sortUpdated": "Recently updated", "sortBest": "Best match", "forks": "forks", "language": "Language", "license": "License", "updated": "Updated", "loadMore": "Load more", "results": "results", "rateLimit": "GitHub API rate limit (unauthenticated search ≈10/min) — wait a minute; the pinned 9 still work", "noDesc": "No description", "pinnedBadge": "Pinned", "checking": "Finding the installer for your OS…", "noAsset": "No installer for your OS in the latest release — opened all releases", "searchHint": "GitHub search syntax works: topic:ai language:python stars:>1000"}, "ja": {"title": "GitHub アプリストア", "sub": "GitHub全体 · 検索 · ランキング · コード · ワンクリックDL · 自作9本を固定", "search": "アプリ検索…", "all": "すべて", "security": "セキュリティ", "ai": "AIツール", "productivity": "効率", "system": "システム", "download": "ダウンロード", "code": "コードを見る", "repo": "リポジトリ", "releases": "全リリース", "detail": "詳細", "features": "機能", "stars": "スター", "loading": "読込中…", "offline": "API不可 — 内蔵カタログ表示中", "noRelease": "リリースなし — ソースZIP", "pickOS": "OSを選んでDL", "viewFile": "ファイル表示", "back": "戻る", "sourceZip": "ソースZIP", "lang": "言語", "footer": "MIT · GitHub ReleasesからDL · コード公開", "empty": "見つかりません", "latest": "最新", "files": "ファイル", "readme": "README", "pinned": "📌 自作9本 · 固定", "explore": "🌐 GitHub全体を探す", "globalSearch": "GitHub全体を検索（例: language:python stars:>1000）", "searchBtn": "検索", "charts": "ランキング", "chart_top": "🏆 総合人気", "chart_ai": "AI", "chart_security": "セキュリティ", "chart_productivity": "効率", "chart_system": "システム/CLI", "chart_dev": "開発ツール", "chart_game": "ゲーム", "chart_media": "メディア", "chart_rising": "🔥 30日の新星", "sortStars": "スター順", "sortForks": "Fork順", "sortUpdated": "更新順", "sortBest": "関連順", "forks": "Fork", "language": "言語", "license": "ライセンス", "updated": "更新", "loadMore": "もっと見る", "results": "件", "rateLimit": "GitHub API制限（未ログイン検索 約10回/分）。少し待って再試行", "noDesc": "説明なし", "pinnedBadge": "固定", "checking": "OS向けインストーラを探しています…", "noAsset": "OS向け資産なし — 全リリースを開きました", "searchHint": "GitHub検索構文対応: topic:ai language:python stars:>1000"}, "ko": {"title": "GitHub 앱 스토어", "sub": "GitHub 전체 · 검색 · 차트 · 코드 · 원클릭 다운로드 · 우리 9개 고정", "search": "앱 검색…", "all": "전체", "security": "보안", "ai": "AI 도구", "productivity": "생산성", "system": "시스템", "download": "다운로드", "code": "코드 보기", "repo": "저장소", "releases": "모든 릴리스", "detail": "상세", "features": "기능", "stars": "스타", "loading": "로딩 중…", "offline": "API 불가 — 내장 카탈로그 표시", "noRelease": "릴리스 없음 — 소스 ZIP", "pickOS": "OS 선택 다운로드", "viewFile": "파일 보기", "back": "뒤로", "sourceZip": "소스 ZIP", "lang": "언어", "footer": "MIT · GitHub Releases 다운로드 · 코드 공개", "empty": "앱 없음", "latest": "최신", "files": "저장소 파일", "readme": "README", "pinned": "📌 우리 9개 · 고정", "explore": "🌐 GitHub 전체 탐색", "globalSearch": "GitHub 전체 검색 (예: language:python stars:>1000)", "searchBtn": "검색", "charts": "카테고리 차트", "chart_top": "🏆 전체 인기", "chart_ai": "AI", "chart_security": "보안", "chart_productivity": "생산성", "chart_system": "시스템/CLI", "chart_dev": "개발 도구", "chart_game": "게임", "chart_media": "미디어", "chart_rising": "🔥 최근 30일 신성", "sortStars": "스타순", "sortForks": "Fork순", "sortUpdated": "최근 업데이트", "sortBest": "관련도순", "forks": "Fork", "language": "언어", "license": "라이선스", "updated": "업데이트", "loadMore": "더 보기", "results": "개 결과", "rateLimit": "GitHub API 제한(비로그인 검색 분당 약 10회). 잠시 후 다시 시도", "noDesc": "설명 없음", "pinnedBadge": "고정", "checking": "OS용 설치 파일을 찾는 중…", "noAsset": "OS용 파일 없음 — 모든 릴리스를 열었습니다", "searchHint": "GitHub 검색 문법 지원: topic:ai language:python stars:>1000"}, "es": {"title": "Tienda GitHub", "sub": "Todo GitHub · buscar · rankings · código · descarga en un clic · nuestros 9 fijados", "search": "Buscar apps…", "all": "Todo", "security": "Seguridad", "ai": "Herramientas IA", "productivity": "Productividad", "system": "Sistema", "download": "Descargar", "code": "Ver código", "repo": "Repo", "releases": "Versiones", "detail": "Detalles", "features": "Funciones", "stars": "estrellas", "loading": "Cargando…", "offline": "API no disponible — catálogo integrado", "noRelease": "Sin release — ZIP fuente", "pickOS": "Descargar para tu SO", "viewFile": "Ver archivo", "back": "Atrás", "sourceZip": "ZIP fuente", "lang": "Idioma", "footer": "MIT · Descargas de GitHub Releases · Código público", "empty": "Sin resultados", "latest": "Última", "files": "Archivos", "readme": "README", "pinned": "📌 Nuestros 9 · Fijados", "explore": "🌐 Explorar todo GitHub", "globalSearch": "Buscar en todo GitHub (ej. language:python stars:>1000)", "searchBtn": "Buscar", "charts": "Rankings", "chart_top": "🏆 Más populares", "chart_ai": "IA", "chart_security": "Seguridad", "chart_productivity": "Productividad", "chart_system": "Sistema/CLI", "chart_dev": "Desarrollo", "chart_game": "Juegos", "chart_media": "Multimedia", "chart_rising": "🔥 Novedades 30d", "sortStars": "Más estrellas", "sortForks": "Más forks", "sortUpdated": "Actualización reciente", "sortBest": "Mejor coincidencia", "forks": "forks", "language": "Lenguaje", "license": "Licencia", "updated": "Actualizado", "loadMore": "Cargar más", "results": "resultados", "rateLimit": "Límite de la API de GitHub (búsqueda sin login ≈10/min); espera un minuto", "noDesc": "Sin descripción", "pinnedBadge": "Fijado", "checking": "Buscando el instalador para tu SO…", "noAsset": "Sin instalador para tu SO — se abrieron las versiones", "searchHint": "Sintaxis de búsqueda GitHub: topic:ai language:python stars:>1000"}, "fr": {"title": "Boutique GitHub", "sub": "Tout GitHub · recherche · classements · code · téléchargement en un clic · nos 9 épinglés", "search": "Rechercher…", "all": "Tout", "security": "Sécurité", "ai": "Outils IA", "productivity": "Productivité", "system": "Système", "download": "Télécharger", "code": "Voir le code", "repo": "Dépôt", "releases": "Versions", "detail": "Détails", "features": "Fonctions", "stars": "étoiles", "loading": "Chargement…", "offline": "API indisponible — catalogue intégré", "noRelease": "Pas de release — ZIP source", "pickOS": "Télécharger pour votre OS", "viewFile": "Voir le fichier", "back": "Retour", "sourceZip": "ZIP source", "lang": "Langue", "footer": "MIT · Téléchargements GitHub Releases · Code public", "empty": "Aucune appli", "latest": "Dernière", "files": "Fichiers", "readme": "README", "pinned": "📌 Nos 9 · Épinglés", "explore": "🌐 Explorer tout GitHub", "globalSearch": "Rechercher dans tout GitHub (ex. language:python stars:>1000)", "searchBtn": "Rechercher", "charts": "Classements", "chart_top": "🏆 Populaires", "chart_ai": "IA", "chart_security": "Sécurité", "chart_productivity": "Productivité", "chart_system": "Système/CLI", "chart_dev": "Développement", "chart_game": "Jeux", "chart_media": "Médias", "chart_rising": "🔥 Nouveautés 30j", "sortStars": "Plus d'étoiles", "sortForks": "Plus de forks", "sortUpdated": "Mis à jour récemment", "sortBest": "Meilleure correspondance", "forks": "forks", "language": "Langage", "license": "Licence", "updated": "Mis à jour", "loadMore": "Charger plus", "results": "résultats", "rateLimit": "Limite API GitHub (recherche sans connexion ≈10/min) — attendez une minute", "noDesc": "Pas de description", "pinnedBadge": "Épinglé", "checking": "Recherche de l'installateur pour votre OS…", "noAsset": "Aucun installateur pour votre OS — versions ouvertes", "searchHint": "Syntaxe GitHub : topic:ai language:python stars:>1000"}, "de": {"title": "GitHub App Store", "sub": "Ganz GitHub · Suche · Charts · Code · Ein-Klick-Download · unsere 9 angeheftet", "search": "Apps suchen…", "all": "Alle", "security": "Sicherheit", "ai": "KI-Tools", "productivity": "Produktivität", "system": "System", "download": "Herunterladen", "code": "Code ansehen", "repo": "Repo", "releases": "Alle Releases", "detail": "Details", "features": "Funktionen", "stars": "Sterne", "loading": "Lädt…", "offline": "API nicht verfügbar — eingebauter Katalog", "noRelease": "Kein Release — Quell-ZIP", "pickOS": "Für Ihr OS laden", "viewFile": "Datei ansehen", "back": "Zurück", "sourceZip": "Quell-ZIP", "lang": "Sprache", "footer": "MIT · Downloads von GitHub Releases · Code öffentlich", "empty": "Keine Apps", "latest": "Neueste", "files": "Dateien", "readme": "README", "pinned": "📌 Unsere 9 · Angeheftet", "explore": "🌐 Ganz GitHub erkunden", "globalSearch": "Ganz GitHub durchsuchen (z. B. language:python stars:>1000)", "searchBtn": "Suchen", "charts": "Charts", "chart_top": "🏆 Beliebteste", "chart_ai": "KI", "chart_security": "Sicherheit", "chart_productivity": "Produktivität", "chart_system": "System/CLI", "chart_dev": "Entwicklung", "chart_game": "Spiele", "chart_media": "Medien", "chart_rising": "🔥 Neu (30 Tage)", "sortStars": "Meiste Sterne", "sortForks": "Meiste Forks", "sortUpdated": "Zuletzt aktualisiert", "sortBest": "Beste Übereinstimmung", "forks": "Forks", "language": "Sprache", "license": "Lizenz", "updated": "Aktualisiert", "loadMore": "Mehr laden", "results": "Ergebnisse", "rateLimit": "GitHub-API-Limit (Suche ohne Login ≈10/min) — kurz warten", "noDesc": "Keine Beschreibung", "pinnedBadge": "Angeheftet", "checking": "Installer für Ihr OS wird gesucht…", "noAsset": "Kein Installer für Ihr OS — alle Releases geöffnet", "searchHint": "GitHub-Suchsyntax: topic:ai language:python stars:>1000"}, "pt": {"title": "Loja GitHub", "sub": "Todo o GitHub · busca · rankings · código · download em um clique · nossos 9 fixados", "search": "Buscar apps…", "all": "Tudo", "security": "Segurança", "ai": "Ferramentas IA", "productivity": "Produtividade", "system": "Sistema", "download": "Baixar", "code": "Ver código", "repo": "Repo", "releases": "Versões", "detail": "Detalhes", "features": "Recursos", "stars": "estrelas", "loading": "Carregando…", "offline": "API indisponível — catálogo embutido", "noRelease": "Sem release — ZIP fonte", "pickOS": "Baixar para seu SO", "viewFile": "Ver arquivo", "back": "Voltar", "sourceZip": "ZIP fonte", "lang": "Idioma", "footer": "MIT · Downloads do GitHub Releases · Código público", "empty": "Nenhum app", "latest": "Última", "files": "Arquivos", "readme": "README", "pinned": "📌 Nossos 9 · Fixados", "explore": "🌐 Explorar todo o GitHub", "globalSearch": "Buscar em todo o GitHub (ex. language:python stars:>1000)", "searchBtn": "Buscar", "charts": "Rankings", "chart_top": "🏆 Mais populares", "chart_ai": "IA", "chart_security": "Segurança", "chart_productivity": "Produtividade", "chart_system": "Sistema/CLI", "chart_dev": "Desenvolvimento", "chart_game": "Jogos", "chart_media": "Mídia", "chart_rising": "🔥 Novos 30d", "sortStars": "Mais estrelas", "sortForks": "Mais forks", "sortUpdated": "Atualização recente", "sortBest": "Melhor correspondência", "forks": "forks", "language": "Linguagem", "license": "Licença", "updated": "Atualizado", "loadMore": "Carregar mais", "results": "resultados", "rateLimit": "Limite da API do GitHub (busca sem login ≈10/min) — aguarde um minuto", "noDesc": "Sem descrição", "pinnedBadge": "Fixado", "checking": "Procurando instalador para seu SO…", "noAsset": "Sem instalador para seu SO — versões abertas", "searchHint": "Sintaxe de busca GitHub: topic:ai language:python stars:>1000"}, "ru": {"title": "Магазин GitHub", "sub": "Весь GitHub · поиск · рейтинги · код · загрузка в один клик · наши 9 закреплены", "search": "Поиск приложений…", "all": "Все", "security": "Безопасность", "ai": "Инструменты ИИ", "productivity": "Продуктивность", "system": "Система", "download": "Скачать", "code": "Код", "repo": "Репозиторий", "releases": "Все релизы", "detail": "Подробнее", "features": "Функции", "stars": "звёзд", "loading": "Загрузка…", "offline": "API недоступно — встроенный каталог", "noRelease": "Нет релиза — ZIP исходников", "pickOS": "Скачать для вашей ОС", "viewFile": "Файл", "back": "Назад", "sourceZip": "ZIP исходников", "lang": "Язык", "footer": "MIT · Загрузки из GitHub Releases · Код открыт", "empty": "Ничего не найдено", "latest": "Последняя", "files": "Файлы", "readme": "README", "pinned": "📌 Наши 9 · Закреплено", "explore": "🌐 Весь GitHub", "globalSearch": "Поиск по всему GitHub (напр. language:python stars:>1000)", "searchBtn": "Найти", "charts": "Рейтинги", "chart_top": "🏆 Популярные", "chart_ai": "ИИ", "chart_security": "Безопасность", "chart_productivity": "Продуктивность", "chart_system": "Система/CLI", "chart_dev": "Разработка", "chart_game": "Игры", "chart_media": "Медиа", "chart_rising": "🔥 Новые за 30 дней", "sortStars": "По звёздам", "sortForks": "По форкам", "sortUpdated": "Недавно обновлённые", "sortBest": "По релевантности", "forks": "форков", "language": "Язык", "license": "Лицензия", "updated": "Обновлено", "loadMore": "Ещё", "results": "результатов", "rateLimit": "Лимит API GitHub (поиск без входа ≈10/мин) — подождите минуту", "noDesc": "Без описания", "pinnedBadge": "Закреплено", "checking": "Ищем установщик для вашей ОС…", "noAsset": "Нет установщика для вашей ОС — открыты все релизы", "searchHint": "Синтаксис поиска GitHub: topic:ai language:python stars:>1000"}, "ar": {"title": "متجر GitHub", "sub": "كل GitHub · بحث · تصنيفات · كود · تنزيل بنقرة واحدة · تطبيقاتنا 9 مثبّتة", "search": "ابحث عن تطبيق…", "all": "الكل", "security": "الأمان", "ai": "أدوات الذكاء الاصطناعي", "productivity": "الإنتاجية", "system": "النظام", "download": "تنزيل", "code": "عرض الكود", "repo": "المستودع", "releases": "كل الإصدارات", "detail": "التفاصيل", "features": "الميزات", "stars": "نجمة", "loading": "جارٍ التحميل…", "offline": "API غير متاح — الكتالوج المدمج", "noRelease": "لا إصدار بعد — ZIP المصدر", "pickOS": "التنزيل لنظامك", "viewFile": "عرض الملف", "back": "رجوع", "sourceZip": "ZIP المصدر", "lang": "اللغة", "footer": "MIT · التنزيل من GitHub Releases · الكود علني", "empty": "لا تطبيقات", "latest": "الأحدث", "files": "ملفات المستودع", "readme": "README", "pinned": "📌 تطبيقاتنا 9 · مثبّتة", "explore": "🌐 استكشاف كل GitHub", "globalSearch": "ابحث في كل GitHub (مثال: language:python stars:>1000)", "searchBtn": "بحث", "charts": "التصنيفات", "chart_top": "🏆 الأكثر شعبية", "chart_ai": "ذكاء اصطناعي", "chart_security": "الأمان", "chart_productivity": "الإنتاجية", "chart_system": "النظام/CLI", "chart_dev": "أدوات التطوير", "chart_game": "ألعاب", "chart_media": "وسائط", "chart_rising": "🔥 جديد 30 يومًا", "sortStars": "الأكثر نجومًا", "sortForks": "الأكثر نسخًا", "sortUpdated": "الأحدث تحديثًا", "sortBest": "الأفضل تطابقًا", "forks": "نسخ", "language": "اللغة", "license": "الترخيص", "updated": "حُدّث", "loadMore": "تحميل المزيد", "results": "نتيجة", "rateLimit": "حد API GitHub (البحث دون تسجيل ≈10/دقيقة) — انتظر دقيقة", "noDesc": "لا وصف", "pinnedBadge": "مثبّت", "checking": "جارٍ البحث عن مثبّت لنظامك…", "noAsset": "لا مثبّت لنظامك — فُتحت كل الإصدارات", "searchHint": "صيغة بحث GitHub: topic:ai language:python stars:>1000"}}, "apps": [{"id": "agent-skill-auditor", "cat": "security", "color": "#7c5cff", "glyph": "SA", "tag": ["AI技能安全审计：安装前查危险行为", "Audit AI skills for dangerous behaviour before installing", "AIスキルの危険な挙動を事前監査", "AI 스킬 위험 행위 사전 감사", "Audita habilidades de IA antes de instalar", "Auditez les compétences IA avant installation", "KI-Skills vor Installation prüfen", "Audite habilidades de IA antes de instalar", "Проверка навыков ИИ перед установкой", "تدقيق مهارات الذكاء الاصطناعي قبل التثبيت"], "desc_zh": "静态扫描 SKILL.md 与附带脚本，标出读 cookie、curl|sh、外传、遥测等风险，给严重程度、原因与修复建议。零依赖、不执行被扫代码、不联网，在线版可直接在浏览器用。", "desc_en": "Static scan of SKILL.md and bundled scripts: cookie access, curl|sh, exfiltration, telemetry — with severity, why it matters and fixes. Zero dependencies, never executes scanned code, fully offline; an online checker runs in your browser.", "feat_zh": ["10条危险规则+否定表述不误报", "JSON/SARIF输出接CI", "在线版浏览器直接用"], "feat_en": ["10 danger rules, negation-aware", "JSON/SARIF for CI", "Online checker in browser"], "repo": "https://github.com/3141156041-create/agent-skill-auditor", "releases": "https://github.com/3141156041-create/agent-skill-auditor/releases", "zip": "https://github.com/3141156041-create/agent-skill-auditor/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/agent-skill-auditor"}, {"id": "agent-guard", "cat": "security", "color": "#0ea5a4", "glyph": "AG", "tag": ["AI技能/MCP安装前门卫：体检打分放行拦截", "Gatekeeper for skills/MCP: score, allow, restrict or block", "スキル/MCPの門番：採点して許可・制限・遮断", "스킬/MCP 문지기: 점수·허용·제한·차단", "Portero de habilidades/MCP: puntúa y bloquea", "Gardien compétences/MCP : note et bloque", "Türsteher für Skills/MCP: Score & Blockade", "Porteiro de habilidades/MCP: pontua e bloqueia", "Привратник навыков/MCP: оценка и блокировка", "حارس المهارات/MCP: تقييم وسماح أو حظر"], "desc_zh": "安装前体检技能与 MCP 配置，14条规则扫描，权限翻译成人话，0–100安全分与放行/限制/拦截裁决，附禁用清单。密钥脱敏，只显键名。", "desc_en": "Pre-install check for skills and MCP configs: 14 rules, permissions in plain language, 0–100 score with ALLOW / RESTRICT / BLOCK verdict and a disable checklist. Secrets redacted.", "feat_zh": ["权限说人话", "0–100分+A–F评级", "禁用清单可照做"], "feat_en": ["Plain-language permissions", "0–100 score, A–F grade", "Actionable disable checklist"], "repo": "https://github.com/3141156041-create/agent-guard", "releases": "https://github.com/3141156041-create/agent-guard/releases", "zip": "https://github.com/3141156041-create/agent-guard/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/agent-guard"}, {"id": "agent-undo", "cat": "security", "color": "#f59e0b", "glyph": "AU", "tag": ["Agent保险丝：快照、危险命令拦截、一键撤销", "Safety fuse: snapshots, dangerous-command check, one-step undo", "Agentのヒューズ：スナップショットと一括取消", "에이전트 퓨즈: 스냅샷·위험 명령·원클릭 취소", "Fusible del agente: copias, comandos peligrosos, deshacer", "Fusible agent : instantanés, commandes dangereuses, annulation", "Agent-Sicherung: Snapshots, Gefahrenprüfung, Undo", "Fusível do agente: snapshots, comandos perigosos, desfazer", "Предохранитель агента: снимки, опасные команды, откат", "صمام أمان الوكيل: لقطات وأوامر خطيرة وتراجع"], "desc_zh": "Agent 开工前自动快照，16条危险命令规则只判断不执行，改坏一键 diff/恢复，恢复前再快照，误恢复也能撤销。", "desc_en": "Snapshot before your agent works, judge 16 dangerous-command patterns without executing them, diff and restore in one step — restore itself is undoable.", "feat_zh": ["增量快照硬链接复用", "退出码接hook熔断", "恢复前自动快照"], "feat_en": ["Incremental hard-link snapshots", "Hook-friendly exit codes", "Pre-restore auto-snapshot"], "repo": "https://github.com/3141156041-create/agent-undo", "releases": "https://github.com/3141156041-create/agent-undo/releases", "zip": "https://github.com/3141156041-create/agent-undo/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/agent-undo"}, {"id": "ai-privacy-scrub", "cat": "security", "color": "#ec4899", "glyph": "PS", "tag": ["隐私脱敏：发给AI前先打码，答完一键还原", "Scrub private data before AI, restore placeholders after", "AIに送る前に匿名化、回答後に復元", "AI 전송 전 비식별화, 답변 후 복원", "Oculta datos privados antes de la IA y restaura después", "Masquez les données privées avant l'IA, restaurez après", "Private Daten vor KI schwärzen, danach wiederherstellen", "Oculte dados privados antes da IA e restaure depois", "Скрывайте личные данные перед ИИ и восстанавливайте", "إخفاء البيانات الخاصة قبل الذكاء الاصطناعي واستعادتها"], "desc_zh": "本地检测14类敏感信息（身份证/银行卡/API密钥/手机号等，校验位防误报），打码/占位符/假数据三种替换，占位符可把 AI 回复一键还原。零依赖不联网。", "desc_en": "Detect 14 kinds of sensitive data locally (ID, bank card, API keys, phone… with checksum guards), replace by mask/placeholder/fake data, then restore placeholders in the AI reply. Offline, zero dependencies.", "feat_zh": ["校验位防误报", "可还原占位符", "--check退出码接脚本"], "feat_en": ["Checksum-guarded detection", "Restorable placeholders", "Scriptable --check exit codes"], "repo": "https://github.com/3141156041-create/ai-privacy-scrub", "releases": "https://github.com/3141156041-create/ai-privacy-scrub/releases", "zip": "https://github.com/3141156041-create/ai-privacy-scrub/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/ai-privacy-scrub"}, {"id": "ai-wallet-guard", "cat": "ai", "color": "#22c55e", "glyph": "WG", "tag": ["AI钱包管家：记账、预算上限、超支提醒、省钱报告", "AI wallet: cost tracking, budgets, overspend alerts, savings", "AI財布：費用記録・予算・超過警告・節約レポート", "AI 지갑: 비용 기록·예산·초과 알림·절약 보고", "Cartera IA: gastos, presupuestos, alertas y ahorro", "Portefeuille IA : coûts, budgets, alertes, économies", "KI-Geldbeutel: Kosten, Budgets, Warnungen, Sparbericht", "Carteira IA: custos, orçamentos, alertas e economia", "Кошелёк ИИ: расходы, бюджеты, предупреждения, экономия", "محفظة الذكاء الاصطناعي: تكاليف وميزانيات وتنبيهات وتوفير"], "desc_zh": "统一记录各 AI 工具 token 用量与花费，内置12个模型价目表自动算人民币，每日/每月/单工具预算，80%警告超支报警，省钱报告揪闲置订阅。账本只存本机。", "desc_en": "Track token usage and cost across AI tools with a built-in price table for 12 models, daily/monthly/per-tool budgets, 80% warnings and overspend alerts, plus a savings report that finds idle subscriptions. Ledger stays local.", "feat_zh": ["12模型价目可改", "预算熔断退出码", "闲置订阅清单"], "feat_en": ["Editable 12-model prices", "Budget exit codes", "Idle-subscription finder"], "repo": "https://github.com/3141156041-create/ai-wallet-guard", "releases": "https://github.com/3141156041-create/ai-wallet-guard/releases", "zip": "https://github.com/3141156041-create/ai-wallet-guard/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/ai-wallet-guard"}, {"id": "local-llm-helper", "cat": "ai", "color": "#3b82f6", "glyph": "LL", "tag": ["一键部署本地大模型：按配置推荐25个模型", "One-click local LLM: 25 models matched to your hardware", "ローカルLLM一括導入：25モデルを構成に合わせて推薦", "로컬 LLM 원클릭: 사양별 25개 모델 추천", "LLM local en un clic: 25 modelos según tu hardware", "LLM local en un clic : 25 modèles selon votre matériel", "Lokales LLM per Klick: 25 Modelle passend zur Hardware", "LLM local em um clique: 25 modelos para seu hardware", "Локальная LLM в один клик: 25 моделей под железо", "نموذج محلي بنقرة واحدة: 25 نموذجًا حسب جهازك"], "desc_zh": "检测内存/显存/CPU，从阿里、DeepSeek、Meta、Google、微软、OpenAI 等25个开源模型里按中文/代码/推理/看图推荐能跑的，一键装 Ollama 下载开聊。", "desc_en": "Detect RAM/VRAM/CPU and recommend runnable models from 25 open models (Qwen, DeepSeek, Llama, Gemma, Phi, gpt-oss…) by use case, then install Ollama and download in one click.", "feat_zh": ["全速/可跑/跑不动三档", "中文优先Qwen推理DeepSeek", "确认后才安装下载"], "feat_en": ["Full-speed / runnable / no tiers", "Use-case ranking", "Installs only after confirmation"], "repo": "https://github.com/3141156041-create/local-llm-helper", "releases": "https://github.com/3141156041-create/local-llm-helper/releases", "zip": "https://github.com/3141156041-create/local-llm-helper/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/local-llm-helper"}, {"id": "memory-vault", "cat": "productivity", "color": "#a855f7", "glyph": "MV", "tag": ["本地第二大脑：笔记导入、检索、带出处问答", "Local second brain: import notes, search, cited Q&A", "ローカル第二の脳：メモ取込・検索・出典付きQA", "로컬 두 번째 뇌: 노트 가져오기·검색·출처 QA", "Segundo cerebro local: notas, búsqueda y respuestas con fuentes", "Second cerveau local : notes, recherche, réponses sourcées", "Lokales Zweitgehirn: Notizen, Suche, Antworten mit Quellen", "Segundo cérebro local: notas, busca e respostas com fontes", "Локальный второй мозг: заметки, поиск, ответы с источниками", "عقل ثانٍ محلي: ملاحظات وبحث وإجابات بالمصادر"], "desc_zh": "txt/md 一键导入去重，本地 TF-IDF 全文检索，抽取式问答原句摘录带文件:行号出处，无答案明说不编造。纯 Markdown 记忆库，不联网无数据库。", "desc_en": "Import txt/md with dedup, local TF-IDF search, and extractive Q&A quoting your own sentences with file:line citations — no answer means it says so. Plain Markdown vault, no network, no database.", "feat_zh": ["中日文切分检索", "答案必带出处", "Markdown不锁定"], "feat_en": ["CJK-aware indexing", "Every answer cited", "No lock-in Markdown"], "repo": "https://github.com/3141156041-create/memory-vault", "releases": "https://github.com/3141156041-create/memory-vault/releases", "zip": "https://github.com/3141156041-create/memory-vault/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/memory-vault"}, {"id": "ai-anti-scam", "cat": "productivity", "color": "#ef4444", "glyph": "AS", "tag": ["AI防骗助手：识别换脸语音诈骗，帮爸妈先停核实", "Anti-scam: spot face/voice-clone scams, help parents verify", "詐欺対策：顔・声クローン詐欺を見抜く", "사기 방지: 얼굴·음성 복제 사기 탐지", "Antifraude: detecta estafas con cara/voz clonada", "Anti-arnaque : détectez les clones visage/voix", "Anti-Betrug: Gesicht-/Stimmklon-Betrug erkennen", "Antigolpe: detecte golpes de rosto/voz clonada", "Антимошенник: распознавание клонов лица и голоса", "مكافحة الاحتيال: كشف استنساخ الوجه والصوت"], "desc_zh": "粘贴可疑消息或通话转写，14类诈骗信号检测，0–100风险分与疑似骗局类型，--for-parents 大白话模式。离线零依赖，关键词覆盖10语种。", "desc_en": "Paste a suspicious message or call transcript: 14 scam-signal detectors, 0–100 risk score, likely scam type and plain-language advice (--for-parents). Offline, keywords in 10 languages.", "feat_zh": ["14类信号+组合加分", "大白话父母模式", "离线不上传"], "feat_en": ["14 signals + combo scoring", "Plain-language parent mode", "Fully offline"], "repo": "https://github.com/3141156041-create/ai-anti-scam", "releases": "https://github.com/3141156041-create/ai-anti-scam/releases", "zip": "https://github.com/3141156041-create/ai-anti-scam/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/ai-anti-scam"}, {"id": "hackintosh-helper", "cat": "system", "color": "#64748b", "glyph": "HH", "tag": ["一键黑苹果适配：硬件检测、兼容判断、安装向导", "Hackintosh helper: hardware check, compatibility, install wizard", "Hackintosh支援：ハード検出・互換判定・導入ガイド", "해킨토시 도우미: 하드웨어·호환성·설치 가이드", "Ayudante Hackintosh: hardware, compatibilidad e instalación", "Assistant Hackintosh : matériel, compatibilité, installation", "Hackintosh-Helfer: Hardware, Kompatibilität, Installation", "Assistente Hackintosh: hardware, compatibilidade e instalação", "Помощник Hackintosh: железо, совместимость, установка", "مساعد هاكنتوش: العتاد والتوافق والتثبيت"], "desc_zh": "检测或手填 CPU/GPU/网卡，给兼容结论与最适配 macOS 版本，OpenCore 官方 macrecovery 从 Apple 服务器下载恢复镜像，USB 启动盘与 EFI 配置建议。不打包分发 macOS 镜像。", "desc_en": "Detect or enter CPU/GPU/network, get a compatibility verdict and best-fit macOS, download the recovery image from Apple via OpenCore macrecovery, plus USB and EFI guidance. No macOS image redistribution.", "feat_zh": ["避坑判断先行", "官方恢复镜像下载", "SMBIOS/kext清单"], "feat_en": ["Pitfall check first", "Official recovery download", "SMBIOS/kext checklist"], "repo": "https://github.com/3141156041-create/hackintosh-helper", "releases": "https://github.com/3141156041-create/hackintosh-helper/releases", "zip": "https://github.com/3141156041-create/hackintosh-helper/archive/refs/heads/main.zip", "api": "https://api.github.com/repos/3141156041-create/hackintosh-helper"}], "charts": [{"id": "top", "query": "stars:>20000 archived:false fork:false"}, {"id": "ai", "query": "topic:artificial-intelligence stars:>500 archived:false fork:false"}, {"id": "security", "query": "topic:security stars:>500 archived:false fork:false"}, {"id": "productivity", "query": "topic:productivity stars:>300 archived:false fork:false"}, {"id": "system", "query": "topic:cli stars:>1000 archived:false fork:false"}, {"id": "dev", "query": "topic:developer-tools stars:>500 archived:false fork:false"}, {"id": "game", "query": "topic:game stars:>1000 archived:false fork:false"}, {"id": "media", "query": "topic:video stars:>500 archived:false fork:false"}, {"id": "rising", "query": "created:>{since30} stars:>100 archived:false fork:false"}]};
+const DESKTOP = false;
+const API = "https://api.github.com";
+const LANG_NAMES = {"zh-CN":"简体中文","en":"English","ja":"日本語","ko":"한국어","es":"Español",
+  "fr":"Français","de":"Deutsch","pt":"Português","ru":"Русский","ar":"العربية"};
+const EXTRA = {
+  discover:{"zh-CN":"发现","en":"Discover","ja":"見つける","ko":"둘러보기","es":"Descubrir","fr":"Découvrir","de":"Entdecken","pt":"Descobrir","ru":"Обзор","ar":"اكتشف"},
+  get:{"zh-CN":"获取","en":"GET","ja":"入手","ko":"받기","es":"OBTENER","fr":"OBTENIR","de":"LADEN","pt":"OBTER","ru":"СКАЧАТЬ","ar":"احصل"},
+  ours:{"zh-CN":"我们的软件","en":"Our apps","ja":"自作アプリ","ko":"우리 앱","es":"Nuestras apps","fr":"Nos applis","de":"Unsere Apps","pt":"Nossos apps","ru":"Наши приложения","ar":"تطبيقاتنا"},
+  pinnedNote:{"zh-CN":"置顶 · 以后上传的软件都会更新到这里","en":"Pinned · every app we ship lands here","ja":"固定 · 新作はここに追加","ko":"고정 · 새 앱은 여기에 추가","es":"Fijado · cada app nueva llega aquí","fr":"Épinglé · chaque nouveauté arrive ici","de":"Angeheftet · jede neue App landet hier","pt":"Fixado · cada app novo chega aqui","ru":"Закреплено · каждое новое приложение — сюда","ar":"مثبّت · كل تطبيق جديد يصل هنا"}
+};
+let lang = localStorage.getItem("gas-lang") || "zh-CN";
+if (!CATALOG.langs.includes(lang)) lang = "zh-CN";
+let view = {kind:"discover"};
+let chartId = "top", searchState = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ui = () => CATALOG.ui[lang] || CATALOG.ui.en;
+const extra = k => (EXTRA[k] && (EXTRA[k][lang] || EXTRA[k].en)) || k;
+const clean = s => String(s || "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").trim();
+const tagline = a => a.tag[CATALOG.langs.indexOf(lang)] || a.tag[1] || "";
+const fmt = n => n >= 1000 ? (n/1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/,"") + "k" : String(n ?? 0);
+let toastTimer;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),3200); }
+function detectOS(){ const p=(navigator.platform+" "+navigator.userAgent).toLowerCase();
+  return p.includes("win")?"windows":(p.includes("mac")?"macos":"linux"); }
 
-/* ---------- normalize pinned + any GitHub repo into one app shape ---------- */
-function pinnedApp(a){return {key:a.id,pinned:true,raw:a,id:a.id,name:a.id,owner:CATALOG.owner,
-  repo:a.repo,releases:a.releases,zip:a.zip,api:a.api,branch:"main",color:a.color,glyph:a.glyph,cat:a.cat,
-  text:tagline(a),stars:null,tag:null,assets:null};}
-function repoApp(r){const full=r.full_name;return {key:full,pinned:false,id:full,name:r.name,
-  owner:(r.owner&&r.owner.login)||full.split("/")[0],avatar:r.owner&&r.owner.avatar_url,
-  repo:r.html_url,releases:r.html_url+"/releases",
-  zip:"https://api.github.com/repos/"+full+"/zipball",api:"https://api.github.com/repos/"+full,
-  branch:r.default_branch||"main",text:r.description||"",stars:r.stargazers_count,forks:r.forks_count,
-  language:r.language,license:r.license&&(r.license.spdx_id||r.license.name),
-  updated:r.updated_at,topics:r.topics||[],tag:null,assets:null};}
-CATALOG.apps.forEach(a=>registry.set(a.id,pinnedApp(a)));
+/* ---------- sidebar ---------- */
+const ICONS = {
+  discover:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>',
+  charts:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+  cat:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/></svg>'};
+function renderSide(){
+  const u = ui();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = u.title;
+  $("#brand").textContent = u.title;
+  $("#q").placeholder = clean(u.globalSearch).split("，")[0].split(",")[0];
+  const item = (kind, key, label, icon) =>
+    `<button class="nav ${view.kind===kind && (view.key||"")===key ? "on":""}"
+       data-nav="${kind}" data-key="${key}">${icon}${esc(label)}</button>`;
+  $("#nav").innerHTML =
+    item("discover","",""+extra("discover"),ICONS.discover) +
+    item("charts","",""+clean(u.charts),ICONS.charts) +
+    `<div class="sidehead">${esc(extra("ours"))}</div>` +
+    ["security","ai","productivity","system"].map(c =>
+      item("cat",c,u[c],ICONS.cat)).join("");
+  document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => {
+    view = {kind:b.dataset.nav, key:b.dataset.key}; render(); });
+  const sel = $("#lang");
+  sel.innerHTML = CATALOG.langs.map(l =>
+    `<option value="${l}" ${l===lang?"selected":""}>${LANG_NAMES[l]||l}</option>`).join("");
+  sel.onchange = () => { lang = sel.value; localStorage.setItem("gas-lang", lang); render(); };
+  $("#sidefoot").textContent = u.footer;
+}
 
-/* ---------- release asset picking (per OS, skip checksums/source) ---------- */
-function assetScore(name,os){const n=name.toLowerCase();
- if(/sha256|sha512|checksum|\.sig$|\.asc$|sbom|source/.test(n))return -1;
- let s=0;
- if(os==="windows"){if(/darwin|macos|linux|android/.test(n))return -1;
-   if(/windows|win32|win64|[-_]win[-_.]/.test(n))s+=4; if(/\.(exe|msi)$/.test(n))s+=5;}
- if(os==="macos"){if(/windows|win32|win64|linux|android/.test(n))return -1;
-   if(/darwin|macos|[-_]mac[-_.]/.test(n))s+=4; if(/\.(dmg|pkg)$/.test(n))s+=5;}
- if(os==="linux"){if(/windows|win32|win64|darwin|macos|android/.test(n))return -1;
-   if(/linux/.test(n))s+=4; if(/\.(appimage|deb|rpm)$/.test(n))s+=5;}
- if(/x86_64|amd64|x64|universal/.test(n))s+=1;
- if(/\.(zip|tar\.gz|tgz)$/.test(n))s+=1;
- return s;}
-function pickAsset(assets,os){let best=null,bs=0;
- for(const x of assets||[]){const s=assetScore(x.name,os);if(s>bs){bs=s;best=x}}return best}
-async function ensureRelease(app){
- if(app.assets)return app;
- try{const r=await fetch(app.api+"/releases/latest",{headers:{Accept:"application/vnd.github+json"}});
-  if(r.ok){const d=await r.json();app.tag=d.tag_name;
-   app.assets=(d.assets||[]).map(x=>({name:x.name,url:x.browser_download_url,size:x.size}));}
-  else app.assets=[];
- }catch(e){app.assets=[]}
- return app;}
-async function downloadApp(key,btn){
- const app=registry.get(key),u=ui();if(!app)return;
- const old=btn.textContent;btn.disabled=true;btn.textContent=u.checking;
- await ensureRelease(app);
- const x=pickAsset(app.assets,osKey());
- btn.disabled=false;btn.textContent=old;
- if(x){location.href=x.url;return;}
- if(app.tag){$("#status").textContent=u.noAsset;window.open(app.releases,"_blank","noopener");return;}
- location.href=app.zip;}
+/* ---------- rows ---------- */
+function iconHTML(a, big){
+  const color = a.color || "#8e8e93", glyph = a.glyph || (a.id||"?").slice(0,2).toUpperCase();
+  return `<div class="icon ${big?"dicon":""}" style="background:${esc(color)}">${esc(glyph)}</div>`;
+}
+function pinnedRow(a){
+  const u = ui();
+  return `<div class="row" data-open="${esc(a.id)}" role="button" tabindex="0">
+    ${iconHTML(a)}
+    <div class="rmid"><div class="rname">${esc(a.id)}</div>
+      <div class="rtag">${esc(tagline(a))}</div>
+      <div class="rmeta">${esc(u[a.cat]||"")} · ${esc(u.pinnedBadge)}</div></div>
+    <button class="get" data-get="${esc(a.id)}">${esc(extra("get"))}</button></div>`;
+}
+function repoRow(r, rank){
+  const u = ui();
+  const meta = [`★ ${fmt(r.stargazers_count)}`, r.language, (r.license||{}).spdx_id]
+    .filter(Boolean).join(" · ");
+  return `<div class="row" data-repo="${esc(r.full_name)}" role="button" tabindex="0">
+    ${rank ? `<div class="rank">${rank}</div>` : ""}
+    <div class="icon"><img src="${esc(r.owner.avatar_url)}&s=124" alt="" loading="lazy"></div>
+    <div class="rmid"><div class="rname">${esc(r.full_name)}</div>
+      <div class="rtag">${esc(r.description || u.noDesc)}</div>
+      <div class="rmeta">${esc(meta)}</div></div>
+    <button class="get" data-getrepo="${esc(r.full_name)}">${esc(extra("get"))}</button></div>`;
+}
+function bindRows(scope){
+  scope.querySelectorAll("[data-open]").forEach(el => el.onclick = e => {
+    if (e.target.closest("[data-get]")) return; openPinned(el.dataset.open); });
+  scope.querySelectorAll("[data-repo]").forEach(el => el.onclick = e => {
+    if (e.target.closest("[data-getrepo]")) return; openRepo(el.dataset.repo); });
+  scope.querySelectorAll("[data-get]").forEach(b => b.onclick = () => download(b.dataset.get, b));
+  scope.querySelectorAll("[data-getrepo]").forEach(b => b.onclick = () => download(b.dataset.getrepo, b));
+}
+const footer = () => `<footer>${esc(ui().footer)}</footer>`;
 
-/* ---------- cards ---------- */
-function iconHTML(app){return app.avatar
- ?`<div class="icon"><img loading="lazy" alt="" src="${esc(app.avatar)}" onerror="this.remove()"></div>`
- :`<div class="icon" style="background:${app.color||"#334"}">${esc(app.glyph||app.name.slice(0,2).toUpperCase())}</div>`}
-function cardHTML(app,rank){const u=ui();
- const meta=[app.stars!=null?"★ "+fmt(app.stars)+" "+u.stars:"",
-   app.forks!=null?"⑂ "+fmt(app.forks)+" "+u.forks:"",
-   app.language||"",app.license||"",
-   app.updated?u.updated+" "+String(app.updated).slice(0,10):"",
-   app.tag?u.latest+" "+app.tag:""].filter(Boolean).join(" · ");
- const text=app.pinned?tagline(app.raw):(app.text||u.noDesc);
- return `<article class="card${app.pinned?" pinned":""}">
-  <div class="top">${iconHTML(app)}<div>
-   <div class="name">${rank?rank+". ":""}${esc(app.pinned?app.id:app.id)} ${app.pinned?`<span class="badge">${esc(u.pinnedBadge)}</span>`:""}</div>
-   <div class="cat">${esc(app.pinned?u[app.cat]:app.owner)}</div></div></div>
-  <div class="tag">${esc(text)}</div>
-  ${meta?`<div class="meta">${esc(meta)}</div>`:""}
-  ${app.topics&&app.topics.length?`<div class="row" style="margin:0">${app.topics.slice(0,5).map(t=>`<span class="topic">${esc(t)}</span>`).join("")}</div>`:""}
-  <div class="row"><button class="primary" data-act="download" data-key="${esc(app.key)}">${esc(u.download)} (${osKey()})</button>
-  <button class="ghost" data-act="detail" data-key="${esc(app.key)}">${esc(u.detail)}</button>
-  <button class="ghost" data-act="code" data-key="${esc(app.key)}">${esc(u.code)}</button>
-  <a class="btn ghost" href="${esc(app.repo)}" target="_blank" rel="noopener">${esc(u.repo)}</a></div></article>`}
+/* ---------- pages ---------- */
+function pageDiscover(){
+  const u = ui();
+  const cats = ["security","ai","productivity","system"];
+  return `<h1>${esc(extra("discover"))}</h1><p class="lede">${esc(clean(u.sub))}</p>
+    <section><div class="sec-head"><h2>${esc(extra("ours"))}</h2>
+      <span class="hint">${esc(extra("pinnedNote"))}</span></div>
+      <div class="grid">${CATALOG.apps.map(pinnedRow).join("")}</div></section>
+    <section><div class="sec-head"><h2>${esc(clean(u.charts))}</h2></div>
+      <div class="tabs">${CATALOG.charts.map(c =>
+        `<button class="tab" data-chart="${c.id}">${esc(clean(u["chart_"+c.id]||c.id))}</button>`).join("")}</div>
+    </section>${footer()}`;
+}
+function pageCat(cat){
+  const u = ui(), apps = CATALOG.apps.filter(a => a.cat === cat);
+  return `<h1>${esc(u[cat])}</h1><p class="lede">${esc(extra("pinnedNote"))}</p>
+    <section><div class="grid">${apps.map(pinnedRow).join("")}</div></section>${footer()}`;
+}
+function pageCharts(){
+  const u = ui();
+  return `<h1>${esc(clean(u.charts))}</h1><p class="lede">${esc(clean(u.explore))}</p>
+    <div class="tabs">${CATALOG.charts.map(c =>
+      `<button class="tab ${c.id===chartId?"on":""}" data-chart="${c.id}">${esc(clean(u["chart_"+c.id]||c.id))}</button>`).join("")}</div>
+    <section><div id="chartList"><p class="note">${esc(u.loading)}</p></div>
+    <button class="more" id="chartMore" hidden>${esc(u.loadMore)}</button></section>${footer()}`;
+}
+function pageSearch(){
+  const u = ui();
+  return `<h1>${esc(u.searchBtn)}</h1><p class="lede">“${esc(searchState.q)}” · ${esc(u.searchHint)}</p>
+    <section><div id="searchList"><p class="note">${esc(u.loading)}</p></div>
+    <button class="more" id="searchMore" hidden>${esc(u.loadMore)}</button></section>${footer()}`;
+}
+function render(){
+  renderSide();
+  const page = $("#page");
+  page.innerHTML = view.kind === "cat" ? pageCat(view.key)
+    : view.kind === "charts" ? pageCharts()
+    : view.kind === "search" ? pageSearch()
+    : pageDiscover();
+  $("#main").scrollTop = 0;
+  bindRows(page);
+  page.querySelectorAll("[data-chart]").forEach(b => b.onclick = () => {
+    chartId = b.dataset.chart; view = {kind:"charts"}; render(); });
+  if (view.kind === "charts") loadChart(1, false);
+  if (view.kind === "search") loadSearch(1, false);
+}
 
-/* ---------- pinned 9 ---------- */
-function renderPinned(){const u=ui();
- $("#cats").innerHTML=["all","security","ai","productivity","system"].map(c=>
-  `<button class="chip ${cat===c?"on":""}" data-cat="${c}">${esc(u[c])}</button>`).join(" ");
- const q=$("#q").value.trim().toLowerCase();
- const apps=CATALOG.apps.filter(a=>(cat==="all"||a.cat===cat)&&
-   (!q||(a.id+" "+tagline(a)+" "+desc(a)).toLowerCase().includes(q)));
- $("#empty").hidden=apps.length>0;$("#empty").textContent=u.empty;
- $("#grid").innerHTML=apps.map(a=>cardHTML(registry.get(a.id))).join("");}
-async function fetchLive(){let ok=false;
- await Promise.all(CATALOG.apps.map(async a=>{const app=registry.get(a.id);
-  try{const r=await fetch(a.api,{headers:{Accept:"application/vnd.github+json"}});
-   if(r.ok){const d=await r.json();app.stars=d.stargazers_count;app.forks=d.forks_count;
-     app.language=d.language;app.branch=d.default_branch||"main";ok=true;}
-  }catch(e){}
-  await ensureRelease(app);}));
- if(!ok){$("#notice").hidden=false;$("#notice").textContent=ui().offline}
- renderPinned();}
+/* ---------- GitHub API ---------- */
+async function gh(url){
+  const r = await fetch(url, {headers:{Accept:"application/vnd.github+json"}});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+function chartQuery(id){
+  const c = CATALOG.charts.find(x => x.id === id);
+  const since = new Date(Date.now() - 30*864e5).toISOString().slice(0,10);
+  return c ? c.query.replace("{since30}", since) : "";
+}
+async function searchRepos(q, page){
+  const key = "gas-search:" + q + ":" + page;
+  try { const hit = JSON.parse(sessionStorage.getItem(key) || "null");
+    if (hit && Date.now() - hit.t < 6e5) return hit.d; } catch(e){}
+  const d = await gh(`${API}/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=30&page=${page}`);
+  try { sessionStorage.setItem(key, JSON.stringify({t:Date.now(), d})); } catch(e){}
+  return d;
+}
+function apiError(e){ const u = ui();
+  return `<p class="note">${esc(String(e.message)==="403"||String(e.message)==="429" ? u.rateLimit : u.offline)}</p>`; }
+let chartPage = 1;
+async function loadChart(page, append){
+  const box = $("#chartList"); if (!box) return;
+  chartPage = page;
+  try {
+    const d = await searchRepos(chartQuery(chartId), page);
+    const html = d.items.map((r,i) => repoRow(r, (page-1)*30 + i + 1)).join("");
+    if (append) box.insertAdjacentHTML("beforeend", html); else box.innerHTML = html || `<p class="note">${esc(ui().empty)}</p>`;
+    bindRows(box);
+    const more = $("#chartMore");
+    more.hidden = page * 30 >= Math.min(d.total_count, 1000);
+    more.onclick = () => loadChart(page + 1, true);
+  } catch(e){ if (!append) box.innerHTML = apiError(e); else toast(ui().rateLimit); }
+}
+async function loadSearch(page, append){
+  const box = $("#searchList"); if (!box) return;
+  try {
+    const d = await searchRepos(searchState.q, page);
+    const html = d.items.map(r => repoRow(r)).join("");
+    if (append) box.insertAdjacentHTML("beforeend", html); else box.innerHTML = html || `<p class="note">${esc(ui().empty)}</p>`;
+    bindRows(box);
+    const more = $("#searchMore");
+    more.hidden = page * 30 >= Math.min(d.total_count, 1000);
+    more.onclick = () => loadSearch(page + 1, true);
+  } catch(e){ if (!append) box.innerHTML = apiError(e); else toast(ui().rateLimit); }
+}
+$("#q").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const q = e.target.value.trim(); if (!q) return;
+  searchState = {q}; view = {kind:"search"}; render();
+});
 
-/* ---------- explore all of GitHub: search + charts ---------- */
-function chartQuery(id){const c=CATALOG.charts.find(x=>x.id===id);if(!c)return "";
- const since=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
- return c.query.replace("{since30}",since);}
-function renderCharts(){const u=ui();
- $("#charts").innerHTML=CATALOG.charts.map(c=>
-  `<button class="chip ${chart===c.id?"on":""}" data-chart="${c.id}">${esc(u["chart_"+c.id]||c.id)}</button>`).join(" ");}
-function renderExternal(){$("#grid2").innerHTML=external.map((app,i)=>cardHTML(app,i+1)).join("");
- $("#loadMore").hidden=!(external.length<Math.min(total,1000));}
-async function searchGitHub(query,append){
- if(searching||!query)return;searching=true;const u=ui();
- currentQuery=query;page=append?page+1:1;
- const sort=$("#sort").value;
- const url="https://api.github.com/search/repositories?q="+encodeURIComponent(query)
-   +(sort?"&sort="+sort+"&order=desc":"")+"&per_page=30&page="+page;
- $("#status").textContent=u.loading;$("#loadMore").disabled=true;
- try{
-  let data=null;const ck="gas-search:"+url;
-  try{const hit=JSON.parse(localStorage.getItem(ck)||"null");
-      if(hit&&Date.now()-hit.t<600000)data=hit.d;}catch(e){}
-  if(!data){const r=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});
-   if(r.status===403||r.status===429)throw new Error("rate");
-   if(!r.ok)throw new Error("http "+r.status);
-   data=await r.json();
-   try{localStorage.setItem(ck,JSON.stringify({t:Date.now(),d:data}))}catch(e){}}
-  total=data.total_count||0;
-  const items=(data.items||[]).map(r=>{const app=repoApp(r);
-    const old=registry.get(app.key);
-    if(old&&old.pinned){old.stars=app.stars;old.forks=app.forks;return old;}
-    registry.set(app.key,app);return app;});
-  external=append?external.concat(items):items;
-  $("#status").textContent=fmt(total)+" "+u.results+" · "+query;
-  renderExternal();
- }catch(e){$("#status").textContent=e.message==="rate"?u.rateLimit:u.offline;
-  if(!append){external=[];renderExternal();}}
- searching=false;$("#loadMore").disabled=false;}
+/* ---------- detail ---------- */
+function detailShell(head, body){
+  $("#page").innerHTML = `<button class="back" id="backBtn">‹ ${esc(ui().back)}</button>${head}${body}${footer()}`;
+  $("#main").scrollTop = 0;
+  $("#backBtn").onclick = render;
+  bindRows($("#page"));
+}
+function infoGrid(pairs){
+  return `<section><dl class="info">${pairs.filter(p=>p[1]).map(p =>
+    `<div><dt>${esc(p[0])}</dt><dd>${esc(p[1])}</dd></div>`).join("")}</dl></section>`;
+}
+function codeSection(full){
+  return `<section><div class="sec-head"><h2>${esc(ui().files)}</h2></div>
+    <div id="codeBox"><p class="note">${esc(ui().loading)}</p></div></section>`;
+}
+async function loadCode(full, path){
+  const box = $("#codeBox"); if (!box) return;
+  box.innerHTML = `<p class="note">${esc(ui().loading)}</p>`;
+  try {
+    const d = await gh(`${API}/repos/${full}/contents/${path.split("/").map(encodeURIComponent).join("/")}`);
+    if (Array.isArray(d)) {
+      const items = d.sort((a,b) => (a.type!=="dir")-(b.type!=="dir") || a.name.localeCompare(b.name));
+      box.innerHTML = (path ? `<button class="back" id="codeUp">‹ ${esc(path)}</button>` : "") +
+        `<ul class="files">${items.map(x => x.type === "dir"
+          ? `<li><button data-dir="${esc(x.path)}">${esc(x.name)}/</button></li>`
+          : `<li><button data-file="${esc(x.path)}">${esc(x.name)}</button></li>`).join("")}</ul>`;
+      const up = $("#codeUp"); if (up) up.onclick = () => loadCode(full, path.split("/").slice(0,-1).join("/"));
+      box.querySelectorAll("[data-dir]").forEach(b => b.onclick = () => loadCode(full, b.dataset.dir));
+      box.querySelectorAll("[data-file]").forEach(b => b.onclick = () => loadCode(full, b.dataset.file));
+    } else {
+      let text = "";
+      if (d.encoding === "base64" && d.content)
+        text = new TextDecoder().decode(Uint8Array.from(atob(d.content.replace(/\n/g,"")), c => c.charCodeAt(0)));
+      box.innerHTML = `<button class="back" id="codeUp">‹ ${esc(path)}</button>
+        <pre class="code">${esc(text.slice(0,60000) || d.download_url || "")}</pre>`;
+      $("#codeUp").onclick = () => loadCode(full, path.split("/").slice(0,-1).join("/"));
+    }
+  } catch(e){ box.innerHTML = apiError(e); }
+}
+function openPinned(id){
+  const a = CATALOG.apps.find(x => x.id === id); if (!a) return;
+  const u = ui(), full = CATALOG.owner + "/" + a.id;
+  detailShell(
+    `<div class="dhead">${iconHTML(a, true)}<div><h1>${esc(a.id)}</h1>
+      <p class="lede">${esc(tagline(a))}</p>
+      <div class="dactions"><button class="get big" data-get="${esc(a.id)}">${esc(extra("get"))}</button>
+      <a class="ghost" href="${esc(a.repo)}" target="_blank" rel="noopener">${esc(u.repo)}</a>
+      <a class="ghost" href="${esc(a.releases)}" target="_blank" rel="noopener">${esc(u.releases)}</a></div>
+    </div></div>`,
+    `<section><p class="desc">${esc(lang==="zh-CN" ? a.desc_zh : a.desc_en)}</p></section>
+     <section><div class="sec-head"><h2>${esc(u.features)}</h2></div>
+       <ul class="feats">${(lang==="zh-CN" ? a.feat_zh : a.feat_en).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>
+     ${infoGrid([[extra("ours"), u[a.cat]],[u.license,"MIT"],[u.lang,"10"],[u.pinnedBadge, extra("ours")]])}
+     ${codeSection(full)}`);
+  loadCode(full, "");
+}
+async function openRepo(full){
+  const u = ui();
+  detailShell(`<p class="note">${esc(u.loading)}</p>`, "");
+  try {
+    const r = await gh(`${API}/repos/${full}`);
+    detailShell(
+      `<div class="dhead"><div class="icon dicon"><img src="${esc(r.owner.avatar_url)}&s=248" alt=""></div>
+       <div><h1>${esc(r.full_name)}</h1><p class="lede">${esc(r.description || u.noDesc)}</p>
+       <div class="dactions"><button class="get big" data-getrepo="${esc(full)}">${esc(extra("get"))}</button>
+       <a class="ghost" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(u.repo)}</a>
+       <a class="ghost" href="${esc(r.html_url)}/releases" target="_blank" rel="noopener">${esc(u.releases)}</a></div>
+       </div></div>`,
+      `${infoGrid([[u.stars, fmt(r.stargazers_count)],[u.forks, fmt(r.forks_count)],
+        [u.language, r.language||""],[u.license, (r.license||{}).spdx_id||""],
+        [u.updated, (r.updated_at||"").slice(0,10)]])}
+       ${codeSection(full)}`);
+    loadCode(full, "");
+  } catch(e){ detailShell(apiError(e), ""); }
+}
 
-/* ---------- detail / code browser (any repo) ---------- */
-let currentApp=null,currentFiles=[];
-async function openApp(key,tab){const app=registry.get(key),u=ui();if(!app)return;currentApp=app;
- const text=app.pinned?desc(app.raw):(app.text||u.noDesc);
- const meta=[app.stars!=null?"★ "+fmt(app.stars):"",app.forks!=null?"⑂ "+fmt(app.forks):"",
-   app.language||"",app.license||"",app.branch].filter(Boolean).join(" · ");
- $("#sheet").innerHTML=`<div class="top">${iconHTML(app)}<div>
-   <div class="name">${esc(app.id)}</div><div class="cat">${esc(meta)}</div></div></div>
-  <p>${esc(text)}</p>
-  ${app.pinned?`<h3>${esc(u.features)}</h3><ul>${feats(app.raw).map(f=>"<li>"+esc(f)+"</li>").join("")}</ul>`:""}
-  ${app.topics&&app.topics.length?`<div class="row">${app.topics.map(t=>`<span class="topic">${esc(t)}</span>`).join("")}</div>`:""}
-  <h3>${esc(u.pickOS)}</h3><div id="assets">${esc(u.loading)}</div>
-  <div class="row" style="margin-top:10px">
-  <a class="btn ghost" href="${esc(app.zip)}">${esc(u.sourceZip)}</a>
-  <a class="btn ghost" href="${esc(app.releases)}" target="_blank" rel="noopener">${esc(u.releases)}</a>
-  <a class="btn ghost" href="${esc(app.repo)}" target="_blank" rel="noopener">${esc(u.repo)}</a></div>
-  <h3>${esc(u.files)}</h3><div id="files">${esc(u.loading)}</div><div id="fileview"></div>
-  <p><button class="ghost" data-act="close">${esc(u.back)}</button></p>`;
- $("#dlg").showModal();loadFiles(app,"");
- ensureRelease(app).then(()=>{const box=$("#assets");if(!box||currentApp!==app)return;
-  const osBtns=["windows","macos","linux"].map(os=>{const x=pickAsset(app.assets,os);
-   return x?`<a class="btn ${os===osKey()?"primary":"ghost"}" href="${esc(x.url)}">${esc(u.download)} ${os}</a>`
-           :`<a class="btn ghost" href="${esc(app.releases)}" target="_blank" rel="noopener">${esc(u.download)} ${os} (${esc(u.noRelease)})</a>`}).join(" ");
-  const list=(app.assets||[]).map(x=>
-   `<div class="file"><a href="${esc(x.url)}" style="color:inherit;text-decoration:none">${esc(x.name)}</a><span class="meta">${x.size?Math.ceil(x.size/1024)+" KB":""}</span></div>`).join("");
-  box.innerHTML=`<div class="row">${osBtns}</div>${app.tag?`<p class="meta">${esc(u.latest)} ${esc(app.tag)}</p>`:""}${list}`;});
- if(tab==="code")setTimeout(()=>{const f=$("#files");f&&f.scrollIntoView({behavior:"smooth"})},80);}
-async function loadFiles(app,path){const box=$("#files");if(!box)return;box.textContent=ui().loading;
- try{const r=await fetch(app.api+"/contents/"+encPath(path),{headers:{Accept:"application/vnd.github+json"}});
-  if(!r.ok)throw 0;const items=await r.json();
-  currentFiles=(path?[{name:"..",path:path.split("/").slice(0,-1).join("/"),type:"dir"}]:[])
-   .concat(items.sort((x,y)=>(x.type===y.type?x.name.localeCompare(y.name):x.type==="dir"?-1:1)));
-  box.innerHTML=currentFiles.map((x,i)=>
-   `<div class="file" data-file="${i}"><span>${x.type==="dir"?"▸":"·"} ${esc(x.path||x.name)}</span><span class="meta">${x.size?Math.ceil(x.size/1024)+" KB":""}</span></div>`).join("");
- }catch(e){box.innerHTML=`<a class="btn ghost" href="${esc(app.repo)}/tree/${esc(app.branch)}/${encPath(path)}" target="_blank" rel="noopener">${esc(ui().code)} ↗</a> <span class="meta">${esc(ui().offline)}</span>`}}
-async function viewFile(app,x){const box=$("#fileview");
- box.innerHTML="<h3>"+esc(x.path)+"</h3><pre>"+esc(ui().loading)+"</pre>";
- try{const r=await fetch(x.download_url);if(!r.ok)throw 0;const t=await r.text();
-  box.innerHTML="<h3>"+esc(x.path)+"</h3><pre>"+esc(t.slice(0,60000))+"</pre>";
- }catch(e){box.innerHTML=`<p><a class="btn ghost" target="_blank" rel="noopener" href="${esc(app.repo)}/blob/${esc(app.branch)}/${encPath(x.path)}">${esc(ui().viewFile)} ↗</a></p>`}
- box.scrollIntoView({behavior:"smooth"});}
+/* ---------- download ---------- */
+function assetScore(name, os){
+  const n = name.toLowerCase();
+  if (/sha256|sha512|checksum|\.sig$|\.asc$|sbom|source/.test(n)) return -1;
+  let s = 0;
+  if (os === "windows"){ if (/darwin|macos|linux|android/.test(n)) return -1;
+    if (/windows|win32|win64|[-_]win[-_.]/.test(n)) s += 4;
+    if (/\.(exe|msi)$/.test(n)) s += 5; }
+  else if (os === "macos"){ if (/windows|win32|win64|linux|android/.test(n)) return -1;
+    if (/darwin|macos|[-_]mac[-_.]/.test(n)) s += 4;
+    if (/\.(dmg|pkg)$/.test(n)) s += 5; }
+  else { if (/windows|win32|win64|darwin|macos|android/.test(n)) return -1;
+    if (n.includes("linux")) s += 4;
+    if (/\.(appimage|deb|rpm)$/.test(n)) s += 5; }
+  if (/x86_64|amd64|x64|universal/.test(n)) s += 1;
+  if (/\.(zip|tar\.gz|tgz)$/.test(n)) s += 1;
+  return s;
+}
+function pickAsset(assets, os){
+  let best = null, bs = 0;
+  for (const x of assets || []){ const s = assetScore(x.name, os);
+    if (s > bs){ best = x; bs = s; } }
+  return best;
+}
+async function download(id, btn){
+  const u = ui(), pinned = CATALOG.apps.find(a => a.id === id);
+  const full = pinned ? CATALOG.owner + "/" + id : id;
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "…";
+  toast(u.checking);
+  try {
+    const rel = await gh(`${API}/repos/${full}/releases/latest`);
+    const asset = pickAsset(rel.assets, detectOS());
+    if (asset){ location.href = asset.browser_download_url; toast(asset.name); }
+    else { window.open(`https://github.com/${full}/releases`, "_blank"); toast(u.noAsset); }
+  } catch(e){
+    location.href = pinned ? pinned.zip : `${API}/repos/${full}/zipball`;
+    toast(u.noRelease);
+  } finally { btn.disabled = false; btn.textContent = old; }
+}
 
-/* ---------- chrome / events ---------- */
-function renderChrome(){const u=ui();
- document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- $("#title").textContent=u.title;$("#sub").textContent=u.sub+" · github.com/"+CATALOG.owner;
- $("#q").placeholder=u.search;$("#gq").placeholder=u.globalSearch;
- $("#langLabel").textContent=u.lang;$("#footer").textContent=u.footer;
- $("#pinnedTitle").textContent=u.pinned;$("#exploreTitle").textContent=u.explore;
- $("#searchHint").textContent=u.searchHint;$("#searchBtn").textContent=u.searchBtn;
- $("#loadMore").textContent=u.loadMore;
- const sv=$("#sort").value||"stars";
- $("#sort").innerHTML=[["stars",u.sortStars],["forks",u.sortForks],["updated",u.sortUpdated],["",u.sortBest]]
-   .map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join("");
- $("#sort").value=sv;
- renderPinned();renderCharts();renderExternal();}
-document.addEventListener("click",e=>{
- const catBtn=e.target.closest("[data-cat]");if(catBtn){cat=catBtn.dataset.cat;renderPinned();return;}
- const ch=e.target.closest("[data-chart]");
- if(ch){chart=ch.dataset.chart;$("#gq").value="";renderCharts();searchGitHub(chartQuery(chart),false);return;}
- const f=e.target.closest("[data-file]");
- if(f&&currentApp){const x=currentFiles[+f.dataset.file];
-   if(x.type==="dir")loadFiles(currentApp,x.path);else viewFile(currentApp,x);return;}
- const b=e.target.closest("[data-act]");if(!b)return;
- if(b.dataset.act==="close")$("#dlg").close();
- else if(b.dataset.act==="download")downloadApp(b.dataset.key,b);
- else openApp(b.dataset.key,b.dataset.act==="code"?"code":null);});
-$("#searchBtn").onclick=()=>{const q=$("#gq").value.trim();
- if(q){chart=null;renderCharts();searchGitHub(q,false);}};
-$("#gq").addEventListener("keydown",e=>{if(e.key==="Enter")$("#searchBtn").click();});
-$("#sort").onchange=()=>{if(currentQuery)searchGitHub(currentQuery,false);};
-$("#loadMore").onclick=()=>searchGitHub(currentQuery,true);
-$("#lang").innerHTML=CATALOG.langs.map(l=>`<option value="${l}">${LANGNAMES[l]}</option>`).join("");
-$("#lang").value=lang;
-$("#lang").onchange=e=>{lang=e.target.value;localStorage.setItem("gas-lang",lang);renderChrome();};
-$("#q").oninput=renderPinned;
-renderChrome();fetchLive();searchGitHub(chartQuery("top"),false);
-</script></body></html>
+const _params = new URLSearchParams(location.search);
+if (_params.get("view") === "charts") view = {kind:"charts"};
+if (_params.get("chart")) chartId = _params.get("chart");
+render();
+if (_params.get("detail")) openPinned(_params.get("detail"));
+if (DESKTOP) setInterval(() => fetch("/__ping").catch(()=>{}), 4000);
+</script>
+</body>
+</html>

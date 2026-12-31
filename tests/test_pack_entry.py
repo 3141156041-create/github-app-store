@@ -35,7 +35,7 @@ class PackEntryTest(unittest.TestCase):
     def test_gui_crash_logs_and_popups_not_silent(self):
         boom = RuntimeError("boom-window")
         with mock.patch.dict(sys.modules, {}), \
-             mock.patch("github_app_store.gui.main", side_effect=boom), \
+             mock.patch("github_app_store.webui.main", side_effect=boom), \
              mock.patch.object(pack_entry, "write_log",
                                return_value="/tmp/github-app-store.log") as log, \
              mock.patch.object(pack_entry, "show_error") as popup, \

@@ -6,7 +6,7 @@
 
 ## 📥 下载直接使用
 
-- **免安装**：Releases 下载 `github-app-store-windows.exe` / `-macos` / `-linux` 双击即用；或直接用浏览器打开单文件 **`index.html`**（也可 GitHub Pages 部署 `docs/`）。
+- **免安装**：Releases 下载 `github-app-store-windows.exe` / `-macos` / `-linux` 双击即用；双击打开 Mac App Store 式干净商店窗口；或用浏览器打开单文件 **`index.html`**（也可 GitHub Pages 部署 `docs/`）。
 - **源码一键启动**（Python 3.10+）：双击 `start-windows.bat` / `start-mac.command`，或 `./start-linux.sh`，自动打开商店。
 - 打包说明见 [PACKAGING.md](PACKAGING.md)。
 

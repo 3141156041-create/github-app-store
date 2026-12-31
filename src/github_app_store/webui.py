@@ -1,0 +1,172 @@
+"""Desktop window for the store: clean web UI in an app-mode window.
+
+Zero dependencies. Serves the single-file store page on 127.0.0.1 and opens
+it like a native app: pywebview if installed, else Edge/Chrome ``--app``
+window (no address bar), else the default browser. The page pings the local
+server; when the window closes the pings stop and this process exits, so a
+windowed exe never lingers invisibly.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from .catalog_data import CATALOG
+from .store_html import HTML
+
+TITLE = "GitHub App Store"
+
+
+def render_html(desktop=False):
+    catalog = json.dumps(CATALOG, ensure_ascii=False).replace("</", "<\\/")
+    return (HTML.replace("__CATALOG_JSON__", catalog)
+                .replace("__DESKTOP__", "true" if desktop else "false"))
+
+
+class _Server(ThreadingHTTPServer):
+    daemon_threads = True
+    last_ping = 0.0
+
+
+def make_server(port=0):
+    html = render_html(desktop=True).encode("utf-8")
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path.startswith("/__ping"):
+                self.server.last_ping = time.time()
+                body = b"ok"
+            elif self.path in ("/", "/index.html"):
+                self.server.last_ping = time.time()
+                body = html
+            else:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type",
+                             "text/html; charset=utf-8" if body is html
+                             else "text/plain")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    srv = _Server(("127.0.0.1", port), Handler)
+    srv.last_ping = time.time()
+    return srv
+
+
+def _browser_candidates():
+    names = []
+    if sys.platform.startswith("win"):
+        roots = [os.environ.get("ProgramFiles(x86)", ""), os.environ.get("ProgramFiles", ""),
+                 os.environ.get("LOCALAPPDATA", "")]
+        for root in roots:
+            if root:
+                names += [os.path.join(root, r"Microsoft\Edge\Application\msedge.exe"),
+                          os.path.join(root, r"Google\Chrome\Application\chrome.exe")]
+        names += ["msedge", "chrome"]
+    elif sys.platform == "darwin":
+        names += ["/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+                  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                  "microsoft-edge", "google-chrome"]
+    else:
+        names += ["microsoft-edge", "google-chrome", "google-chrome-stable",
+                  "chromium", "chromium-browser", "brave-browser"]
+    found = []
+    for n in names:
+        path = n if os.path.isfile(n) else shutil.which(n)
+        if path and path not in found:
+            found.append(path)
+    return found
+
+
+def _open_app_window(url):
+    """Open url as a clean app window; return the Popen or None."""
+    for exe in _browser_candidates():
+        profile = Path.home() / ".cache" / "github-app-store" / "browser-profile"
+        try:
+            profile.mkdir(parents=True, exist_ok=True)
+            return subprocess.Popen(
+                [exe, f"--app={url}", "--window-size=1180,800",
+                 f"--user-data-dir={profile}", "--no-first-run",
+                 "--disable-extensions"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            continue
+    return None
+
+
+def main(argv=None):
+    srv = make_server()
+    port = srv.server_address[1]
+    url = f"http://127.0.0.1:{port}/"
+    thread = threading.Thread(target=srv.serve_forever, daemon=True)
+    thread.start()
+    try:
+        try:
+            import webview  # optional: true native window when available
+            webview.create_window(TITLE, url, width=1180, height=800,
+                                  min_size=(860, 560))
+            webview.start()
+            return 0
+        except ImportError:
+            pass
+        proc = _open_app_window(url)
+        if proc is None:
+            webbrowser.open(url)
+        # Exit once the window is gone: browser process ends, or page pings stop.
+        while True:
+            time.sleep(1)
+            if proc is not None and proc.poll() is not None:
+                break
+            if time.time() - srv.last_ping > 20:
+                break
+        return 0
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def self_test():
+    """Headless smoke test: page renders and serves; no GUI needed."""
+    html = render_html(desktop=True)
+    for token in ("search/repositories", "chartQuery", "data-chart", "loadMore",
+                  "pinned", "pickAsset", "assetScore", "gas-search:",
+                  "agent-skill-auditor", "hackintosh-helper"):
+        assert token in html, token
+    srv = make_server()
+    thread = threading.Thread(target=srv.serve_forever, daemon=True)
+    thread.start()
+    try:
+        url = f"http://127.0.0.1:{srv.server_address[1]}/"
+        with urllib.request.urlopen(url, timeout=10) as resp:
+            body = resp.read().decode("utf-8")
+        assert resp.status == 200 and "GitHub App Store" in body
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    print("self-test ok: store page served")
+    return 0
+
+
+if __name__ == "__main__":
+    if "--export" in sys.argv:
+        out = render_html(desktop=False)
+        for target in sys.argv[sys.argv.index("--export") + 1:]:
+            Path(target).write_text(out, encoding="utf-8")
+            print("wrote", target)
+    elif "--self-test" in sys.argv:
+        raise SystemExit(self_test())
+    else:
+        raise SystemExit(main())

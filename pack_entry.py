@@ -115,24 +115,13 @@ def _attach_console():
 
 
 def self_test():
-    """打包流水线冒烟测试：真创建窗口（隐藏）再销毁，证明不闪退。"""
+    """打包流水线冒烟测试：商店页面能渲染并在本机服务（无需图形界面）。"""
     ensure_streams()
-    import tkinter as tk
+    from github_app_store.webui import self_test as web_self_test
 
-    from github_app_store.gui import App, _log_exception
-
-    root = tk.Tk()
-    root.report_callback_exception = _log_exception
-    root.withdraw()
-    try:
-        App(root)
-        root.update_idletasks()
-        root.update()
-    finally:
-        root.destroy()
-    write_log("self-test ok: window created")
-    print("self-test ok")
-    return 0
+    code = web_self_test()
+    write_log("self-test ok: store page served")
+    return code
 
 
 def _fail(exc):
@@ -166,16 +155,20 @@ def main(argv=None):
             return 1
     try:
         if not args or args == ["--gui"]:
-            from github_app_store.gui import main as gui_main
+            from github_app_store.webui import main as gui_main
 
             return gui_main()
+        if args == ["--tk"]:  # 旧 tkinter 窗口保留作兜底
+            from github_app_store.gui import main as tk_main
+
+            return tk_main()
         _attach_console()
         from github_app_store.cli import main as cli_main
 
         return cli_main(args)
     except SystemExit as exc:
         # 命令行模式下 argparse 的正常退出码原样返回；窗口模式不该走到这里
-        if args and args != ["--gui"]:
+        if args and args not in (["--gui"], ["--tk"]):
             raise
         if exc.code in (0, None):
             return 0
