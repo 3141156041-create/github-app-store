@@ -10,7 +10,7 @@
 - **源码一键启动**（Python 3.10+）：双击 `start-windows.bat` / `start-mac.command`，或 `./start-linux.sh`，自动打开商店。
 - 打包说明见 [PACKAGING.md](PACKAGING.md)。
 
-**全 GitHub 软件商店**：我们 15 个开源软件**置顶**，下方**探索全 GitHub**——GitHub API 搜索收录所有公开软件（支持 `topic:ai language:python stars:>1000` 搜索语法）、**分类榜单**（热门总榜/AI/安全/效率/系统命令行/开发工具/游戏/影音/近30天新星）、按星标/Fork/更新排序、加载更多；任意软件都能看详情、**页内看代码**（GitHub API 文件浏览）、按 Windows/macOS/Linux **一键下载**最新 Release 对应安装包（智能匹配 exe/msi、dmg/pkg、AppImage/deb/rpm 等，跳过校验文件；无匹配包打开全部版本页，无 Release 下载源码 ZIP）。搜索结果缓存 10 分钟省 API 额度；未登录 GitHub 搜索约 10 次/分钟，限流会明确提示。**10 大语言**切换（阿拉伯文 RTL）。**商店自身在线更新**：窗口打开时自动查本仓库 GitHub Releases，商店自身（不是商店里的软件）有新版时横幅提示、一键下载对应系统包；侧边栏可手动检查商店自身更新，离线不影响打开。命令行：`github-app-store update`（`--check` 只检查）。
+**全 GitHub 软件商店**：我们 15 个开源软件**置顶**，下方**探索全 GitHub**——GitHub API 搜索收录所有公开软件（支持 `topic:ai language:python stars:>1000` 搜索语法）、**分类榜单**（热门总榜/AI/安全/效率/系统命令行/开发工具/游戏/影音/近30天新星）、按星标/Fork/更新排序、加载更多；任意软件都能看详情、**页内看代码**（GitHub API 文件浏览）、按 Windows/macOS/Linux **一键下载**最新 Release 对应安装包（智能匹配 exe/msi、dmg/pkg、AppImage/deb/rpm 等，跳过校验文件；无匹配包打开全部版本页，无 Release 下载源码 ZIP）。搜索结果缓存 10 分钟省 API 额度；未登录 GitHub 搜索约 10 次/分钟，限流会明确提示。**10 大语言**切换（阿拉伯文 RTL）。**商店自身在线更新**：窗口打开时自动查本仓库 GitHub Releases，商店自身（不是商店里的软件）有新版时横幅提示、一键下载对应系统包；侧边栏可手动检查商店自身更新，离线不影响打开。命令行：`github-app-store update`（`--check` 只检查）。**软件更新检查**：侧边栏「软件更新」自动对比你已下载版本与 16 个置顶软件的最新版，有新版显示徽标、一键「更新」/「全部更新」下载新版安装包到「下载」文件夹，运行即可替换旧版；打开商店时自动检查（缓存 10 分钟），离线不影响使用。命令行：`github-app-store updates` 查全部置顶软件最新版。
 
 ## 15 个软件
 

@@ -26,6 +26,7 @@ from .catalog_data import CATALOG
 from .store_html import HTML
 
 TITLE = "GitHub Software Store"
+_DL_PROGRESS = {}  # app id -> percent, for the download button
 # Same glyph as assets/icon.svg, flattened to a solid fill for the
 # clean UI (no gradient / glass / glow anywhere in the window).
 _ICON_SVG = (
@@ -87,14 +88,15 @@ def make_server(port=0):
             self.wfile.write(body)
 
         def do_POST(self):
-            # Store self-update only (not downloads of apps in the store).
+            # Store self-update + pinned apps update check/download.
             self.server.last_ping = time.time()
+            payload = {}
             try:
                 length = int(self.headers.get("Content-Length") or 0)
                 if length:
-                    self.rfile.read(length)
+                    payload = json.loads(self.rfile.read(length) or b"{}")
             except Exception:
-                pass
+                payload = {}
             if self.path == "/api/check-update":
                 return self._send_json(updates.check_software_update())
             if self.path == "/api/download-update":
@@ -108,6 +110,34 @@ def make_server(port=0):
                 updates.open_path(os.path.dirname(path))
                 return self._send_json({"ok": True, "path": path,
                                         "latest": info["latest"]})
+            if self.path == "/api/check-app-updates":
+                repos = [f"{CATALOG['owner']}/{a['id']}"
+                         for a in CATALOG["apps"]]
+                found = updates.check_app_updates(repos)
+                for app, info in zip(CATALOG["apps"], found):
+                    info["id"] = app["id"]
+                return self._send_json({"apps": found})
+            if self.path == "/api/download-app":
+                app_id = str(payload.get("id") or "")
+                if app_id not in {a["id"] for a in CATALOG["apps"]}:
+                    return self._send_json({"error": "unknown app"}, 400)
+                repo = f"{CATALOG['owner']}/{app_id}"
+                _DL_PROGRESS[app_id] = 0
+                try:
+                    done = updates.download_app_update(
+                        repo,
+                        progress=lambda pct: _DL_PROGRESS.__setitem__(
+                            app_id, pct))
+                except Exception as exc:
+                    return self._send_json({"error": str(exc)}, 500)
+                finally:
+                    _DL_PROGRESS.pop(app_id, None)
+                updates.open_path(os.path.dirname(done["path"]))
+                return self._send_json({"ok": True, **done})
+            if self.path == "/api/download-progress":
+                app_id = str(payload.get("id") or "")
+                return self._send_json(
+                    {"id": app_id, "pct": _DL_PROGRESS.get(app_id)})
             return self._send_json({"error": "not found"}, 404)
 
         def log_message(self, *args):
@@ -196,7 +226,9 @@ def self_test():
     for token in ("search/repositories", "chartQuery", "data-chart", "loadMore",
                   "pinned", "pickAsset", "assetScore", "gas-search:",
                   "agent-skill-auditor", "hackintosh-helper",
-                  "checkStoreUpdate", "/api/check-update", "bicon"):
+                  "checkStoreUpdate", "/api/check-update", "bicon",
+                  "checkAppUpdates", "/api/check-app-updates",
+                  "/api/download-app", "pageUpdates"):
         assert token in html, token
     srv = make_server()
     thread = threading.Thread(target=srv.serve_forever, daemon=True)

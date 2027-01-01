@@ -13,6 +13,10 @@ HTML = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GitHub Software Store</title>
+<link rel="preconnect" href="https://api.github.com">
+<link rel="preconnect" href="https://github.com">
+<link rel="dns-prefetch" href="https://objects.githubusercontent.com">
+<link rel="dns-prefetch" href="https://release-assets.githubusercontent.com">
 <link rel="icon" href="data:image/svg+xml,__ICON_URI__">
 <style>
 :root{
@@ -44,6 +48,12 @@ a:hover{text-decoration:underline}
   font-size:13px;color:var(--link)}
 .sidebtn:hover{background:var(--hover)}
 .sidebtn:disabled{color:var(--sub)}
+.nav .badge{margin-inline-start:auto;background:var(--blue);color:#fff;font-size:11px;
+  font-weight:700;border-radius:999px;padding:1px 8px}
+.get.upd{background:var(--blue);color:#fff}
+.get.upd:hover{opacity:.88}
+.st-upd{color:var(--link);font-weight:700}
+.updbar{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .banner{display:none;background:var(--pill);border-radius:12px;padding:12px 16px;
   margin-bottom:22px;font-size:13px;align-items:center;gap:12px}
 .banner.show{display:flex}
@@ -172,6 +182,21 @@ const EXTRA = {
   storeUpdateFailed:{"zh-CN":"商店更新检查失败（可能离线）","en":"Store update check failed (offline?)","ja":"ストア更新の確認に失敗（オフライン？）","ko":"스토어 업데이트 확인 실패(오프라인?)","es":"Falló la comprobación de la tienda (¿sin conexión?)","fr":"Échec de la vérification de la boutique (hors ligne ?)","de":"Store-Update-Prüfung fehlgeschlagen (offline?)","pt":"Falha ao verificar a loja (offline?)","ru":"Проверка обновлений магазина не удалась (нет сети?)","ar":"فشل التحقق من تحديث المتجر (غير متصل؟)"},
   updating:{"zh-CN":"正在更新…","en":"Updating…","ja":"更新中…","ko":"업데이트 중…","es":"Actualizando…","fr":"Mise à jour…","de":"Aktualisiert…","pt":"Atualizando…","ru":"Обновление…","ar":"جارٍ التحديث…"},
   versionLabel:{"zh-CN":"版本","en":"Version","ja":"バージョン","ko":"버전","es":"Versión","fr":"Version","de":"Version","pt":"Versão","ru":"Версия","ar":"الإصدار"},
+  updates:{"zh-CN":"软件更新","en":"Updates","ja":"アップデート","ko":"업데이트","es":"Actualizaciones","fr":"Mises à jour","de":"Updates","pt":"Atualizações","ru":"Обновления","ar":"التحديثات"},
+  checkAppUpdates:{"zh-CN":"检查全部更新","en":"Check all for updates","ja":"すべて確認","ko":"모두 확인","es":"Buscar actualizaciones","fr":"Tout vérifier","de":"Alle prüfen","pt":"Verificar tudo","ru":"Проверить все","ar":"التحقق من الكل"},
+  updateBtn:{"zh-CN":"更新","en":"UPDATE","ja":"更新","ko":"업데이트","es":"ACTUALIZAR","fr":"METTRE À JOUR","de":"UPDATE","pt":"ATUALIZAR","ru":"ОБНОВИТЬ","ar":"حدّث"},
+  updateAll:{"zh-CN":"全部更新","en":"Update all","ja":"すべて更新","ko":"모두 업데이트","es":"Actualizar todo","fr":"Tout mettre à jour","de":"Alle aktualisieren","pt":"Atualizar tudo","ru":"Обновить все","ar":"تحديث الكل"},
+  hasUpdate:{"zh-CN":"有新版","en":"Update available","ja":"新バージョンあり","ko":"새 버전 있음","es":"Actualización disponible","fr":"Mise à jour dispo","de":"Update verfügbar","pt":"Atualização disponível","ru":"Есть обновление","ar":"يتوفر تحديث"},
+  upToDate:{"zh-CN":"已是最新","en":"Up to date","ja":"最新です","ko":"최신 버전","es":"Actualizado","fr":"À jour","de":"Aktuell","pt":"Atualizado","ru":"Последняя версия","ar":"محدّث"},
+  notDownloaded:{"zh-CN":"未下载","en":"Not downloaded","ja":"未ダウンロード","ko":"미다운로드","es":"Sin descargar","fr":"Non téléchargé","de":"Nicht geladen","pt":"Não baixado","ru":"Не скачано","ar":"غير منزّل"},
+  downloadedVer:{"zh-CN":"已下载","en":"Downloaded","ja":"ダウンロード済み","ko":"다운로드됨","es":"Descargado","fr":"Téléchargé","de":"Geladen","pt":"Baixado","ru":"Скачано","ar":"تم تنزيله"},
+  latestVer:{"zh-CN":"最新","en":"Latest","ja":"最新","ko":"최신","es":"Última","fr":"Dernière","de":"Neueste","pt":"Última","ru":"Последняя","ar":"الأحدث"},
+  updatesNote:{"zh-CN":"自动对比你已下载的版本和每个软件的最新版，有新版点「更新」下载新版安装包，运行它即可替换旧版。","en":"Compares the version you downloaded with each app's latest release. Tap Update to download the new package, then run it to replace the old one.","ja":"ダウンロード済みと最新版を比較します。「更新」で新版を入手し、実行して置き換えてください。","ko":"다운로드한 버전과 최신 버전을 비교합니다. 업데이트를 눌러 새 패키지를 받아 실행하세요.","es":"Compara tu versión descargada con la última de cada app. Pulsa Actualizar y ejecuta el paquete nuevo.","fr":"Compare votre version téléchargée à la dernière de chaque appli. Cliquez Mettre à jour puis lancez le nouveau paquet.","de":"Vergleicht deine geladene Version mit der neuesten jeder App. Update lädt das neue Paket; ausführen ersetzt die alte.","pt":"Compara sua versão baixada com a última de cada app. Toque Atualizar e execute o pacote novo.","ru":"Сравнивает скачанную версию с последней у каждого приложения. Обновить скачает новый пакет — запустите его.","ar":"يقارن إصدارك المنزّل بأحدث إصدار لكل تطبيق. اضغط تحديث ثم شغّل الحزمة الجديدة."},
+  noUpdates:{"zh-CN":"全部已是最新版","en":"Everything is up to date","ja":"すべて最新です","ko":"모두 최신입니다","es":"Todo está actualizado","fr":"Tout est à jour","de":"Alles aktuell","pt":"Tudo atualizado","ru":"Всё обновлено","ar":"الكل محدّث"},
+  updatesFound:{"zh-CN":"个软件有新版","en":"app(s) have updates","ja":"件の更新があります","ko":"개 업데이트 있음","es":"app(s) con actualización","fr":"appli(s) à mettre à jour","de":"App(s) mit Update","pt":"app(s) com atualização","ru":"приложений с обновлением","ar":"تطبيق لديه تحديث"},
+  checkFailed:{"zh-CN":"检查失败（可能离线）","en":"Check failed (offline?)","ja":"確認失敗（オフライン？）","ko":"확인 실패(오프라인?)","es":"Falló la comprobación (¿sin conexión?)","fr":"Échec (hors ligne ?)","de":"Prüfung fehlgeschlagen (offline?)","pt":"Falha (offline?)","ru":"Проверка не удалась (нет сети?)","ar":"فشل التحقق (غير متصل؟)"},
+  redownload:{"zh-CN":"重新下载","en":"RE-DOWNLOAD","ja":"再入手","ko":"다시 받기","es":"DESCARGAR","fr":"RETÉLÉCHARGER","de":"NEU LADEN","pt":"BAIXAR","ru":"СКАЧАТЬ","ar":"إعادة تنزيل"},
+  downloadedTo:{"zh-CN":"已下载到「下载」文件夹，运行它即可更新","en":"Downloaded to Downloads — run it to update","ja":"ダウンロードフォルダに保存。実行して更新","ko":"다운로드 폴더에 저장됨. 실행해 업데이트","es":"Descargado en Descargas: ejecútalo para actualizar","fr":"Téléchargé dans Téléchargements : lancez-le","de":"In Downloads geladen — ausführen zum Aktualisieren","pt":"Baixado em Downloads: execute para atualizar","ru":"Скачано в «Загрузки» — запустите для обновления","ar":"تم التنزيل في التنزيلات — شغّله للتحديث"},
   pinnedNote:{"zh-CN":"置顶 · 以后上传的软件都会更新到这里","en":"Pinned · every app we ship lands here","ja":"固定 · 新作はここに追加","ko":"고정 · 새 앱은 여기에 추가","es":"Fijado · cada app nueva llega aquí","fr":"Épinglé · chaque nouveauté arrive ici","de":"Angeheftet · jede neue App landet hier","pt":"Fixado · cada app novo chega aqui","ru":"Закреплено · каждое новое приложение — сюда","ar":"مثبّت · كل تطبيق جديد يصل هنا"}
 };
 let lang = localStorage.getItem("gas-lang") || "zh-CN";
@@ -196,6 +221,7 @@ function detectOS(){ const p=(navigator.platform+" "+navigator.userAgent).toLowe
 const ICONS = {
   discover:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>',
   charts:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+  updates:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg>',
   cat:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/></svg>'};
 function renderSide(){
   const u = ui();
@@ -213,6 +239,7 @@ function renderSide(){
   $("#nav").innerHTML =
     item("discover","",""+extra("discover"),ICONS.discover) +
     item("charts","",""+clean(u.charts),ICONS.charts) +
+    `<button class="nav ${view.kind==="updates"?"on":""}" data-nav="updates" data-key="">${ICONS.updates}${esc(extra("updates"))}${updateCount()?`<span class="badge">${updateCount()}</span>`:""}</button>` +
     `<div class="sidehead">${esc(extra("ours"))}</div>` +
     ["security","ai","productivity","system"].map(c =>
       item("cat",c,u[c],ICONS.cat)).join("");
@@ -234,13 +261,13 @@ function iconHTML(a, big){
   return `<div class="icon ${big?"dicon":""}" style="background:${esc(color)}">${esc(glyph)}</div>`;
 }
 function pinnedRow(a){
-  const u = ui();
+  const u = ui(), st = appStatus(a.id);
   return `<div class="row" data-open="${esc(a.id)}" role="button" tabindex="0">
     ${iconHTML(a)}
     <div class="rmid"><div class="rname">${esc(a.id)}</div>
       <div class="rtag">${esc(tagline(a))}</div>
-      <div class="rmeta">${esc(u[a.cat]||"")} · ${esc(u.pinnedBadge)}</div></div>
-    <button class="get" data-get="${esc(a.id)}">${esc(extra("get"))}</button></div>`;
+      <div class="rmeta">${esc(u[a.cat]||"")} · ${esc(u.pinnedBadge)}${st.latest?` · v${esc(st.latest)}`:""}${st.has?` · <span class="st-upd">${esc(extra("hasUpdate"))}</span>`:""}</div></div>
+    <button class="get ${st.has?"upd":""}" data-get="${esc(a.id)}">${esc(st.has?extra("updateBtn"):extra("get"))}</button></div>`;
 }
 function repoRow(r, rank){
   const u = ui();
@@ -290,6 +317,29 @@ function pageCharts(){
     <section><div id="chartList"><p class="note">${esc(u.loading)}</p></div>
     <button class="more" id="chartMore" hidden>${esc(u.loadMore)}</button></section>${footer()}`;
 }
+function pageUpdates(){
+  const n = updateCount();
+  const rows = CATALOG.apps.map(a => {
+    const st = appStatus(a.id);
+    const meta = st.error ? extra("checkFailed")
+      : !st.latest ? extra("updating")
+      : `${st.current ? extra("downloadedVer")+" v"+st.current+" · " : extra("notDownloaded")+" · "}${extra("latestVer")} v${st.latest}${st.has ? " · "+extra("hasUpdate") : st.current ? " · "+extra("upToDate") : ""}`;
+    const btn = st.has ? `<button class="get upd" data-get="${esc(a.id)}">${esc(extra("updateBtn"))}</button>`
+      : st.current ? `<button class="get" data-get="${esc(a.id)}">${esc(extra("redownload"))}</button>`
+      : `<button class="get" data-get="${esc(a.id)}">${esc(extra("get"))}</button>`;
+    return `<div class="row" data-open="${esc(a.id)}" role="button" tabindex="0">
+      ${iconHTML(a)}
+      <div class="rmid"><div class="rname">${esc(a.id)}</div>
+        <div class="rtag">${esc(tagline(a))}</div>
+        <div class="rmeta ${st.has?"st-upd":""}">${esc(meta)}</div></div>${btn}</div>`;
+  }).join("");
+  return `<h1>${esc(extra("updates"))}</h1><p class="lede">${esc(extra("updatesNote"))}</p>
+    <div class="updbar">
+      <button class="get big" id="checkAll">${esc(extra("checkAppUpdates"))}</button>
+      ${n?`<button class="ghost" id="updateAll">${esc(extra("updateAll"))} (${n})</button>`:""}
+    </div>
+    <section><div>${rows}</div></section>${footer()}`;
+}
 function pageSearch(){
   const u = ui();
   return `<h1>${esc(u.searchBtn)}</h1><p class="lede">“${esc(searchState.q)}” · ${esc(u.searchHint)}</p>
@@ -301,6 +351,7 @@ function render(){
   renderSide();
   const page = $("#page");
   page.innerHTML = storeBanner() + (view.kind === "cat" ? pageCat(view.key)
+    : view.kind === "updates" ? pageUpdates()
     : view.kind === "charts" ? pageCharts()
     : view.kind === "search" ? pageSearch()
     : pageDiscover());
@@ -309,6 +360,11 @@ function render(){
   bindRows(page);
   page.querySelectorAll("[data-chart]").forEach(b => b.onclick = () => {
     chartId = b.dataset.chart; view = {kind:"charts"}; render(); });
+  if (view.kind === "updates"){
+    const ca = $("#checkAll"); if (ca) ca.onclick = () => checkAppUpdates(true, true);
+    const ua = $("#updateAll"); if (ua) ua.onclick = () => updateAllApps(ua);
+    if (!appChecked) checkAppUpdates(false, false);
+  }
   if (view.kind === "charts") loadChart(1, false);
   if (view.kind === "search") loadSearch(1, false);
 }
@@ -474,14 +530,146 @@ async function download(id, btn){
   const old = btn.textContent; btn.disabled = true; btn.textContent = "…";
   toast(u.checking);
   try {
+    // cached installer link from the update check: skip the API round-trip
+    const cached = pinned && appLatest[id];
+    if (!DESKTOP && cached && cached.asset && cached.asset.url
+        && Date.now() - (cached.t || 0) < 6e5){
+      recordDownload(id, cached.latest);
+      location.href = cached.asset.url; toast(cached.asset.name);
+      if (view.kind === "updates") render(); else renderSide();
+      btn.disabled = false; btn.textContent = old;
+      return;
+    }
+    if (DESKTOP && pinned){
+      const poll = setInterval(async () => {
+        try {
+          const pr = await fetch("/api/download-progress", {method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({id})});
+          const pd = await pr.json();
+          if (pd.pct != null) btn.textContent = pd.pct + "%";
+        } catch(e){}
+      }, 400);
+      let r, d;
+      try {
+        r = await fetch("/api/download-app", {method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({id})});
+        d = await r.json().catch(()=>({}));
+      } finally { clearInterval(poll); }
+      if (!r.ok) throw new Error(d.error || r.status);
+      recordDownload(id, d.latest);
+      toast(extra("downloadedTo"));
+      if (view.kind === "updates") render(); else renderSide();
+      return;
+    }
     const rel = await gh(`${API}/repos/${full}/releases/latest`);
     const asset = pickAsset(rel.assets, detectOS());
-    if (asset){ location.href = asset.browser_download_url; toast(asset.name); }
+    if (asset){ if (pinned) recordDownload(id, rel.tag_name);
+      location.href = asset.browser_download_url; toast(asset.name);
+      if (view.kind === "updates") render(); else renderSide(); }
     else { window.open(`https://github.com/${full}/releases`, "_blank"); toast(u.noAsset); }
   } catch(e){
+    if (DESKTOP && pinned){ toast(String(e.message || e)); return; }
     location.href = pinned ? pinned.zip : `${API}/repos/${full}/zipball`;
     toast(u.noRelease);
   } finally { btn.disabled = false; btn.textContent = old; }
+}
+
+/* ---------- pinned apps update check ---------- */
+let appLatest = {}, appChecked = false, appChecking = false;
+function downloadedMap(){
+  try { return JSON.parse(localStorage.getItem("gas-downloaded") || "{}"); }
+  catch(e){ return {}; }
+}
+function recordDownload(id, version){
+  if (!id || !version) return;
+  const m = downloadedMap();
+  m[id] = String(version).replace(/^v/, "");
+  try { localStorage.setItem("gas-downloaded", JSON.stringify(m)); } catch(e){}
+}
+function appStatus(id){
+  const info = appLatest[id] || {};
+  const current = id === "github-app-store" ? VERSION
+    : (downloadedMap()[id] || "");
+  const latest = info.latest || "";
+  return {current, latest, error: info.error || "",
+    has: !!(current && latest && verNewer(latest, current))};
+}
+function updateCount(){
+  return CATALOG.apps.filter(a => appStatus(a.id).has).length;
+}
+async function checkAppUpdates(manual, force){
+  if (appChecking) return;
+  // 10-minute cache keeps the unauthenticated API budget safe
+  try {
+    const hit = JSON.parse(localStorage.getItem("gas-latest") || "null");
+    if (!force && hit && Date.now() - hit.t < 6e5 && hit.d){
+      appLatest = hit.d; appChecked = true;
+      renderSide(); if (view.kind === "updates") render();
+      if (manual) toast(updateCount() ? updateCount() + " " + extra("updatesFound")
+                                       : extra("noUpdates"));
+      return;
+    }
+  } catch(e){}
+  appChecking = true;
+  const btn = $("#checkAll");
+  if (btn){ btn.disabled = true; btn.textContent = extra("updating"); }
+  try {
+    if (DESKTOP){
+      const r = await fetch("/api/check-app-updates", {method:"POST",
+        headers:{"Content-Type":"application/json"}, body:"{}"});
+      const d = await r.json();
+      (d.apps || []).forEach(x => { appLatest[x.id] =
+        {latest: x.latest || "", error: x.error || "",
+         asset: x.asset || null, t: Date.now()}; });
+    } else {
+      await Promise.all(CATALOG.apps.map(async a => {
+        try {
+          const rel = await gh(`${API}/repos/${CATALOG.owner}/${a.id}/releases/latest`);
+          const asset = pickAsset(rel.assets, detectOS());
+          appLatest[a.id] = {latest: String(rel.tag_name || "").replace(/^v/, ""),
+            asset: asset ? {name: asset.name, url: asset.browser_download_url} : null,
+            t: Date.now(), error: ""};
+        } catch(e){ appLatest[a.id] = {latest: "", error: String(e.message || e)}; }
+      }));
+    }
+    appChecked = true;
+    try { localStorage.setItem("gas-latest",
+      JSON.stringify({t: Date.now(), d: appLatest})); } catch(e){}
+    const failed = CATALOG.apps.every(a => appLatest[a.id] && appLatest[a.id].error);
+    if (manual) toast(failed ? extra("checkFailed")
+      : updateCount() ? updateCount() + " " + extra("updatesFound")
+      : extra("noUpdates"));
+  } catch(e){ if (manual) toast(extra("checkFailed")); }
+  appChecking = false;
+  renderSide();
+  if (view.kind === "updates" && !detailOpen) render();
+  else if (!detailOpen && view.kind === "discover") render();
+}
+async function updateAllApps(btn){
+  const todo = CATALOG.apps.filter(a => appStatus(a.id).has);
+  btn.disabled = true;
+  if (DESKTOP){
+    // 3 apps at once; each download itself is multi-connection
+    let i = 0;
+    const worker = async () => {
+      while (i < todo.length){
+        const a = todo[i++];
+        btn.textContent = extra("updating") + " " + a.id;
+        await download(a.id, document.createElement("button"));
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+  } else {
+    for (const a of todo){
+      btn.textContent = extra("updating") + " " + a.id;
+      await download(a.id, document.createElement("button"));
+      await new Promise(r => setTimeout(r, 900));
+    }
+  }
+  btn.disabled = false;
+  if (view.kind === "updates") render();
 }
 
 /* ---------- store self-update (not the apps in the store) ---------- */
@@ -540,11 +728,13 @@ async function checkStoreUpdate(manual){
 
 const _params = new URLSearchParams(location.search);
 if (_params.get("view") === "charts") view = {kind:"charts"};
+if (_params.get("view") === "updates") view = {kind:"updates"};
 if (_params.get("chart")) chartId = _params.get("chart");
 render();
 if (_params.get("detail")) openPinned(_params.get("detail"));
 if (DESKTOP) setInterval(() => fetch("/__ping").catch(()=>{}), 4000);
 checkStoreUpdate(false);  // auto-check on open; offline never blocks
+checkAppUpdates(false, false);  // pinned apps too; cached 10 min
 </script>
 </body>
 </html>

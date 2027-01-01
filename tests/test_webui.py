@@ -158,3 +158,115 @@ class StoreUpdatesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AppUpdatesTest(unittest.TestCase):
+    def test_updates_page_ui(self):
+        html = webui.render_html(desktop=True)
+        for token in ("软件更新", "检查全部更新", "全部更新", "pageUpdates",
+                      "checkAppUpdates", "updateAllApps", "gas-downloaded",
+                      "/api/check-app-updates", "/api/download-app"):
+            self.assertIn(token, html)
+
+    def test_check_app_update_mocked(self):
+        payload = {"tag_name": "v9.9.9", "html_url": "https://example.com",
+                   "assets": [
+                       {"name": "liyu-agent-windows.exe",
+                        "browser_download_url": "https://example.com/w.exe"},
+                       {"name": "Liyu-Agent.apk",
+                        "browser_download_url": "https://example.com/a.apk"},
+                       {"name": "liyu-agent-linux",
+                        "browser_download_url": "https://example.com/l"}]}
+        with mock.patch.object(updates, "_fetch_json", return_value=payload):
+            info = updates.check_app_update("3141156041-create/liyu-agent")
+        self.assertEqual(info["latest"], "9.9.9")
+        self.assertIsNotNone(info["asset"])
+        self.assertNotIn("apk", info["asset"]["name"])
+        with mock.patch.object(updates, "_fetch_json",
+                               side_effect=OSError("offline")):
+            bad = updates.check_app_update("3141156041-create/liyu-agent")
+        self.assertIn("offline", bad["error"])
+        self.assertEqual(updates.check_app_update("../evil")["error"],
+                         "bad repo")
+
+    def test_server_check_app_updates_mocked(self):
+        srv = webui.make_server()
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            base = f"http://127.0.0.1:{srv.server_address[1]}"
+            fake = lambda repos: [{"repo": r, "latest": "9.9.9", "url": "",
+                                   "asset": None, "error": ""}
+                                  for r in repos]
+            req = urllib.request.Request(
+                base + "/api/check-app-updates", data=b"{}",
+                headers={"Content-Type": "application/json"})
+            with mock.patch.object(updates, "check_app_updates", fake):
+                with urllib.request.urlopen(req, timeout=5) as r:
+                    import json
+                    apps = json.loads(r.read())["apps"]
+            self.assertEqual(len(apps), 16)
+            self.assertEqual(apps[0]["id"], "github-app-store")
+            # unknown app download is rejected
+            req = urllib.request.Request(
+                base + "/api/download-app", data=b'{"id":"nope"}',
+                headers={"Content-Type": "application/json"})
+            try:
+                urllib.request.urlopen(req, timeout=5)
+                self.fail("expected 400")
+            except urllib.error.HTTPError as e:
+                self.assertEqual(e.code, 400)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+
+class FastDownloadTest(unittest.TestCase):
+    def test_parallel_ranged_download(self):
+        import http.server
+        import os
+        import tempfile
+        data = os.urandom(6 * 1024 * 1024 + 12345)
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                rng = self.headers.get("Range", "")
+                if rng.startswith("bytes="):
+                    a, b = rng[6:].split("-")
+                    start = int(a)
+                    end = int(b) if b else len(data) - 1
+                    end = min(end, len(data) - 1)
+                    body = data[start:end + 1]
+                    self.send_response(206)
+                    self.send_header("Content-Range",
+                                     f"bytes {start}-{end}/{len(data)}")
+                else:
+                    body = data
+                    self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *a):
+                pass
+
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            url = f"http://127.0.0.1:{srv.server_address[1]}/app-windows.exe"
+            seen = []
+            with tempfile.TemporaryDirectory() as td:
+                path = updates.download_update(
+                    {"name": "app-windows.exe", "url": url},
+                    progress=seen.append, dest_dir=td)
+                with open(path, "rb") as f:
+                    self.assertEqual(f.read(), data)
+                self.assertFalse(os.path.exists(path + ".part"))
+            self.assertEqual(seen[-1], 100)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_speed_ui_tokens(self):
+        html = webui.render_html(desktop=True)
+        for token in ("preconnect", "download-progress", "cached.asset"):
+            self.assertIn(token, html)

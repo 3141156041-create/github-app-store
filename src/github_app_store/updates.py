@@ -1,8 +1,10 @@
 # Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
 # SPDX-License-Identifier: MIT · Watermark: MUSE-WM-f57d2a4b-86f2dc2a
-"""商店自身在线更新：查本项目 GitHub Releases 最新版。
+"""在线更新：商店自身 + 商店里 16 个置顶软件的更新检查。
 
-注意：这是商店软件本身的更新，和商店里各软件的下载无关。
+商店自身查本项目 Releases；置顶软件逐个查各自仓库的最新 Release，
+和用户已下载版本对比（已下载版本由界面记录），有新版一键下载
+对应系统的安装包到「下载」文件夹。
 
 有新版时一键下载对应系统的安装包到「下载」文件夹并打开所在文件夹
 （不静默替换正在运行的程序，避免损坏）。离线/失败时只返回 error，
@@ -94,25 +96,87 @@ def downloads_dir():
     return path
 
 
-def download_update(asset, progress=None, dest_dir=None):
-    """Download the new version into Downloads; returns the file path.
-    The user runs it to replace the old version (never overwrite the
-    running program in place)."""
+def _range_total(url):
+    """(total_bytes, supports_range) via a 1-byte ranged GET; (0, False)
+    when unknown. GitHub release assets are served with range support."""
+    req = urllib.request.Request(
+        url, headers={**_UA, "Range": "bytes=0-0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            if resp.status == 206:
+                cr = resp.headers.get("Content-Range", "")
+                total = int(cr.rsplit("/", 1)[-1]) if "/" in cr else 0
+                return total, total > 0
+            return int(resp.headers.get("Content-Length") or 0), False
+    except Exception:
+        return 0, False
+
+
+def download_update(asset, progress=None, dest_dir=None, workers=8):
+    """Download a package into Downloads, fast.
+
+    Large files use parallel ranged connections (up to ``workers``),
+    which is several times faster on slow links than one stream;
+    servers without range support fall back to a single stream.
+    Writes to ``<name>.part`` and renames on success, so a failed or
+    interrupted download never leaves a corrupt installer behind.
+    Returns the file path; the user runs it to replace the old version.
+    """
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
     name = os.path.basename(asset["name"])
     dest = Path(dest_dir or downloads_dir()) / name
-    req = urllib.request.Request(asset["url"], headers=_UA)
-    with urllib.request.urlopen(req, timeout=60) as resp, \
-            open(dest, "wb") as f:
-        total = int(resp.headers.get("Content-Length") or 0)
-        done = 0
-        while True:
-            chunk = resp.read(1024 * 256)
-            if not chunk:
-                break
-            f.write(chunk)
-            done += len(chunk)
+    part = dest.with_name(dest.name + ".part")
+    total, ranged = _range_total(asset["url"])
+    done = [0]
+    lock = threading.Lock()
+
+    def bump(n):
+        with lock:
+            done[0] += n
             if progress and total:
-                progress(min(99, int(done * 100 / total)))
+                progress(min(99, int(done[0] * 100 / total)))
+
+    if ranged and total >= 4 * 1024 * 1024 and workers > 1:
+        seg = (total + workers - 1) // workers
+        ranges = [(i * seg, min(total, (i + 1) * seg) - 1)
+                  for i in range(workers) if i * seg < total]
+        with open(part, "wb") as f:
+            f.truncate(total)
+
+        def fetch(start_end):
+            start, end = start_end
+            req = urllib.request.Request(
+                asset["url"],
+                headers={**_UA, "Range": f"bytes={start}-{end}"})
+            with urllib.request.urlopen(req, timeout=120) as resp, \
+                    open(part, "r+b") as f:
+                f.seek(start)
+                while True:
+                    chunk = resp.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    bump(len(chunk))
+
+        with ThreadPoolExecutor(max_workers=len(ranges)) as pool:
+            list(pool.map(fetch, ranges))
+    else:
+        req = urllib.request.Request(asset["url"], headers=_UA)
+        with urllib.request.urlopen(req, timeout=120) as resp, \
+                open(part, "wb") as f:
+            if not total:
+                total = int(resp.headers.get("Content-Length") or 0)
+            while True:
+                chunk = resp.read(1024 * 1024)
+                if not chunk:
+                    break
+                f.write(chunk)
+                bump(len(chunk))
+    if total and part.stat().st_size != total:
+        raise RuntimeError("download incomplete: "
+                           f"{part.stat().st_size}/{total} bytes")
+    os.replace(part, dest)
     if progress:
         progress(100)
     return str(dest)
@@ -130,3 +194,101 @@ def open_path(path):
         return True
     except Exception:
         return False
+
+
+# ---------- pinned apps update check ----------
+_REPO_RE = re.compile(r"^[\w][\w.-]*/[\w][\w.-]*$")
+
+
+def _asset_score(name, system):
+    n = name.lower()
+    if re.search(r"sha256|sha512|checksum|\.sig$|\.asc$|sbom|source", n):
+        return -1
+    score = 0
+    if system == "Windows":
+        if re.search(r"darwin|macos|linux|android", n):
+            return -1
+        if re.search(r"windows|win32|win64|[-_]win[-_.]", n):
+            score += 4
+        if n.endswith((".exe", ".msi")):
+            score += 5
+    elif system == "Darwin":
+        if re.search(r"windows|win32|win64|linux|android", n):
+            return -1
+        if re.search(r"darwin|macos|[-_]mac[-_.]", n):
+            score += 4
+        if n.endswith((".dmg", ".pkg")):
+            score += 5
+    else:
+        if re.search(r"windows|win32|win64|darwin|macos|android", n):
+            return -1
+        if "linux" in n:
+            score += 4
+        if n.endswith((".appimage", ".deb", ".rpm")):
+            score += 5
+    if re.search(r"x86_64|amd64|x64|universal", n):
+        score += 1
+    if n.endswith((".zip", ".tar.gz", ".tgz")):
+        score += 1
+    return score
+
+
+def pick_app_asset(assets, system=None):
+    """Best installer for this OS from any app's release assets."""
+    system = system or platform.system()
+    best, best_score = None, 0
+    for a in assets or []:
+        name, url = a.get("name", ""), a.get("browser_download_url", "")
+        if not url:
+            continue
+        score = _asset_score(name, system)
+        if score > best_score:
+            best, best_score = {"name": name, "url": url}, score
+    return best
+
+
+def check_app_update(repo, timeout=12):
+    """Latest release of one app repo. Never raises."""
+    result = {"repo": repo, "latest": "", "url": f"https://github.com/{repo}/releases",
+              "asset": None, "error": ""}
+    if not _REPO_RE.fullmatch(repo or "") or ".." in repo:
+        result["error"] = "bad repo"
+        return result
+    try:
+        data = _fetch_json(f"https://api.github.com/repos/{repo}/releases/latest",
+                           timeout=timeout)
+    except Exception as exc:
+        result["error"] = str(exc)
+        return result
+    result["latest"] = str(data.get("tag_name", "")).lstrip("v")
+    result["url"] = data.get("html_url") or result["url"]
+    result["asset"] = pick_app_asset(data.get("assets"))
+    return result
+
+
+def check_app_updates(repos, timeout=12):
+    """Latest releases for many repos, concurrently. Never raises."""
+    from concurrent.futures import ThreadPoolExecutor
+    repos = list(repos or [])
+    if not repos:
+        return []
+    with ThreadPoolExecutor(max_workers=min(8, len(repos))) as pool:
+        return list(pool.map(lambda r: check_app_update(r, timeout), repos))
+
+
+def download_app_update(repo, dest_dir=None, progress=None):
+    """Download one app's newest installer into Downloads.
+
+    Returns {path, latest, name}; raises on failure so the UI can report.
+    Never overwrites a running program in place: the user runs the
+    downloaded package to update.
+    """
+    info = check_app_update(repo)
+    if info["error"]:
+        raise RuntimeError(info["error"])
+    if not info["asset"]:
+        raise RuntimeError("no asset for this system")
+    path = download_update(info["asset"], dest_dir=dest_dir,
+                           progress=progress)
+    return {"path": path, "latest": info["latest"],
+            "name": info["asset"]["name"], "repo": repo}

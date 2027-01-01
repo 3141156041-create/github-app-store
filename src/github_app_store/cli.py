@@ -253,6 +253,20 @@ def cmd_update(args):
            "Downloaded to %s — run it to replace this store.") % path)
     return 0
 
+def cmd_updates(args):
+    """Check latest versions of all 16 pinned apps."""
+    from . import updates as upd
+    zh = args.lang == "zh-CN"
+    repos = [f"{CATALOG['owner']}/{a['id']}" for a in apps()]
+    for a, info in zip(apps(), upd.check_app_updates(repos)):
+        if info["error"]:
+            print(f"{a['id']}: " + ("检查失败 " if zh else "check failed ")
+                  + info["error"])
+        else:
+            asset = (info["asset"] or {}).get("name", "")
+            print(f"{a['id']}: v{info['latest']}" + (f"  {asset}" if asset else ""))
+    return 0
+
 def cmd_serve(args):
     import functools, http.server, socketserver
     p = index_html_path()
@@ -293,13 +307,15 @@ def main(argv=None):
     p = sub.add_parser("serve"); p.add_argument("--port", type=int, default=8765)
     p.add_argument("--no-open", action="store_true")
     p = sub.add_parser("open"); p.add_argument("--no-open", action="store_true")
+    sub.add_parser("updates", help="check latest versions of all pinned apps")
     p = sub.add_parser("update", help="check/download a newer store itself")
     p.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     args.lang = normalize_lang(args.lang)
     fn = {"list": cmd_list, "charts": cmd_charts, "search": cmd_search, "show": cmd_show,
           "code": cmd_code, "download": cmd_download,
-          "serve": cmd_serve, "open": cmd_open, "update": cmd_update}.get(args.cmd)
+          "serve": cmd_serve, "open": cmd_open, "update": cmd_update,
+          "updates": cmd_updates}.get(args.cmd)
     if not fn: ap.print_help(); return 0
     return fn(args)
 
