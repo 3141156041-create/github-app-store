@@ -25,7 +25,7 @@ from . import __version__, updates
 from .catalog_data import CATALOG
 from .store_html import HTML
 
-TITLE = "GitHub Software Store"
+TITLE = "GitHub 软件商店"
 _DL_PROGRESS = {}  # app id -> percent, for the download button
 # Same glyph as assets/icon.svg, flattened to a solid fill for the
 # clean UI (no gradient / glass / glow anywhere in the window).
@@ -63,7 +63,7 @@ def make_server(port=0):
             if self.path.startswith("/__ping"):
                 self.server.last_ping = time.time()
                 body = b"ok"
-            elif self.path in ("/", "/index.html"):
+            elif self.path.split("?")[0] in ("/", "/index.html"):
                 self.server.last_ping = time.time()
                 body = html
             else:
@@ -132,8 +132,17 @@ def make_server(port=0):
                     return self._send_json({"error": str(exc)}, 500)
                 finally:
                     _DL_PROGRESS.pop(app_id, None)
-                updates.open_path(os.path.dirname(done["path"]))
+                updates.register_download(app_id, done["path"],
+                                          done.get("latest", ""))
                 return self._send_json({"ok": True, **done})
+            if self.path == "/api/local-apps":
+                ids = [a["id"] for a in CATALOG["apps"]]
+                return self._send_json({"apps": updates.local_apps(ids)})
+            if self.path == "/api/open-app":
+                app_id = str(payload.get("id") or "")
+                if app_id not in {a["id"] for a in CATALOG["apps"]}:
+                    return self._send_json({"error": "unknown app"}, 400)
+                return self._send_json(updates.open_app(app_id))
             if self.path == "/api/download-progress":
                 app_id = str(payload.get("id") or "")
                 return self._send_json(
@@ -228,7 +237,8 @@ def self_test():
                   "agent-skill-auditor", "hackintosh-helper",
                   "checkStoreUpdate", "/api/check-update", "bicon",
                   "checkAppUpdates", "/api/check-app-updates",
-                  "/api/download-app", "pageUpdates"):
+                  "/api/download-app", "pageUpdates",
+                  "/api/open-app", "/api/local-apps", "openApp"):
         assert token in html, token
     srv = make_server()
     thread = threading.Thread(target=srv.serve_forever, daemon=True)

@@ -270,3 +270,20 @@ class FastDownloadTest(unittest.TestCase):
         html = webui.render_html(desktop=True)
         for token in ("preconnect", "download-progress", "cached.asset"):
             self.assertIn(token, html)
+
+
+class AppNamesTest(unittest.TestCase):
+    def test_pinned_names_localised(self):
+        from github_app_store.catalog_data import CATALOG
+        self.assertEqual(len(CATALOG["apps"]), 16)
+        for a in CATALOG["apps"]:
+            self.assertEqual(len(a["name"]), 10, a["id"])
+            self.assertTrue(all(a["name"]), a["id"])
+        by_id = {a["id"]: a for a in CATALOG["apps"]}
+        self.assertEqual(cli.app_name(by_id["agent-guard"], "zh-CN"), "AI安全门卫")
+        self.assertEqual(cli.app_name(by_id["agent-guard"], "en"), "AI Safety Gatekeeper")
+        self.assertEqual(cli.app_name(by_id["memory-vault"], "ja"), "ローカル第二の脳")
+        self.assertEqual(cli.app_name(by_id["social-radar"], "zh-CN"), "全球社交雷达")
+        html = webui.render_html()
+        self.assertIn("appName(a)", html)
+        self.assertIn("AI安全门卫", html)

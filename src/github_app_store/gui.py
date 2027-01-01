@@ -82,7 +82,7 @@ def run_cli(argv):
 
 
 # ---------------- 卡片数据 ----------------
-from .cli import apps as _pinned_apps, tagline as _tagline
+from .cli import app_name as _app_name, apps as _pinned_apps, tagline as _tagline
 
 # 深色科技风调色板
 BG = "#060913"          # 深空底
@@ -166,7 +166,7 @@ def pinned_cards(lang="zh-CN", category=None):
         if category and a["cat"] != category:
             continue
         cards.append({
-            "id": a["id"], "name": a["id"], "glyph": a.get("glyph", "App"),
+            "id": a["id"], "name": _app_name(a, lang), "glyph": a.get("glyph", "App"),
             "symbol": SYMBOLS.get(a["id"], "✦"),
             "color": a.get("color", ACCENT), "tagline": _tagline(a, lang),
             "desc": a["desc_zh"] if lang == "zh-CN" else a["desc_en"],

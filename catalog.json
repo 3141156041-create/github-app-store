@@ -617,6 +617,18 @@
  "apps": [
   {
    "id": "github-app-store",
+   "name": [
+    "GitHub 软件商店",
+    "GitHub Software Store",
+    "GitHubソフトウェアストア",
+    "GitHub 소프트웨어 스토어",
+    "Tienda de software GitHub",
+    "Boutique de logiciels GitHub",
+    "GitHub Software Store",
+    "Loja de software GitHub",
+    "Магазин программ GitHub",
+    "متجر برامج GitHub"
+   ],
    "cat": "productivity",
    "color": "#2b3448",
    "glyph": "GS",
@@ -651,6 +663,18 @@
   },
   {
    "id": "liyu-agent",
+   "name": [
+    "Liyu智能体",
+    "Liyu Agent",
+    "Liyuエージェント",
+    "Liyu 에이전트",
+    "Agente Liyu",
+    "Agent Liyu",
+    "Liyu-Agent",
+    "Agente Liyu",
+    "Агент Liyu",
+    "وكيل Liyu"
+   ],
    "cat": "ai",
    "color": "#0ea5b7",
    "glyph": "🐱",
@@ -685,6 +709,18 @@
   },
   {
    "id": "local-ai-studio",
+   "name": [
+    "本地AI工具箱",
+    "Local AI Studio",
+    "ローカルAIツール箱",
+    "로컬 AI 도구함",
+    "Estudio de IA local",
+    "Studio IA local",
+    "Lokales KI-Studio",
+    "Estúdio de IA local",
+    "Локальная ИИ-студия",
+    "استوديو الذكاء الاصطناعي المحلي"
+   ],
    "cat": "ai",
    "color": "#7c3aed",
    "glyph": "AI",
@@ -719,6 +755,18 @@
   },
   {
    "id": "ai-sheet-maker",
+   "name": [
+    "AI表格工坊",
+    "AI Sheet Maker",
+    "AI表工房",
+    "AI 표 공방",
+    "Creador de hojas IA",
+    "Créateur de tableaux IA",
+    "KI-Tabellenwerkstatt",
+    "Criador de planilhas IA",
+    "Мастер таблиц ИИ",
+    "صانع الجداول بالذكاء الاصطناعي"
+   ],
    "cat": "productivity",
    "color": "#16a34a",
    "glyph": "XL",
@@ -753,6 +801,18 @@
   },
   {
    "id": "social-radar",
+   "name": [
+    "全球社交雷达",
+    "Social Radar",
+    "グローバルSNSレーダー",
+    "글로벌 소셜 레이더",
+    "Radar social global",
+    "Radar social mondial",
+    "Globales Social-Radar",
+    "Radar social global",
+    "Глобальный социальный радар",
+    "الرادار الاجتماعي العالمي"
+   ],
    "cat": "productivity",
    "color": "#0ea5e9",
    "glyph": "SR",
@@ -787,6 +847,18 @@
   },
   {
    "id": "win-optimizer",
+   "name": [
+    "Windows深度优化",
+    "Windows Deep Optimizer",
+    "Windows深度最適化",
+    "Windows 심층 최적화",
+    "Optimizador profundo de Windows",
+    "Optimiseur approfondi Windows",
+    "Windows-Tiefenoptimierung",
+    "Otimizador profundo do Windows",
+    "Глубокая оптимизация Windows",
+    "مُحسِّن Windows العميق"
+   ],
    "cat": "system",
    "color": "#2563eb",
    "glyph": "WO",
@@ -821,6 +893,18 @@
   },
   {
    "id": "sign-guard",
+   "name": [
+    "签名管家",
+    "Sign Guard",
+    "署名管理",
+    "서명 관리자",
+    "Gestor de firmas",
+    "Gestionnaire de signatures",
+    "Signatur-Manager",
+    "Gerente de assinaturas",
+    "Менеджер подписей",
+    "مدير التوقيعات"
+   ],
    "cat": "security",
    "color": "#b45309",
    "glyph": "SG",
@@ -855,6 +939,18 @@
   },
   {
    "id": "agent-skill-auditor",
+   "name": [
+    "AI技能安全审计",
+    "AI Skill Safety Auditor",
+    "AIスキル安全監査",
+    "AI 스킬 안전 감사",
+    "Auditor de seguridad de habilidades IA",
+    "Auditeur de sécurité des compétences IA",
+    "KI-Skill-Sicherheitsprüfer",
+    "Auditor de segurança de habilidades IA",
+    "Аудитор безопасности навыков ИИ",
+    "مدقق أمان مهارات الذكاء الاصطناعي"
+   ],
    "cat": "security",
    "color": "#6366f1",
    "glyph": "SA",
@@ -889,6 +985,18 @@
   },
   {
    "id": "agent-guard",
+   "name": [
+    "AI安全门卫",
+    "AI Safety Gatekeeper",
+    "AI安全門番",
+    "AI 안전 문지기",
+    "Portero de seguridad IA",
+    "Gardien de sécurité IA",
+    "KI-Sicherheitstorwächter",
+    "Porteiro de segurança IA",
+    "ИИ-сторож безопасности",
+    "حارس أمان الذكاء الاصطناعي"
+   ],
    "cat": "security",
    "color": "#3b82f6",
    "glyph": "AG",
@@ -923,6 +1031,18 @@
   },
   {
    "id": "agent-undo",
+   "name": [
+    "智能体保险丝",
+    "Agent Safety Fuse",
+    "エージェント安全ヒューズ",
+    "에이전트 안전 퓨즈",
+    "Fusible de seguridad del agente",
+    "Fusible de sécurité agent",
+    "Agent-Sicherung",
+    "Fusível de segurança do agente",
+    "Предохранитель агента",
+    "صمام أمان الوكيل"
+   ],
    "cat": "security",
    "color": "#f59e0b",
    "glyph": "AU",
@@ -957,6 +1077,18 @@
   },
   {
    "id": "ai-privacy-scrub",
+   "name": [
+    "隐私脱敏",
+    "Privacy Scrub",
+    "プライバシー匿名化",
+    "개인정보 비식별화",
+    "Ocultador de privacidad",
+    "Masquage de confidentialité",
+    "Datenschutz-Schwärzer",
+    "Ocultador de privacidade",
+    "Скрыватель личных данных",
+    "إخفاء الخصوصية"
+   ],
    "cat": "security",
    "color": "#14b8a6",
    "glyph": "PS",
@@ -991,6 +1123,18 @@
   },
   {
    "id": "ai-wallet-guard",
+   "name": [
+    "AI钱包管家",
+    "AI Wallet Guard",
+    "AI財布管理",
+    "AI 지갑 관리자",
+    "Gestor de cartera IA",
+    "Gestionnaire de portefeuille IA",
+    "KI-Geldbeutel-Manager",
+    "Gerente de carteira IA",
+    "Менеджер кошелька ИИ",
+    "مدير محفظة الذكاء الاصطناعي"
+   ],
    "cat": "ai",
    "color": "#22c55e",
    "glyph": "WG",
@@ -1025,6 +1169,18 @@
   },
   {
    "id": "local-llm-helper",
+   "name": [
+    "本地大模型助手",
+    "Local LLM Helper",
+    "ローカルLLMアシスタント",
+    "로컬 LLM 도우미",
+    "Asistente de LLM local",
+    "Assistant LLM local",
+    "Lokaler LLM-Assistent",
+    "Assistente de LLM local",
+    "Помощник локальной LLM",
+    "مساعد النموذج المحلي"
+   ],
    "cat": "ai",
    "color": "#8b5cf6",
    "glyph": "LL",
@@ -1059,6 +1215,18 @@
   },
   {
    "id": "memory-vault",
+   "name": [
+    "本地第二大脑",
+    "Local Second Brain",
+    "ローカル第二の脳",
+    "로컬 두 번째 뇌",
+    "Segundo cerebro local",
+    "Second cerveau local",
+    "Lokales Zweitgehirn",
+    "Segundo cérebro local",
+    "Локальный второй мозг",
+    "العقل الثاني المحلي"
+   ],
    "cat": "productivity",
    "color": "#ec4899",
    "glyph": "MV",
@@ -1093,6 +1261,18 @@
   },
   {
    "id": "ai-anti-scam",
+   "name": [
+    "AI防骗助手",
+    "AI Anti-Scam Assistant",
+    "AI詐欺対策アシスタント",
+    "AI 사기 방지 도우미",
+    "Asistente antifraude IA",
+    "Assistant anti-arnaque IA",
+    "KI-Betrugsassistent",
+    "Assistente antigolpe IA",
+    "ИИ-помощник против мошенников",
+    "مساعد مكافحة الاحتيال"
+   ],
    "cat": "productivity",
    "color": "#ef4444",
    "glyph": "AS",
@@ -1127,6 +1307,18 @@
   },
   {
    "id": "hackintosh-helper",
+   "name": [
+    "黑苹果适配助手",
+    "Hackintosh Helper",
+    "Hackintosh支援",
+    "해킨토시 도우미",
+    "Asistente Hackintosh",
+    "Assistant Hackintosh",
+    "Hackintosh-Helfer",
+    "Assistente Hackintosh",
+    "Помощник Hackintosh",
+    "مساعد هاكنتوش"
+   ],
    "cat": "system",
    "color": "#64748b",
    "glyph": "HH",

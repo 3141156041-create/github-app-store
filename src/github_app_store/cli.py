@@ -32,6 +32,11 @@ def find(app_id):
 def tagline(a, lang):
     i = LANGS.index(lang) if lang in LANGS else 1
     return a["tag"][i] if i < len(a["tag"]) else a["tag"][1]
+def app_name(a, lang="zh-CN"):
+    """Display name in the chosen language (falls back to Chinese, then id)."""
+    names = a.get("name") or []
+    i = LANGS.index(lang) if lang in LANGS else 0
+    return names[i] if i < len(names) and names[i] else (names[0] if names else a["id"])
 def detect_os():
     s = platform.system().lower()
     return "windows" if s.startswith("win") else "macos" if s == "darwin" else "linux"
@@ -132,7 +137,7 @@ def cmd_list(args):
     print(u["pinned"], "·", u["sub"])
     for a in apps():
         if args.category and a["cat"] != args.category: continue
-        print(f"- {a['id']:<22} [{u[a['cat']]}] {tagline(a, args.lang)}")
+        print(f"- {app_name(a, args.lang)} ({a['id']}) [{u[a['cat']]}] {tagline(a, args.lang)}")
     return 0
 
 def cmd_charts(args):
@@ -163,7 +168,7 @@ def cmd_show(args):
     if not a: print("unknown app (use a pinned id or owner/repo):", args.app, file=sys.stderr); return 2
     u = ui(args.lang)
     if "tag" in a:  # pinned
-        print(a["id"], "·", tagline(a, args.lang))
+        print(app_name(a, args.lang), "·", tagline(a, args.lang))
         print(a["desc_zh"] if args.lang == "zh-CN" else a["desc_en"])
         print(u["features"] + ":")
         for f in (a["feat_zh"] if args.lang == "zh-CN" else a["feat_en"]): print(" -", f)

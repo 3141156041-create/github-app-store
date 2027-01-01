@@ -292,3 +292,65 @@ def download_app_update(repo, dest_dir=None, progress=None):
                            progress=progress)
     return {"path": path, "latest": info["latest"],
             "name": info["asset"]["name"], "repo": repo}
+
+
+# ---------- downloaded apps: open / update ----------
+def _registry_path():
+    return Path.home() / ".github-app-store" / "downloads.json"
+
+
+def _load_registry():
+    try:
+        return json.loads(_registry_path().read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def register_download(app_id, path, version=""):
+    reg = _load_registry()
+    reg[app_id] = {"path": str(path), "version": str(version or "")}
+    try:
+        _registry_path().parent.mkdir(parents=True, exist_ok=True)
+        _registry_path().write_text(json.dumps(reg, ensure_ascii=False),
+                                    encoding="utf-8")
+    except OSError:
+        pass
+    return reg[app_id]
+
+
+def find_local_app(app_id):
+    """Downloaded file for an app: registry first, else scan Downloads
+    for '<app>-windows.exe' style names (covers downloads made before
+    the registry existed). Returns path or ''."""
+    reg = _load_registry().get(app_id) or {}
+    if reg.get("path") and Path(reg["path"]).is_file():
+        return reg["path"]
+    folder = downloads_dir()
+    try:
+        cands = [p for p in folder.iterdir()
+                 if p.is_file() and p.name.lower().startswith(app_id.lower())
+                 and not p.name.endswith((".part", ".sha256"))]
+    except OSError:
+        return ""
+    if not cands:
+        return ""
+    cands.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return str(cands[0])
+
+
+def local_apps(app_ids):
+    return {i: {"path": find_local_app(i)} for i in app_ids}
+
+
+def open_app(app_id):
+    """Launch a downloaded app directly. Only files in Downloads whose
+    name starts with the app id (or the registered path) are launched."""
+    path = find_local_app(app_id)
+    if not path:
+        return {"ok": False, "error": "not downloaded"}
+    p = Path(path)
+    if p.suffix.lower() in (".exe", ".msi", ".appimage", ".dmg", ".pkg") \
+            or os.access(p, os.X_OK):
+        return {"ok": open_path(path), "path": path}
+    # zip etc.: open the folder so the user can extract/run it
+    return {"ok": open_path(str(p.parent)), "path": path, "folder": True}

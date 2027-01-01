@@ -12,7 +12,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub Software Store</title>
+<title>GitHub 软件商店</title>
 <link rel="preconnect" href="https://api.github.com">
 <link rel="preconnect" href="https://github.com">
 <link rel="dns-prefetch" href="https://objects.githubusercontent.com">
@@ -97,7 +97,7 @@ section{margin-top:38px}
 .rtag{font-size:13px;color:var(--sub);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;
   -webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
 .rmeta{font-size:12px;color:var(--sub);margin-top:3px}
-.get{flex:0 0 auto;background:var(--pill);color:var(--link);font-weight:700;font-size:13px;
+.btns{display:flex;gap:6px;flex:none}.get{flex:0 0 auto;background:var(--pill);color:var(--link);font-weight:700;font-size:13px;
   border-radius:999px;padding:6px 20px;min-width:74px}
 .get:hover{background:var(--hover)}
 .get:disabled{color:var(--sub);cursor:default}
@@ -195,6 +195,7 @@ const EXTRA = {
   noUpdates:{"zh-CN":"全部已是最新版","en":"Everything is up to date","ja":"すべて最新です","ko":"모두 최신입니다","es":"Todo está actualizado","fr":"Tout est à jour","de":"Alles aktuell","pt":"Tudo atualizado","ru":"Всё обновлено","ar":"الكل محدّث"},
   updatesFound:{"zh-CN":"个软件有新版","en":"app(s) have updates","ja":"件の更新があります","ko":"개 업데이트 있음","es":"app(s) con actualización","fr":"appli(s) à mettre à jour","de":"App(s) mit Update","pt":"app(s) com atualização","ru":"приложений с обновлением","ar":"تطبيق لديه تحديث"},
   checkFailed:{"zh-CN":"检查失败（可能离线）","en":"Check failed (offline?)","ja":"確認失敗（オフライン？）","ko":"확인 실패(오프라인?)","es":"Falló la comprobación (¿sin conexión?)","fr":"Échec (hors ligne ?)","de":"Prüfung fehlgeschlagen (offline?)","pt":"Falha (offline?)","ru":"Проверка не удалась (нет сети?)","ar":"فشل التحقق (غير متصل؟)"},
+  openBtn:{"zh-CN":"打开","en":"OPEN","ja":"開く","ko":"열기","es":"ABRIR","fr":"OUVRIR","de":"ÖFFNEN","pt":"ABRIR","ru":"ОТКРЫТЬ","ar":"افتح"},
   redownload:{"zh-CN":"重新下载","en":"RE-DOWNLOAD","ja":"再入手","ko":"다시 받기","es":"DESCARGAR","fr":"RETÉLÉCHARGER","de":"NEU LADEN","pt":"BAIXAR","ru":"СКАЧАТЬ","ar":"إعادة تنزيل"},
   downloadedTo:{"zh-CN":"已下载到「下载」文件夹，运行它即可更新","en":"Downloaded to Downloads — run it to update","ja":"ダウンロードフォルダに保存。実行して更新","ko":"다운로드 폴더에 저장됨. 실행해 업데이트","es":"Descargado en Descargas: ejecútalo para actualizar","fr":"Téléchargé dans Téléchargements : lancez-le","de":"In Downloads geladen — ausführen zum Aktualisieren","pt":"Baixado em Downloads: execute para atualizar","ru":"Скачано в «Загрузки» — запустите для обновления","ar":"تم التنزيل في التنزيلات — شغّله للتحديث"},
   pinnedNote:{"zh-CN":"置顶 · 以后上传的软件都会更新到这里","en":"Pinned · every app we ship lands here","ja":"固定 · 新作はここに追加","ko":"고정 · 새 앱은 여기에 추가","es":"Fijado · cada app nueva llega aquí","fr":"Épinglé · chaque nouveauté arrive ici","de":"Angeheftet · jede neue App landet hier","pt":"Fixado · cada app novo chega aqui","ru":"Закреплено · каждое новое приложение — сюда","ar":"مثبّت · كل تطبيق جديد يصل هنا"}
@@ -210,6 +211,7 @@ const ui = () => CATALOG.ui[lang] || CATALOG.ui.en;
 const extra = k => (EXTRA[k] && (EXTRA[k][lang] || EXTRA[k].en)) || k;
 const clean = s => String(s || "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").trim();
 const tagline = a => a.tag[CATALOG.langs.indexOf(lang)] || a.tag[1] || "";
+const appName = a => (a.name && (a.name[CATALOG.langs.indexOf(lang)] || a.name[0])) || a.id;
 const fmt = n => n >= 1000 ? (n/1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/,"") + "k" : String(n ?? 0);
 let toastTimer;
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show");
@@ -260,14 +262,42 @@ function iconHTML(a, big){
   const color = a.color || "#8e8e93", glyph = a.glyph || (a.id||"?").slice(0,2).toUpperCase();
   return `<div class="icon ${big?"dicon":""}" style="background:${esc(color)}">${esc(glyph)}</div>`;
 }
+let localApps = {};
+function isDownloaded(id){ return !!(localApps[id] && localApps[id].path) || !!downloadedMap()[id]; }
+function appButtons(id, st){
+  const open = isDownloaded(id) ? `<button class="get" data-openapp="${esc(id)}">${esc(extra("openBtn"))}</button>` : "";
+  const main = st.has ? `<button class="get upd" data-get="${esc(id)}">${esc(extra("updateBtn"))}</button>`
+    : isDownloaded(id) ? "" : `<button class="get" data-get="${esc(id)}">${esc(extra("get"))}</button>`;
+  return `<span class="btns">${open}${main}</span>`;
+}
+async function openApp(id, btn){
+  if (!DESKTOP){ toast(extra("downloadedTo")); return; }
+  btn.disabled = true;
+  try {
+    const r = await fetch("/api/open-app", {method:"POST",
+      headers:{"Content-Type":"application/json"}, body: JSON.stringify({id})});
+    const d = await r.json().catch(()=>({}));
+    if (!d.ok) toast(extra("notDownloaded"));
+  } catch(e){ toast(String(e.message || e)); }
+  btn.disabled = false;
+}
+async function loadLocalApps(){
+  if (!DESKTOP) return;
+  try {
+    const r = await fetch("/api/local-apps", {method:"POST",
+      headers:{"Content-Type":"application/json"}, body:"{}"});
+    const d = await r.json(); localApps = d.apps || {};
+    if (!detailOpen) render();
+  } catch(e){}
+}
 function pinnedRow(a){
   const u = ui(), st = appStatus(a.id);
   return `<div class="row" data-open="${esc(a.id)}" role="button" tabindex="0">
     ${iconHTML(a)}
-    <div class="rmid"><div class="rname">${esc(a.id)}</div>
+    <div class="rmid"><div class="rname">${esc(appName(a))}</div>
       <div class="rtag">${esc(tagline(a))}</div>
       <div class="rmeta">${esc(u[a.cat]||"")} · ${esc(u.pinnedBadge)}${st.latest?` · v${esc(st.latest)}`:""}${st.has?` · <span class="st-upd">${esc(extra("hasUpdate"))}</span>`:""}</div></div>
-    <button class="get ${st.has?"upd":""}" data-get="${esc(a.id)}">${esc(st.has?extra("updateBtn"):extra("get"))}</button></div>`;
+    ${appButtons(a.id, st)}</div>`;
 }
 function repoRow(r, rank){
   const u = ui();
@@ -283,10 +313,11 @@ function repoRow(r, rank){
 }
 function bindRows(scope){
   scope.querySelectorAll("[data-open]").forEach(el => el.onclick = e => {
-    if (e.target.closest("[data-get]")) return; openPinned(el.dataset.open); });
+    if (e.target.closest("[data-get],[data-openapp]")) return; openPinned(el.dataset.open); });
   scope.querySelectorAll("[data-repo]").forEach(el => el.onclick = e => {
     if (e.target.closest("[data-getrepo]")) return; openRepo(el.dataset.repo); });
   scope.querySelectorAll("[data-get]").forEach(b => b.onclick = () => download(b.dataset.get, b));
+  scope.querySelectorAll("[data-openapp]").forEach(b => b.onclick = () => openApp(b.dataset.openapp, b));
   scope.querySelectorAll("[data-getrepo]").forEach(b => b.onclick = () => download(b.dataset.getrepo, b));
 }
 const footer = () => `<footer>${esc(ui().footer)}</footer>`;
@@ -324,12 +355,10 @@ function pageUpdates(){
     const meta = st.error ? extra("checkFailed")
       : !st.latest ? extra("updating")
       : `${st.current ? extra("downloadedVer")+" v"+st.current+" · " : extra("notDownloaded")+" · "}${extra("latestVer")} v${st.latest}${st.has ? " · "+extra("hasUpdate") : st.current ? " · "+extra("upToDate") : ""}`;
-    const btn = st.has ? `<button class="get upd" data-get="${esc(a.id)}">${esc(extra("updateBtn"))}</button>`
-      : st.current ? `<button class="get" data-get="${esc(a.id)}">${esc(extra("redownload"))}</button>`
-      : `<button class="get" data-get="${esc(a.id)}">${esc(extra("get"))}</button>`;
+    const btn = appButtons(a.id, st);
     return `<div class="row" data-open="${esc(a.id)}" role="button" tabindex="0">
       ${iconHTML(a)}
-      <div class="rmid"><div class="rname">${esc(a.id)}</div>
+      <div class="rmid"><div class="rname">${esc(appName(a))}</div>
         <div class="rtag">${esc(tagline(a))}</div>
         <div class="rmeta ${st.has?"st-upd":""}">${esc(meta)}</div></div>${btn}</div>`;
   }).join("");
@@ -467,7 +496,7 @@ function openPinned(id){
   const a = CATALOG.apps.find(x => x.id === id); if (!a) return;
   const u = ui(), full = CATALOG.owner + "/" + a.id;
   detailShell(
-    `<div class="dhead">${iconHTML(a, true)}<div><h1>${esc(a.id)}</h1>
+    `<div class="dhead">${iconHTML(a, true)}<div><h1>${esc(appName(a))}</h1>
       <p class="lede">${esc(tagline(a))}</p>
       <div class="dactions"><button class="get big" data-get="${esc(a.id)}">${esc(extra("get"))}</button>
       <a class="ghost" href="${esc(a.repo)}" target="_blank" rel="noopener">${esc(u.repo)}</a>
@@ -558,7 +587,7 @@ async function download(id, btn){
         d = await r.json().catch(()=>({}));
       } finally { clearInterval(poll); }
       if (!r.ok) throw new Error(d.error || r.status);
-      recordDownload(id, d.latest);
+      recordDownload(id, d.latest); localApps[id] = {path: d.path};
       toast(extra("downloadedTo"));
       if (view.kind === "updates") render(); else renderSide();
       return;
@@ -656,14 +685,14 @@ async function updateAllApps(btn){
     const worker = async () => {
       while (i < todo.length){
         const a = todo[i++];
-        btn.textContent = extra("updating") + " " + a.id;
+        btn.textContent = extra("updating") + " " + appName(a);
         await download(a.id, document.createElement("button"));
       }
     };
     await Promise.all([worker(), worker(), worker()]);
   } else {
     for (const a of todo){
-      btn.textContent = extra("updating") + " " + a.id;
+      btn.textContent = extra("updating") + " " + appName(a);
       await download(a.id, document.createElement("button"));
       await new Promise(r => setTimeout(r, 900));
     }
@@ -735,6 +764,7 @@ if (_params.get("detail")) openPinned(_params.get("detail"));
 if (DESKTOP) setInterval(() => fetch("/__ping").catch(()=>{}), 4000);
 checkStoreUpdate(false);  // auto-check on open; offline never blocks
 checkAppUpdates(false, false);  // pinned apps too; cached 10 min
+loadLocalApps();
 </script>
 </body>
 </html>
