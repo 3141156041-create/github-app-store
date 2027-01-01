@@ -15,8 +15,8 @@
  "ui": {
   "zh-CN": {
    "title": "GitHub 软件商店",
-   "sub": "全 GitHub 软件 · 搜索收录 · 分类榜单 · 看代码 · 一键下载 · 我们 15 个置顶",
-   "search": "筛选置顶 15 个…",
+   "sub": "全 GitHub 软件 · 搜索收录 · 分类榜单 · 看代码 · 一键下载 · 我们 16 个置顶",
+   "search": "筛选置顶 16 个…",
    "all": "全部",
    "security": "安全防护",
    "ai": "AI 工具",
@@ -42,7 +42,7 @@
    "latest": "最新版",
    "files": "仓库文件",
    "readme": "说明文档",
-   "pinned": "📌 我们 15 个 · 置顶",
+   "pinned": "📌 我们 16 个 · 置顶",
    "explore": "🌐 探索全 GitHub 软件",
    "globalSearch": "搜索全 GitHub 软件，如：视频下载 / language:python stars:>1000",
    "searchBtn": "搜索",
@@ -66,7 +66,7 @@
    "updated": "更新于",
    "loadMore": "加载更多",
    "results": "个结果",
-   "rateLimit": "GitHub API 限流了（未登录搜索约10次/分钟），稍等一分钟再试；置顶 15 个不受影响",
+   "rateLimit": "GitHub API 限流了（未登录搜索约10次/分钟），稍等一分钟再试；置顶 16 个不受影响",
    "noDesc": "暂无简介",
    "pinnedBadge": "置顶",
    "checking": "正在找适合你系统的安装包…",
@@ -76,7 +76,7 @@
   "en": {
    "title": "GitHub Software Store",
    "sub": "All of GitHub · search · charts · source code · one-click download · our 15 pinned",
-   "search": "Filter the pinned 15…",
+   "search": "Filter the pinned 16…",
    "all": "All",
    "security": "Security",
    "ai": "AI tools",
@@ -102,7 +102,7 @@
    "latest": "Latest",
    "files": "Repository files",
    "readme": "README",
-   "pinned": "📌 Our 15 · Pinned",
+   "pinned": "📌 Our 16 · Pinned",
    "explore": "🌐 Explore all GitHub software",
    "globalSearch": "Search all GitHub, e.g. video downloader / language:python stars:>1000",
    "searchBtn": "Search",
@@ -126,7 +126,7 @@
    "updated": "Updated",
    "loadMore": "Load more",
    "results": "results",
-   "rateLimit": "GitHub API rate limit (unauthenticated search ≈10/min) — wait a minute; the pinned 15 still work",
+   "rateLimit": "GitHub API rate limit (unauthenticated search ≈10/min) — wait a minute; the pinned 16 still work",
    "noDesc": "No description",
    "pinnedBadge": "Pinned",
    "checking": "Finding the installer for your OS…",
@@ -135,7 +135,7 @@
   },
   "ja": {
    "title": "GitHub ソフトウェアストア",
-   "sub": "GitHub全体 · 検索 · ランキング · コード · ワンクリックDL · 自作15本を固定",
+   "sub": "GitHub全体 · 検索 · ランキング · コード · ワンクリックDL · 自作16本を固定",
    "search": "アプリ検索…",
    "all": "すべて",
    "security": "セキュリティ",
@@ -162,7 +162,7 @@
    "latest": "最新",
    "files": "ファイル",
    "readme": "README",
-   "pinned": "📌 自作15本 · 固定",
+   "pinned": "📌 自作16本 · 固定",
    "explore": "🌐 GitHub全体を探す",
    "globalSearch": "GitHub全体を検索（例: language:python stars:>1000）",
    "searchBtn": "検索",
@@ -195,7 +195,7 @@
   },
   "ko": {
    "title": "GitHub 소프트웨어 스토어",
-   "sub": "GitHub 전체 · 검색 · 차트 · 코드 · 원클릭 다운로드 · 우리 15개 고정",
+   "sub": "GitHub 전체 · 검색 · 차트 · 코드 · 원클릭 다운로드 · 우리 16개 고정",
    "search": "앱 검색…",
    "all": "전체",
    "security": "보안",
@@ -222,7 +222,7 @@
    "latest": "최신",
    "files": "저장소 파일",
    "readme": "README",
-   "pinned": "📌 우리 15개 · 고정",
+   "pinned": "📌 우리 16개 · 고정",
    "explore": "🌐 GitHub 전체 탐색",
    "globalSearch": "GitHub 전체 검색 (예: language:python stars:>1000)",
    "searchBtn": "검색",
@@ -255,7 +255,7 @@
   },
   "es": {
    "title": "Tienda GitHub",
-   "sub": "Todo GitHub · buscar · rankings · código · descarga en un clic · nuestros 15 fijados",
+   "sub": "Todo GitHub · buscar · rankings · código · descarga en un clic · nuestros 16 fijados",
    "search": "Buscar apps…",
    "all": "Todo",
    "security": "Seguridad",
@@ -315,7 +315,7 @@
   },
   "fr": {
    "title": "Boutique GitHub",
-   "sub": "Tout GitHub · recherche · classements · code · téléchargement en un clic · nos 15 épinglés",
+   "sub": "Tout GitHub · recherche · classements · code · téléchargement en un clic · nos 16 épinglés",
    "search": "Rechercher…",
    "all": "Tout",
    "security": "Sécurité",
@@ -375,7 +375,7 @@
   },
   "de": {
    "title": "GitHub Software Store",
-   "sub": "Ganz GitHub · Suche · Charts · Code · Ein-Klick-Download · unsere 15 angeheftet",
+   "sub": "Ganz GitHub · Suche · Charts · Code · Ein-Klick-Download · unsere 16 angeheftet",
    "search": "Apps suchen…",
    "all": "Alle",
    "security": "Sicherheit",
@@ -435,7 +435,7 @@
   },
   "pt": {
    "title": "Loja GitHub",
-   "sub": "Todo o GitHub · busca · rankings · código · download em um clique · nossos 15 fixados",
+   "sub": "Todo o GitHub · busca · rankings · código · download em um clique · nossos 16 fixados",
    "search": "Buscar apps…",
    "all": "Tudo",
    "security": "Segurança",
@@ -495,7 +495,7 @@
   },
   "ru": {
    "title": "Магазин GitHub",
-   "sub": "Весь GitHub · поиск · рейтинги · код · загрузка в один клик · наши 15 закреплены",
+   "sub": "Весь GitHub · поиск · рейтинги · код · загрузка в один клик · наши 16 закреплены",
    "search": "Поиск приложений…",
    "all": "Все",
    "security": "Безопасность",
@@ -555,7 +555,7 @@
   },
   "ar": {
    "title": "متجر GitHub",
-   "sub": "كل GitHub · بحث · تصنيفات · كود · تنزيل بنقرة واحدة · تطبيقاتنا 15 مثبّتة",
+   "sub": "كل GitHub · بحث · تصنيفات · كود · تنزيل بنقرة واحدة · تطبيقاتنا 16 مثبّتة",
    "search": "ابحث عن تطبيق…",
    "all": "الكل",
    "security": "الأمان",
@@ -648,6 +648,40 @@
    "releases": "https://github.com/3141156041-create/github-app-store/releases",
    "zip": "https://github.com/3141156041-create/github-app-store/archive/refs/heads/main.zip",
    "api": "https://api.github.com/repos/3141156041-create/github-app-store"
+  },
+  {
+   "id": "liyu-agent",
+   "cat": "ai",
+   "color": "#0ea5b7",
+   "glyph": "🐱",
+   "tag": [
+    "Liyu 智能体：本地模型+长期记忆+工具，动漫猫虚拟形象会眨眼动嘴，含安卓版",
+    "Liyu Agent: local model + long-term memory + tools, animated cat avatar, Android included",
+    "Liyuエージェント：ローカルモデル＋長期記憶＋ツール、動く猫アバター、Android版あり",
+    "Liyu 에이전트: 로컬 모델+장기 기억+도구, 움직이는 고양이 아바타, 안드로이드 포함",
+    "Agente Liyu: modelo local + memoria a largo plazo + herramientas, gato animado, con Android",
+    "Agent Liyu : modèle local + mémoire longue + outils, chat animé, Android inclus",
+    "Liyu-Agent: lokales Modell + Langzeitgedächtnis + Tools, animierte Katze, inkl. Android",
+    "Agente Liyu: modelo local + memória de longo prazo + ferramentas, gato animado, com Android",
+    "Агент Liyu: локальная модель + долгая память + инструменты, анимированный кот, есть Android",
+    "وكيل Liyu: نموذج محلي + ذاكرة طويلة + أدوات، قطة متحركة، مع أندرويد"
+   ],
+   "desc_zh": "个人智能体聊天软件：连家里电脑的本地大模型自由聊天，长期记忆越用越懂你，计算/待办/笔记/联网搜索等工具，流式打字、思考卡片、语音输入朗读、文件拖入，动漫猫虚拟形象会眨眼动嘴。数据只存本机，含安卓版 APK，10大语言。",
+   "desc_en": "Personal AI agent chat: talks to the local model on your home computer, long-term memory, tools (calculator, todos, notes, web search), streaming replies, thinking cards, voice input/read-aloud, file drop, and an animated cat avatar. Data stays local. Android APK included, 10 languages.",
+   "feat_zh": [
+    "本地模型+长期记忆",
+    "动漫猫会眨眼动嘴",
+    "含安卓版APK"
+   ],
+   "feat_en": [
+    "Local model + memory",
+    "Animated cat avatar",
+    "Android APK included"
+   ],
+   "repo": "https://github.com/3141156041-create/liyu-agent",
+   "releases": "https://github.com/3141156041-create/liyu-agent/releases",
+   "zip": "https://github.com/3141156041-create/liyu-agent/archive/refs/heads/main.zip",
+   "api": "https://api.github.com/repos/3141156041-create/liyu-agent"
   },
   {
    "id": "local-ai-studio",

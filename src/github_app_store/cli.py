@@ -1,6 +1,6 @@
 # Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
 # SPDX-License-Identifier: MIT · Watermark: MUSE-WM-f57d2a4b-86f2dc2a
-"""Local GitHub Software Store: our pinned 15 + search all of GitHub.
+"""Local GitHub Software Store: our pinned 16 + search all of GitHub.
 
 list / charts / search / show / code / download / serve / open. Zero dependencies.
 Optional GITHUB_TOKEN env var raises the GitHub API rate limit.
@@ -278,7 +278,7 @@ def main(argv=None):
         description="Software store for all of GitHub: search, charts, code, one-click Release download; our 15 pinned (10 languages)")
     ap.add_argument("--lang", default=os.environ.get("GITHUB_APP_STORE_LANG", "zh-CN"))
     sub = ap.add_subparsers(dest="cmd")
-    p = sub.add_parser("list", help="our pinned 15"); p.add_argument("--category", choices=["security", "ai", "productivity", "system"])
+    p = sub.add_parser("list", help="our pinned 16"); p.add_argument("--category", choices=["security", "ai", "productivity", "system"])
     sub.add_parser("charts", help="category charts")
     p = sub.add_parser("search", help="search all of GitHub")
     p.add_argument("query", nargs="*"); p.add_argument("--chart", choices=[c["id"] for c in CATALOG.get("charts", [])])

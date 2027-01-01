@@ -50,7 +50,7 @@ if __name__ == "__main__":
 class StoreCardsTest(unittest.TestCase):
     def test_pinned_cards_all(self):
         cards = gui.pinned_cards("zh-CN")
-        self.assertEqual(len(cards), 15)
+        self.assertEqual(len(cards), 16)
         for c in cards:
             self.assertTrue(c["name"] and c["tagline"] and c["repo"])
             self.assertTrue(c["pinned"])

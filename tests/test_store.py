@@ -5,7 +5,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from github_app_store import cli
 from github_app_store.catalog_data import CATALOG
 
-EXPECTED = ["github-app-store","local-ai-studio","ai-sheet-maker","social-radar","win-optimizer","sign-guard",
+EXPECTED = ["github-app-store", "liyu-agent","local-ai-studio","ai-sheet-maker","social-radar","win-optimizer","sign-guard",
             "agent-skill-auditor","hackintosh-helper","local-llm-helper","ai-wallet-guard",
             "agent-guard","memory-vault","ai-anti-scam","ai-privacy-scrub","agent-undo"]
 
