@@ -15,8 +15,8 @@
  "ui": {
   "zh-CN": {
    "title": "GitHub 软件商店",
-   "sub": "全 GitHub 软件 · 搜索收录 · 分类榜单 · 看代码 · 一键下载 · 我们 9 个置顶",
-   "search": "筛选置顶 9 个…",
+   "sub": "全 GitHub 软件 · 搜索收录 · 分类榜单 · 看代码 · 一键下载 · 我们 15 个置顶",
+   "search": "筛选置顶 15 个…",
    "all": "全部",
    "security": "安全防护",
    "ai": "AI 工具",
@@ -42,7 +42,7 @@
    "latest": "最新版",
    "files": "仓库文件",
    "readme": "说明文档",
-   "pinned": "📌 我们 9 个 · 置顶",
+   "pinned": "📌 我们 15 个 · 置顶",
    "explore": "🌐 探索全 GitHub 软件",
    "globalSearch": "搜索全 GitHub 软件，如：视频下载 / language:python stars:>1000",
    "searchBtn": "搜索",
@@ -66,7 +66,7 @@
    "updated": "更新于",
    "loadMore": "加载更多",
    "results": "个结果",
-   "rateLimit": "GitHub API 限流了（未登录搜索约10次/分钟），稍等一分钟再试；置顶 9 个不受影响",
+   "rateLimit": "GitHub API 限流了（未登录搜索约10次/分钟），稍等一分钟再试；置顶 15 个不受影响",
    "noDesc": "暂无简介",
    "pinnedBadge": "置顶",
    "checking": "正在找适合你系统的安装包…",
@@ -75,8 +75,8 @@
   },
   "en": {
    "title": "GitHub Software Store",
-   "sub": "All of GitHub · search · charts · source code · one-click download · our 9 pinned",
-   "search": "Filter the pinned 9…",
+   "sub": "All of GitHub · search · charts · source code · one-click download · our 15 pinned",
+   "search": "Filter the pinned 15…",
    "all": "All",
    "security": "Security",
    "ai": "AI tools",
@@ -102,7 +102,7 @@
    "latest": "Latest",
    "files": "Repository files",
    "readme": "README",
-   "pinned": "📌 Our 9 · Pinned",
+   "pinned": "📌 Our 15 · Pinned",
    "explore": "🌐 Explore all GitHub software",
    "globalSearch": "Search all GitHub, e.g. video downloader / language:python stars:>1000",
    "searchBtn": "Search",
@@ -126,7 +126,7 @@
    "updated": "Updated",
    "loadMore": "Load more",
    "results": "results",
-   "rateLimit": "GitHub API rate limit (unauthenticated search ≈10/min) — wait a minute; the pinned 9 still work",
+   "rateLimit": "GitHub API rate limit (unauthenticated search ≈10/min) — wait a minute; the pinned 15 still work",
    "noDesc": "No description",
    "pinnedBadge": "Pinned",
    "checking": "Finding the installer for your OS…",
@@ -135,7 +135,7 @@
   },
   "ja": {
    "title": "GitHub ソフトウェアストア",
-   "sub": "GitHub全体 · 検索 · ランキング · コード · ワンクリックDL · 自作9本を固定",
+   "sub": "GitHub全体 · 検索 · ランキング · コード · ワンクリックDL · 自作15本を固定",
    "search": "アプリ検索…",
    "all": "すべて",
    "security": "セキュリティ",
@@ -162,7 +162,7 @@
    "latest": "最新",
    "files": "ファイル",
    "readme": "README",
-   "pinned": "📌 自作9本 · 固定",
+   "pinned": "📌 自作15本 · 固定",
    "explore": "🌐 GitHub全体を探す",
    "globalSearch": "GitHub全体を検索（例: language:python stars:>1000）",
    "searchBtn": "検索",
@@ -195,7 +195,7 @@
   },
   "ko": {
    "title": "GitHub 소프트웨어 스토어",
-   "sub": "GitHub 전체 · 검색 · 차트 · 코드 · 원클릭 다운로드 · 우리 9개 고정",
+   "sub": "GitHub 전체 · 검색 · 차트 · 코드 · 원클릭 다운로드 · 우리 15개 고정",
    "search": "앱 검색…",
    "all": "전체",
    "security": "보안",
@@ -222,7 +222,7 @@
    "latest": "최신",
    "files": "저장소 파일",
    "readme": "README",
-   "pinned": "📌 우리 9개 · 고정",
+   "pinned": "📌 우리 15개 · 고정",
    "explore": "🌐 GitHub 전체 탐색",
    "globalSearch": "GitHub 전체 검색 (예: language:python stars:>1000)",
    "searchBtn": "검색",
@@ -255,7 +255,7 @@
   },
   "es": {
    "title": "Tienda GitHub",
-   "sub": "Todo GitHub · buscar · rankings · código · descarga en un clic · nuestros 9 fijados",
+   "sub": "Todo GitHub · buscar · rankings · código · descarga en un clic · nuestros 15 fijados",
    "search": "Buscar apps…",
    "all": "Todo",
    "security": "Seguridad",
@@ -282,7 +282,7 @@
    "latest": "Última",
    "files": "Archivos",
    "readme": "README",
-   "pinned": "📌 Nuestros 9 · Fijados",
+   "pinned": "📌 Nuestros 15 · Fijados",
    "explore": "🌐 Explorar todo GitHub",
    "globalSearch": "Buscar en todo GitHub (ej. language:python stars:>1000)",
    "searchBtn": "Buscar",
@@ -315,7 +315,7 @@
   },
   "fr": {
    "title": "Boutique GitHub",
-   "sub": "Tout GitHub · recherche · classements · code · téléchargement en un clic · nos 9 épinglés",
+   "sub": "Tout GitHub · recherche · classements · code · téléchargement en un clic · nos 15 épinglés",
    "search": "Rechercher…",
    "all": "Tout",
    "security": "Sécurité",
@@ -342,7 +342,7 @@
    "latest": "Dernière",
    "files": "Fichiers",
    "readme": "README",
-   "pinned": "📌 Nos 9 · Épinglés",
+   "pinned": "📌 Nos 15 · Épinglés",
    "explore": "🌐 Explorer tout GitHub",
    "globalSearch": "Rechercher dans tout GitHub (ex. language:python stars:>1000)",
    "searchBtn": "Rechercher",
@@ -375,7 +375,7 @@
   },
   "de": {
    "title": "GitHub Software Store",
-   "sub": "Ganz GitHub · Suche · Charts · Code · Ein-Klick-Download · unsere 9 angeheftet",
+   "sub": "Ganz GitHub · Suche · Charts · Code · Ein-Klick-Download · unsere 15 angeheftet",
    "search": "Apps suchen…",
    "all": "Alle",
    "security": "Sicherheit",
@@ -402,7 +402,7 @@
    "latest": "Neueste",
    "files": "Dateien",
    "readme": "README",
-   "pinned": "📌 Unsere 9 · Angeheftet",
+   "pinned": "📌 Unsere 15 · Angeheftet",
    "explore": "🌐 Ganz GitHub erkunden",
    "globalSearch": "Ganz GitHub durchsuchen (z. B. language:python stars:>1000)",
    "searchBtn": "Suchen",
@@ -435,7 +435,7 @@
   },
   "pt": {
    "title": "Loja GitHub",
-   "sub": "Todo o GitHub · busca · rankings · código · download em um clique · nossos 9 fixados",
+   "sub": "Todo o GitHub · busca · rankings · código · download em um clique · nossos 15 fixados",
    "search": "Buscar apps…",
    "all": "Tudo",
    "security": "Segurança",
@@ -462,7 +462,7 @@
    "latest": "Última",
    "files": "Arquivos",
    "readme": "README",
-   "pinned": "📌 Nossos 9 · Fixados",
+   "pinned": "📌 Nossos 15 · Fixados",
    "explore": "🌐 Explorar todo o GitHub",
    "globalSearch": "Buscar em todo o GitHub (ex. language:python stars:>1000)",
    "searchBtn": "Buscar",
@@ -495,7 +495,7 @@
   },
   "ru": {
    "title": "Магазин GitHub",
-   "sub": "Весь GitHub · поиск · рейтинги · код · загрузка в один клик · наши 9 закреплены",
+   "sub": "Весь GitHub · поиск · рейтинги · код · загрузка в один клик · наши 15 закреплены",
    "search": "Поиск приложений…",
    "all": "Все",
    "security": "Безопасность",
@@ -522,7 +522,7 @@
    "latest": "Последняя",
    "files": "Файлы",
    "readme": "README",
-   "pinned": "📌 Наши 9 · Закреплено",
+   "pinned": "📌 Наши 15 · Закреплено",
    "explore": "🌐 Весь GitHub",
    "globalSearch": "Поиск по всему GitHub (напр. language:python stars:>1000)",
    "searchBtn": "Найти",
@@ -555,7 +555,7 @@
   },
   "ar": {
    "title": "متجر GitHub",
-   "sub": "كل GitHub · بحث · تصنيفات · كود · تنزيل بنقرة واحدة · تطبيقاتنا 9 مثبّتة",
+   "sub": "كل GitHub · بحث · تصنيفات · كود · تنزيل بنقرة واحدة · تطبيقاتنا 15 مثبّتة",
    "search": "ابحث عن تطبيق…",
    "all": "الكل",
    "security": "الأمان",
@@ -582,7 +582,7 @@
    "latest": "الأحدث",
    "files": "ملفات المستودع",
    "readme": "README",
-   "pinned": "📌 تطبيقاتنا 9 · مثبّتة",
+   "pinned": "📌 تطبيقاتنا 15 · مثبّتة",
    "explore": "🌐 استكشاف كل GitHub",
    "globalSearch": "ابحث في كل GitHub (مثال: language:python stars:>1000)",
    "searchBtn": "بحث",
@@ -616,9 +616,213 @@
  },
  "apps": [
   {
+   "id": "github-app-store",
+   "cat": "productivity",
+   "color": "#2b3448",
+   "glyph": "GS",
+   "tag": [
+    "GitHub 软件商店：全部软件置顶、全站搜索、一键下载",
+    "GitHub Software Store: all our apps pinned, search everything, one-click download",
+    "GitHubソフトウェアストア：全アプリ固定・全体検索・ワンクリックDL",
+    "GitHub 소프트웨어 스토어: 전체 앱 고정·검색·원클릭 다운로드",
+    "Tienda GitHub: todas nuestras apps fijadas, búsqueda y descarga en un clic",
+    "Boutique GitHub : toutes nos applis épinglées, recherche, téléchargement en un clic",
+    "GitHub Software Store: alle Apps angeheftet, Suche, Ein-Klick-Download",
+    "Loja GitHub: todos os apps fixados, busca e download em um clique",
+    "Магазин GitHub: все приложения закреплены, поиск, загрузка в один клик",
+    "متجر GitHub: كل تطبيقاتنا مثبّتة، بحث وتنزيل بنقرة واحدة"
+   ],
+   "desc_zh": "离雨全部软件置顶展示，并可搜索全 GitHub 公开软件、看分类榜单、页内看代码，按系统一键下载最新版安装包。简约窗口，10 大语言，商店自身在线更新。",
+   "desc_en": "All of our software pinned up top, plus search across public GitHub, category charts, in-page source browsing and one-click download of the latest installer for your OS. Clean window, 10 languages, self-updating store.",
+   "feat_zh": [
+    "全部软件置顶",
+    "全 GitHub 搜索+分类榜单",
+    "页内看代码·一键下载"
+   ],
+   "feat_en": [
+    "All our apps pinned",
+    "Search all GitHub + charts",
+    "In-page code · one-click download"
+   ],
+   "repo": "https://github.com/3141156041-create/github-app-store",
+   "releases": "https://github.com/3141156041-create/github-app-store/releases",
+   "zip": "https://github.com/3141156041-create/github-app-store/archive/refs/heads/main.zip",
+   "api": "https://api.github.com/repos/3141156041-create/github-app-store"
+  },
+  {
+   "id": "local-ai-studio",
+   "cat": "ai",
+   "color": "#7c3aed",
+   "glyph": "AI",
+   "tag": [
+    "本地AI工具箱：39个工具，剪辑绘画漫剧，越用越聪明",
+    "Local AI studio: 39 tools for editing, painting and comic drama, evolves with use",
+    "ローカルAIツール箱：39ツール、編集・絵画・漫画ドラマ、使うほど進化",
+    "로컬 AI 도구함: 39개 도구, 편집·그림·코믹드라마, 쓸수록 진화",
+    "Estudio IA local: 39 herramientas de edición, pintura y cómic, evoluciona contigo",
+    "Studio IA local : 39 outils d'édition, peinture et bande dessinée, évolue avec l'usage",
+    "Lokales KI-Studio: 39 Werkzeuge für Schnitt, Malen und Comic-Drama, lernt dazu",
+    "Estúdio IA local: 39 ferramentas de edição, pintura e quadrinhos, evolui com o uso",
+    "Локальная ИИ-студия: 39 инструментов монтажа, рисования и комиксов, учится на ходу",
+    "استوديو ذكاء اصطناعي محلي: 39 أداة للمونتاج والرسم والقصص، يتطور مع الاستخدام"
+   ],
+   "desc_zh": "本地大模型工具箱：专业剪辑、专业绘画、AI 漫剧、视频生成、写作翻译、答案核查、内容标识等 39 个工具，自动检测硬件与模型适配，记忆进化越用越聪明，全部本机运行。",
+   "desc_en": "A local-model toolbox with 39 tools: pro video editing, pro painting, AI comic drama, video generation, writing, translation, answer checking and AI labeling. Auto-detects hardware and model fit; evolving memory; everything runs locally.",
+   "feat_zh": [
+    "39个工具·专业剪辑绘画",
+    "硬件/模型自动适配",
+    "记忆进化越用越聪明"
+   ],
+   "feat_en": [
+    "39 tools · pro editing & painting",
+    "Hardware/model auto-fit",
+    "Evolving memory"
+   ],
+   "repo": "https://github.com/3141156041-create/local-ai-studio",
+   "releases": "https://github.com/3141156041-create/local-ai-studio/releases",
+   "zip": "https://github.com/3141156041-create/local-ai-studio/archive/refs/heads/main.zip",
+   "api": "https://api.github.com/repos/3141156041-create/local-ai-studio"
+  },
+  {
+   "id": "ai-sheet-maker",
+   "cat": "productivity",
+   "color": "#16a34a",
+   "glyph": "XL",
+   "tag": [
+    "AI表格工坊：一句话生成Excel，27模板，可编辑可上传修改",
+    "AI Sheet Maker: one sentence to an Excel sheet, 27 templates, editable, upload & edit",
+    "AI表工房：一文でExcel生成、27テンプレート、編集・アップロード修正可",
+    "AI 표 공방: 한 문장으로 Excel 생성, 27개 템플릿, 편집·업로드 수정",
+    "AI Sheet Maker: una frase y tienes tu Excel, 27 plantillas, editable",
+    "AI Sheet Maker : une phrase, un Excel, 27 modèles, modifiable",
+    "AI Sheet Maker: ein Satz, eine Excel-Tabelle, 27 Vorlagen, editierbar",
+    "AI Sheet Maker: uma frase vira Excel, 27 modelos, editável",
+    "AI Sheet Maker: одна фраза — таблица Excel, 27 шаблонов, редактируемо",
+    "AI Sheet Maker: جملة واحدة تصنع Excel، 27 قالبًا، قابل للتحرير"
+   ],
+   "desc_zh": "输入想要的效果，一键生成带公式、图表、样式和下拉选项的 Excel；27 种模板，生成后像 Excel 一样直接编辑，也可上传已有 xlsx/csv 修改后保存。本地模型优先、离线可用。",
+   "desc_en": "Describe the sheet you want and get an .xlsx with formulas, charts, styles and dropdowns. 27 templates, Excel-like editing in the window, upload existing xlsx/csv to edit and save. Local-model aware, works offline.",
+   "feat_zh": [
+    "一句话生成带公式图表",
+    "27模板·窗口内编辑",
+    "上传文件修改保存"
+   ],
+   "feat_en": [
+    "One sentence to formulas & charts",
+    "27 templates · in-window editing",
+    "Upload, edit, save"
+   ],
+   "repo": "https://github.com/3141156041-create/ai-sheet-maker",
+   "releases": "https://github.com/3141156041-create/ai-sheet-maker/releases",
+   "zip": "https://github.com/3141156041-create/ai-sheet-maker/archive/refs/heads/main.zip",
+   "api": "https://api.github.com/repos/3141156041-create/ai-sheet-maker"
+  },
+  {
+   "id": "social-radar",
+   "cat": "productivity",
+   "color": "#0ea5e9",
+   "glyph": "SR",
+   "tag": [
+    "全球社交雷达：313平台论坛，用户名/邮箱/手机号公开搜索出报告",
+    "Social Radar: 313 platforms & forums, username/email/phone public search with reports",
+    "グローバルSNSレーダー：313プラットフォーム、ユーザー名/メール/電話の公開検索とレポート",
+    "글로벌 소셜 레이더: 313개 플랫폼·포럼, 아이디/이메일/전화 공개 검색 보고서",
+    "Social Radar: 313 plataformas y foros, búsqueda pública por usuario/email/teléfono",
+    "Social Radar : 313 plateformes et forums, recherche publique par pseudo/email/téléphone",
+    "Social Radar: 313 Plattformen & Foren, öffentliche Suche per Name/E-Mail/Telefon",
+    "Social Radar: 313 plataformas e fóruns, busca pública por usuário/email/telefone",
+    "Social Radar: 313 платформ и форумов, публичный поиск по имени/почте/телефону",
+    "Social Radar: 313 منصة ومنتدى، بحث عام بالاسم/البريد/الهاتف مع تقارير"
+   ],
+   "desc_zh": "一次搜索 313 个全球平台与论坛（含 68 个国内平台、193 个论坛），用户名/邮箱/手机号/关键词/品牌五种模式，置信度分级并生成报告。只查公开信息，邮箱手机号脱敏保存。",
+   "desc_en": "Search 313 global platforms and forums (68 China platforms, 193 forums) by username, email, phone, keyword or brand, with confidence levels and generated reports. Public content only; email/phone stored masked.",
+   "feat_zh": [
+    "313平台·68国内·193论坛",
+    "五种搜索模式",
+    "置信度分级+报告导出"
+   ],
+   "feat_en": [
+    "313 platforms · 68 China · 193 forums",
+    "Five search modes",
+    "Confidence levels + report export"
+   ],
+   "repo": "https://github.com/3141156041-create/social-radar",
+   "releases": "https://github.com/3141156041-create/social-radar/releases",
+   "zip": "https://github.com/3141156041-create/social-radar/archive/refs/heads/main.zip",
+   "api": "https://api.github.com/repos/3141156041-create/social-radar"
+  },
+  {
+   "id": "win-optimizer",
+   "cat": "system",
+   "color": "#2563eb",
+   "glyph": "WO",
+   "tag": [
+    "Windows深度优化：流氓软件卸载、顽固文件强制删除、清理优化",
+    "Win Optimizer: remove bundled junkware, force-delete stubborn files, clean & tune Windows",
+    "Windows深度最適化：不要ソフト削除、頑固ファイル強制削除、クリーンアップ",
+    "Windows 심층 최적화: 번들 앱 제거, stubborn 파일 강제 삭제, 정리·튜닝",
+    "Win Optimizer: quita software basura, borra archivos rebeldes, limpia Windows",
+    "Win Optimizer : supprime les logiciels indésirables et fichiers récalcitrants, nettoie Windows",
+    "Win Optimizer: Junkware entfernen, hartnäckige Dateien löschen, Windows aufräumen",
+    "Win Optimizer: remove software indesejado, apaga arquivos teimosos, limpa o Windows",
+    "Win Optimizer: удаление мусорного ПО и упрямых файлов, очистка Windows",
+    "Win Optimizer: إزالة البرامج المزعجة والملفات العنيدة وتنظيف Windows"
+   ],
+   "desc_zh": "扫描流氓/捆绑软件并评分卸载，顽固文件查占用、解锁、重启删除，垃圾清理与可逆优化；操作前还原点提示、全部需确认，系统关键文件与进程永不触碰。",
+   "desc_en": "Scans and scores bundled/junk software for uninstall, force-deletes stubborn files (unlock, reboot-delete), cleans junk and applies reversible tweaks. Restore-point prompts and confirmations; critical system files/processes are never touched.",
+   "feat_zh": [
+    "流氓软件评分卸载",
+    "顽固文件强制删除",
+    "清理优化可恢复"
+   ],
+   "feat_en": [
+    "Junkware scoring & uninstall",
+    "Force-delete stubborn files",
+    "Cleanup with undo"
+   ],
+   "repo": "https://github.com/3141156041-create/win-optimizer",
+   "releases": "https://github.com/3141156041-create/win-optimizer/releases",
+   "zip": "https://github.com/3141156041-create/win-optimizer/archive/refs/heads/main.zip",
+   "api": "https://api.github.com/repos/3141156041-create/win-optimizer"
+  },
+  {
+   "id": "sign-guard",
+   "cat": "security",
+   "color": "#b45309",
+   "glyph": "SG",
+   "tag": [
+    "签名管家：文件签名、签名校验、证书管理，离线零依赖",
+    "Sign Guard: file signing, signature verification and certificates, offline",
+    "署名管理：ファイル署名・検証・証明書管理、オフライン",
+    "서명 관리자: 파일 서명·검증·인증서 관리, 오프라인",
+    "Sign Guard: firma de archivos, verificación y certificados, sin conexión",
+    "Sign Guard : signature de fichiers, vérification et certificats, hors ligne",
+    "Sign Guard: Dateien signieren, Signaturen prüfen, Zertifikate verwalten, offline",
+    "Sign Guard: assinatura de arquivos, verificação e certificados, offline",
+    "Sign Guard: подпись файлов, проверка подписей и сертификатов, офлайн",
+    "Sign Guard: توقيع الملفات والتحقق من التوقيع وإدارة الشهادات دون اتصال"
+   ],
+   "desc_zh": "给任何文件一键签名证明没被改过，校验签名真伪与信任状态，管理签名证书与信任列表，查看真实 X.509 证书。全部本机离线；本地信任签名不替代系统级代码签名证书。",
+   "desc_en": "One-click file signing to prove files are unchanged, signature and trust verification, certificate and trust-list management, real X.509 inspection. Fully local and offline; local trust signing does not replace OS code-signing certificates.",
+   "feat_zh": [
+    "一键签名·改一字节即检出",
+    "证书/信任列表管理",
+    "X.509查看·离线零依赖"
+   ],
+   "feat_en": [
+    "One-click signing, tamper-evident",
+    "Certificates & trust list",
+    "X.509 inspection · offline"
+   ],
+   "repo": "https://github.com/3141156041-create/sign-guard",
+   "releases": "https://github.com/3141156041-create/sign-guard/releases",
+   "zip": "https://github.com/3141156041-create/sign-guard/archive/refs/heads/main.zip",
+   "api": "https://api.github.com/repos/3141156041-create/sign-guard"
+  },
+  {
    "id": "agent-skill-auditor",
    "cat": "security",
-   "color": "#7c5cff",
+   "color": "#6366f1",
    "glyph": "SA",
    "tag": [
     "AI技能安全审计：安装前查危险行为",
@@ -652,7 +856,7 @@
   {
    "id": "agent-guard",
    "cat": "security",
-   "color": "#0ea5a4",
+   "color": "#3b82f6",
    "glyph": "AG",
    "tag": [
     "AI技能/MCP安装前门卫：体检打分放行拦截",
@@ -720,7 +924,7 @@
   {
    "id": "ai-privacy-scrub",
    "cat": "security",
-   "color": "#ec4899",
+   "color": "#14b8a6",
    "glyph": "PS",
    "tag": [
     "隐私脱敏：发给AI前先打码，答完一键还原",
@@ -788,7 +992,7 @@
   {
    "id": "local-llm-helper",
    "cat": "ai",
-   "color": "#3b82f6",
+   "color": "#8b5cf6",
    "glyph": "LL",
    "tag": [
     "一键部署本地大模型：按配置推荐25个模型",
@@ -822,7 +1026,7 @@
   {
    "id": "memory-vault",
    "cat": "productivity",
-   "color": "#a855f7",
+   "color": "#ec4899",
    "glyph": "MV",
    "tag": [
     "本地第二大脑：笔记导入、检索、带出处问答",

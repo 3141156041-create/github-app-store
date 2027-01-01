@@ -21,7 +21,7 @@ from pathlib import Path
 from .cli import main as _cli_main
 
 TITLE = 'GitHub 软件商店'
-SUBTITLE = '搜全 GitHub 软件、看榜单与代码、一键下载适合本机系统的最新版；我们的 9 个软件置顶。下载到 Downloads 文件夹。'
+SUBTITLE = '搜全 GitHub 软件、看榜单与代码、一键下载适合本机系统的最新版；我们的 15 个软件置顶。下载到 Downloads 文件夹。'
 FIELDS = [{'key': 'query', 'label': '搜索关键词', 'hint': '如 yt-dlp、ai chat'}, {'key': 'app', 'label': '软件名 / owner/repo', 'default': 'agent-guard', 'hint': '置顶软件名或 owner/repo'}, {'key': 'chart', 'label': '榜单', 'kind': 'combo', 'choices': ['top', 'ai', 'security', 'productivity', 'system', 'dev', 'game', 'media', 'rising'], 'default': 'top'}, {'key': 'code_path', 'label': '代码路径（可空）', 'hint': '如 README.md、src'}]
 ACTIONS = [('pinned', '📌 我们的软件', False), ('charts', '🏆 榜单列表', False), ('chart', '看榜单', False), ('search', '🔍 搜索全 GitHub', False), ('show', '软件详情', False), ('code', '看代码', False), ('download', '⬇️ 一键下载最新版', True), ('online', '🌐 打开在线商店', False)]  # (id, 按钮文字, 是否需确认)
 SPECIAL_URLS = {'online': 'https://3141156041-create.github.io/github-app-store/'}
@@ -112,7 +112,7 @@ CAT_LABELS = {"security": "安全防护", "ai": "AI 工具",
 # 每个分区/榜单的横幅主题：(渐变起, 渐变止, 眉题, 大标题, 副标题)
 BANNERS = {
     "discover": ("#312e81", "#0369a1", "DISCOVER · 精选推荐",
-                 "发现好软件", "我们的 9 个工具置顶 · 全 GitHub 数百万开源软件，一搜即达"),
+                 "发现好软件", "我们的 15 个工具置顶 · 全 GitHub 数百万开源软件，一搜即达"),
     "charts": ("#713f12", "#9a3412", "CHARTS · 实时榜单",
                "GitHub 榜单", "按星标实时排名 · 看看全世界开发者都在用什么"),
     "security": ("#134e4a", "#155e75", "SECURITY · 安全防护",
@@ -412,7 +412,7 @@ class App:
         _glass(stats, 2, 4, 218, 100, 16, glow=VIOLET)
         stats.create_text(18, 24, text="✦  商店规模", anchor="w", fill=TEXT,
                           font=self._f(12, True))
-        stats.create_text(18, 48, text="9 个置顶应用 · 全 GitHub 搜索",
+        stats.create_text(18, 48, text="15 个置顶应用 · 全 GitHub 搜索",
                           anchor="w", fill=MUTED, font=self._f(10))
         stats.create_text(18, 68, text="榜单实时排名 · 代码可预览",
                           anchor="w", fill=MUTED, font=self._f(10))
@@ -1137,7 +1137,7 @@ class App:
             self._mode, self._total = ("discover", None), 9
             self._set_banner("discover")
             self._show_cards(pinned_cards(lang), "发现",
-                             "我们的 9 个软件置顶 · 点卡片看详情，点「获取」直接下载")
+                             "我们的 15 个软件置顶 · 点卡片看详情，点「获取」直接下载")
             self._set_status("就绪")
         elif key == "charts":
             self._build_chips("top")

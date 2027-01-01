@@ -5,7 +5,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from github_app_store import cli
 from github_app_store.catalog_data import CATALOG
 
-EXPECTED = ["agent-skill-auditor","hackintosh-helper","local-llm-helper","ai-wallet-guard",
+EXPECTED = ["github-app-store","local-ai-studio","ai-sheet-maker","social-radar","win-optimizer","sign-guard",
+            "agent-skill-auditor","hackintosh-helper","local-llm-helper","ai-wallet-guard",
             "agent-guard","memory-vault","ai-anti-scam","ai-privacy-scrub","agent-undo"]
 
 class FakeResp(io.BytesIO):
@@ -16,7 +17,7 @@ def fake_opener(payload):
     return lambda req, timeout=15: FakeResp(json.dumps(payload).encode())
 
 class TestCatalog(unittest.TestCase):
-    def test_nine_apps(self):
+    def test_all_apps_pinned(self):
         self.assertEqual(sorted(a["id"] for a in CATALOG["apps"]), sorted(EXPECTED))
     def test_urls(self):
         for a in CATALOG["apps"]:

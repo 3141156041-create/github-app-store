@@ -10,10 +10,16 @@
 - **Source one-click** (Python 3.10+): `start-windows.bat` / `start-mac.command` / `./start-linux.sh` — opens the store.
 - Packaging notes: [PACKAGING.md](PACKAGING.md)
 
-**An app store for all of GitHub**: our 9 open-source tools are **pinned** on top, and below them **Explore all GitHub** searches every public repo via the GitHub API (full search syntax: `topic:ai language:python stars:>1000`), with **category charts** (Top / AI / Security / Productivity / System-CLI / Dev tools / Games / Media / Rising-30d), sort by stars/forks/updated and load-more. Any app: details, **read source in-page** (GitHub API file browser), **one-click download** of the latest Release installer for Windows/macOS/Linux (smart asset matching for exe/msi, dmg/pkg, AppImage/deb/rpm, skipping checksums; no matching asset opens all releases, no release falls back to source ZIP). Search results are cached 10 minutes; unauthenticated GitHub search is ~10 req/min and rate limits are reported clearly. **10 languages** (中文/English/日本語/한국어/Español/Français/Deutsch/Português/Русский/العربية, RTL for Arabic). **Store self-update**: the window checks this repo's GitHub Releases on open — if a newer version of the store itself (not an app in the store) exists, a banner offers one-click download of your system's package; the sidebar button re-checks manually, and being offline never blocks opening. CLI: `github-app-store update` (`--check` = check only).
+**An app store for all of GitHub**: our 15 open-source tools are **pinned** on top, and below them **Explore all GitHub** searches every public repo via the GitHub API (full search syntax: `topic:ai language:python stars:>1000`), with **category charts** (Top / AI / Security / Productivity / System-CLI / Dev tools / Games / Media / Rising-30d), sort by stars/forks/updated and load-more. Any app: details, **read source in-page** (GitHub API file browser), **one-click download** of the latest Release installer for Windows/macOS/Linux (smart asset matching for exe/msi, dmg/pkg, AppImage/deb/rpm, skipping checksums; no matching asset opens all releases, no release falls back to source ZIP). Search results are cached 10 minutes; unauthenticated GitHub search is ~10 req/min and rate limits are reported clearly. **10 languages** (中文/English/日本語/한국어/Español/Français/Deutsch/Português/Русский/العربية, RTL for Arabic). **Store self-update**: the window checks this repo's GitHub Releases on open — if a newer version of the store itself (not an app in the store) exists, a banner offers one-click download of your system's package; the sidebar button re-checks manually, and being offline never blocks opening. CLI: `github-app-store update` (`--check` = check only).
 
-## The 9 apps
+## The 15 apps
 
+- **github-app-store** — GitHub 软件商店：全部软件置顶、全站搜索、一键下载 / GitHub Software Store: all our apps pinned, search everything, one-click download · [repo](https://github.com/3141156041-create/github-app-store) · [releases](https://github.com/3141156041-create/github-app-store/releases)
+- **local-ai-studio** — 本地AI工具箱：39个工具，剪辑绘画漫剧，越用越聪明 / Local AI studio: 39 tools for editing, painting and comic drama, evolves with use · [repo](https://github.com/3141156041-create/local-ai-studio) · [releases](https://github.com/3141156041-create/local-ai-studio/releases)
+- **ai-sheet-maker** — AI表格工坊：一句话生成Excel，27模板，可编辑可上传修改 / AI Sheet Maker: one sentence to an Excel sheet, 27 templates, editable, upload & edit · [repo](https://github.com/3141156041-create/ai-sheet-maker) · [releases](https://github.com/3141156041-create/ai-sheet-maker/releases)
+- **social-radar** — 全球社交雷达：313平台论坛，用户名/邮箱/手机号公开搜索出报告 / Social Radar: 313 platforms & forums, username/email/phone public search with reports · [repo](https://github.com/3141156041-create/social-radar) · [releases](https://github.com/3141156041-create/social-radar/releases)
+- **win-optimizer** — Windows深度优化：流氓软件卸载、顽固文件强制删除、清理优化 / Win Optimizer: remove bundled junkware, force-delete stubborn files, clean & tune Windows · [repo](https://github.com/3141156041-create/win-optimizer) · [releases](https://github.com/3141156041-create/win-optimizer/releases)
+- **sign-guard** — 签名管家：文件签名、签名校验、证书管理，离线零依赖 / Sign Guard: file signing, signature verification and certificates, offline · [repo](https://github.com/3141156041-create/sign-guard) · [releases](https://github.com/3141156041-create/sign-guard/releases)
 - **agent-skill-auditor** — AI技能安全审计：安装前查危险行为 / Audit AI skills for dangerous behaviour before installing · [repo](https://github.com/3141156041-create/agent-skill-auditor) · [releases](https://github.com/3141156041-create/agent-skill-auditor/releases)
 - **agent-guard** — AI技能/MCP安装前门卫：体检打分放行拦截 / Gatekeeper for skills/MCP: score, allow, restrict or block · [repo](https://github.com/3141156041-create/agent-guard) · [releases](https://github.com/3141156041-create/agent-guard/releases)
 - **agent-undo** — Agent保险丝：快照、危险命令拦截、一键撤销 / Safety fuse: snapshots, dangerous-command check, one-step undo · [repo](https://github.com/3141156041-create/agent-undo) · [releases](https://github.com/3141156041-create/agent-undo/releases)
@@ -27,7 +33,7 @@
 ## Local CLI
 
 ```bash
-github-app-store --lang en list                  # our pinned 9
+github-app-store --lang en list                  # our pinned 15
 github-app-store charts                          # category charts
 github-app-store search --chart ai --limit 10    # AI chart
 github-app-store search video downloader         # search all of GitHub

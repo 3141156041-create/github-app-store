@@ -10,10 +10,16 @@
 - **源码一键启动**（Python 3.10+）：双击 `start-windows.bat` / `start-mac.command`，或 `./start-linux.sh`，自动打开商店。
 - 打包说明见 [PACKAGING.md](PACKAGING.md)。
 
-**全 GitHub 软件商店**：我们 9 个开源软件**置顶**，下方**探索全 GitHub**——GitHub API 搜索收录所有公开软件（支持 `topic:ai language:python stars:>1000` 搜索语法）、**分类榜单**（热门总榜/AI/安全/效率/系统命令行/开发工具/游戏/影音/近30天新星）、按星标/Fork/更新排序、加载更多；任意软件都能看详情、**页内看代码**（GitHub API 文件浏览）、按 Windows/macOS/Linux **一键下载**最新 Release 对应安装包（智能匹配 exe/msi、dmg/pkg、AppImage/deb/rpm 等，跳过校验文件；无匹配包打开全部版本页，无 Release 下载源码 ZIP）。搜索结果缓存 10 分钟省 API 额度；未登录 GitHub 搜索约 10 次/分钟，限流会明确提示。**10 大语言**切换（阿拉伯文 RTL）。**商店自身在线更新**：窗口打开时自动查本仓库 GitHub Releases，商店自身（不是商店里的软件）有新版时横幅提示、一键下载对应系统包；侧边栏可手动检查商店自身更新，离线不影响打开。命令行：`github-app-store update`（`--check` 只检查）。
+**全 GitHub 软件商店**：我们 15 个开源软件**置顶**，下方**探索全 GitHub**——GitHub API 搜索收录所有公开软件（支持 `topic:ai language:python stars:>1000` 搜索语法）、**分类榜单**（热门总榜/AI/安全/效率/系统命令行/开发工具/游戏/影音/近30天新星）、按星标/Fork/更新排序、加载更多；任意软件都能看详情、**页内看代码**（GitHub API 文件浏览）、按 Windows/macOS/Linux **一键下载**最新 Release 对应安装包（智能匹配 exe/msi、dmg/pkg、AppImage/deb/rpm 等，跳过校验文件；无匹配包打开全部版本页，无 Release 下载源码 ZIP）。搜索结果缓存 10 分钟省 API 额度；未登录 GitHub 搜索约 10 次/分钟，限流会明确提示。**10 大语言**切换（阿拉伯文 RTL）。**商店自身在线更新**：窗口打开时自动查本仓库 GitHub Releases，商店自身（不是商店里的软件）有新版时横幅提示、一键下载对应系统包；侧边栏可手动检查商店自身更新，离线不影响打开。命令行：`github-app-store update`（`--check` 只检查）。
 
-## 9 个软件
+## 15 个软件
 
+- **github-app-store** — GitHub 软件商店：全部软件置顶、全站搜索、一键下载 / GitHub Software Store: all our apps pinned, search everything, one-click download · [repo](https://github.com/3141156041-create/github-app-store) · [releases](https://github.com/3141156041-create/github-app-store/releases)
+- **local-ai-studio** — 本地AI工具箱：39个工具，剪辑绘画漫剧，越用越聪明 / Local AI studio: 39 tools for editing, painting and comic drama, evolves with use · [repo](https://github.com/3141156041-create/local-ai-studio) · [releases](https://github.com/3141156041-create/local-ai-studio/releases)
+- **ai-sheet-maker** — AI表格工坊：一句话生成Excel，27模板，可编辑可上传修改 / AI Sheet Maker: one sentence to an Excel sheet, 27 templates, editable, upload & edit · [repo](https://github.com/3141156041-create/ai-sheet-maker) · [releases](https://github.com/3141156041-create/ai-sheet-maker/releases)
+- **social-radar** — 全球社交雷达：313平台论坛，用户名/邮箱/手机号公开搜索出报告 / Social Radar: 313 platforms & forums, username/email/phone public search with reports · [repo](https://github.com/3141156041-create/social-radar) · [releases](https://github.com/3141156041-create/social-radar/releases)
+- **win-optimizer** — Windows深度优化：流氓软件卸载、顽固文件强制删除、清理优化 / Win Optimizer: remove bundled junkware, force-delete stubborn files, clean & tune Windows · [repo](https://github.com/3141156041-create/win-optimizer) · [releases](https://github.com/3141156041-create/win-optimizer/releases)
+- **sign-guard** — 签名管家：文件签名、签名校验、证书管理，离线零依赖 / Sign Guard: file signing, signature verification and certificates, offline · [repo](https://github.com/3141156041-create/sign-guard) · [releases](https://github.com/3141156041-create/sign-guard/releases)
 - **agent-skill-auditor** — AI技能安全审计：安装前查危险行为 / Audit AI skills for dangerous behaviour before installing · [repo](https://github.com/3141156041-create/agent-skill-auditor) · [releases](https://github.com/3141156041-create/agent-skill-auditor/releases)
 - **agent-guard** — AI技能/MCP安装前门卫：体检打分放行拦截 / Gatekeeper for skills/MCP: score, allow, restrict or block · [repo](https://github.com/3141156041-create/agent-guard) · [releases](https://github.com/3141156041-create/agent-guard/releases)
 - **agent-undo** — Agent保险丝：快照、危险命令拦截、一键撤销 / Safety fuse: snapshots, dangerous-command check, one-step undo · [repo](https://github.com/3141156041-create/agent-undo) · [releases](https://github.com/3141156041-create/agent-undo/releases)
@@ -27,7 +33,7 @@
 ## 本地命令
 
 ```bash
-github-app-store list                            # 我们置顶 9 个
+github-app-store list                            # 我们置顶 15 个
 github-app-store charts                          # 分类榜单
 github-app-store search --chart ai --limit 10    # AI 榜
 github-app-store search 视频下载 language:python  # 搜全 GitHub
