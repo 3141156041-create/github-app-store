@@ -1,6 +1,6 @@
-; GitHub Software Store - Windows installer (NSIS / MUI2)
+﻿; GitHub Software Store - Windows installer (NSIS / MUI2)
 ; Build in CI after PyInstaller creates dist/github-app-store.exe:
-;   makensis /DAPP_VERSION=0.10.2 /DAPP_EXE=<abs exe> \
+;   makensis /DAPP_VERSION=0.10.3 /DAPP_EXE=<abs exe> \
 ;            /DAPP_ICON=<abs icon.ico> /DLICENSE_FILE=<abs LICENSE> \
 ;            /DOUTPUT_FILE=<abs setup.exe> installer/github-app-store.nsi
 ;
@@ -11,7 +11,7 @@
 Unicode True
 
 !ifndef APP_VERSION
-  !define APP_VERSION "0.10.2"
+  !define APP_VERSION "0.10.3"
 !endif
 !ifndef APP_EXE
   !define APP_EXE "..\dist\github-app-store.exe"
@@ -112,6 +112,11 @@ Section "Install"
   File "/oname=LICENSE.txt" "${LICENSE_FILE}"
   Delete "$INSTDIR\${APP_EXE_NAME}.old"
 
+  ; Clean up shortcuts from builds whose script was read as ANSI
+  ; (UTF-8 without BOM), which garbled the Chinese shortcut name.
+  Delete "$DESKTOP\GitHub è½¯ä»¶å•†åº—.lnk"
+  Delete "$SMPROGRAMS\GitHub è½¯ä»¶å•†åº—\GitHub è½¯ä»¶å•†åº—.lnk"
+  RMDir "$SMPROGRAMS\GitHub è½¯ä»¶å•†åº—"
   CreateDirectory "$SMPROGRAMS\${APP_NAME}"
   CreateShortcut "$DESKTOP\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE_NAME}" "" "$INSTDIR\${APP_EXE_NAME}" 0
   CreateShortcut "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE_NAME}" "" "$INSTDIR\${APP_EXE_NAME}" 0
@@ -139,6 +144,7 @@ Section "Uninstall"
   SetShellVarContext current
 
   Delete "$DESKTOP\${APP_NAME}.lnk"
+  Delete "$DESKTOP\GitHub è½¯ä»¶å•†åº—.lnk"
   Delete "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk"
   Delete "$SMPROGRAMS\${APP_NAME}\卸载 ${APP_NAME}.lnk"
   RMDir "$SMPROGRAMS\${APP_NAME}"

@@ -149,8 +149,12 @@ class WindowsInstallerTest(unittest.TestCase):
 
     def test_installer_script_and_workflow(self):
         root = Path(__file__).resolve().parents[1]
-        script = (root / "installer" / "github-app-store.nsi").read_text(
-            encoding="utf-8")
+        raw = (root / "installer" / "github-app-store.nsi").read_bytes()
+        # UTF-8 BOM is required: without it makensis on a non-Chinese
+        # Windows runner reads the script as ANSI and the Chinese
+        # shortcut name comes out garbled.
+        self.assertTrue(raw.startswith(b"\xef\xbb\xbf"))
+        script = raw.decode("utf-8-sig")
         for token in ("RequestExecutionLevel user",
                       "$LOCALAPPDATA\\Programs\\GitHubSoftwareStore",
                       "CreateShortcut \"$DESKTOP",
@@ -163,4 +167,5 @@ class WindowsInstallerTest(unittest.TestCase):
         self.assertIn("github-app-store-windows-setup.exe", workflow)
         self.assertIn("choco install nsis", workflow)
         self.assertIn("makensis", workflow)
+        self.assertIn("/INPUTCHARSET UTF8", workflow)
         self.assertIn("make_installer_bitmap.py", workflow)
