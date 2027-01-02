@@ -93,7 +93,9 @@ class StoreUpdatesTest(unittest.TestCase):
         self.assertEqual(info["latest"], "9.9.9")
         self.assertIsNotNone(info["asset"])
         with mock.patch.object(updates, "_fetch_json",
-                               side_effect=OSError("offline")):
+                               side_effect=OSError("offline")), \
+                mock.patch.object(updates, "_latest_tag_via_redirect",
+                                  return_value=""):
             info = updates.check_software_update()
         self.assertFalse(info["update"])
         self.assertIn("offline", info["error"])
@@ -183,7 +185,9 @@ class AppUpdatesTest(unittest.TestCase):
         self.assertIsNotNone(info["asset"])
         self.assertNotIn("apk", info["asset"]["name"])
         with mock.patch.object(updates, "_fetch_json",
-                               side_effect=OSError("offline")):
+                               side_effect=OSError("offline")), \
+                mock.patch.object(updates, "_latest_tag_via_redirect",
+                                  return_value=""):
             bad = updates.check_app_update("3141156041-create/liyu-agent")
         self.assertIn("offline", bad["error"])
         self.assertEqual(updates.check_app_update("../evil")["error"],

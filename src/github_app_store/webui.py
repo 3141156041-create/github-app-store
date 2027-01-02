@@ -22,7 +22,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import __version__, auth, updates
+from . import __version__, auth, translate, updates
 from .catalog_data import CATALOG
 from .store_html import HTML
 
@@ -114,9 +114,18 @@ def make_server(port=0):
             if self.path == "/api/check-app-updates":
                 repos = [f"{CATALOG['owner']}/{a['id']}"
                          for a in CATALOG["apps"]]
+                ids = [a["id"] for a in CATALOG["apps"]]
+                # also check online apps installed on this computer, so
+                # the updates page covers everything the store installed
+                for repo in payload.get("repos") or []:
+                    repo = str(repo)
+                    if (repo not in repos and ".." not in repo
+                            and updates._REPO_RE.fullmatch(repo)):
+                        repos.append(repo)
+                        ids.append(repo)
                 found = updates.check_app_updates(repos)
-                for app, info in zip(CATALOG["apps"], found):
-                    info["id"] = app["id"]
+                for app_id, info in zip(ids, found):
+                    info["id"] = app_id
                 return self._send_json({"apps": found})
             if self.path == "/api/download-app":
                 # download + install to this computer (not just Downloads)
@@ -263,6 +272,18 @@ def make_server(port=0):
                                            exc.code)
                 except Exception as exc:
                     return self._send_json({"error": str(exc)}, 502)
+            if self.path == "/api/translate":
+                # Online app names/descriptions/comments -> UI language.
+                # Server-side so no CORS and the endpoint race/timeouts
+                # in translate.py apply (page fetch to
+                # translate.googleapis.com hangs in mainland China).
+                texts = payload.get("texts") or []
+                if not isinstance(texts, list) or len(texts) > 60:
+                    return self._send_json({"error": "bad texts"}, 400)
+                texts = [str(t)[:2000] for t in texts]
+                lang = str(payload.get("lang") or "zh-CN")
+                return self._send_json(
+                    {"texts": translate.translate_texts(texts, lang)})
             if self.path == "/api/download-progress":
                 app_id = str(payload.get("id") or "")
                 return self._send_json(
@@ -366,7 +387,8 @@ def self_test():
                   "myRepos", "/api/auth/status", "/api/auth/login-token",
                   "/api/auth/starred", "/api/gh-proxy", "starBtn",
                   "commentsSection", "loadComments", "postComment",
-                  "translateReviews", "data-comment-body"):
+                  "translateReviews", "data-comment-body", "/api/translate",
+                  "clients5.google.com", "TR_SEED"):
         assert token in html, token
     srv = make_server()
     thread = threading.Thread(target=srv.serve_forever, daemon=True)

@@ -11,6 +11,7 @@ the store never breaks because translation is unavailable. The original
 ``owner/repo`` identifier is always kept alongside the translated name so a
 download can still be identified exactly.
 """
+import concurrent.futures
 import json
 import re
 import urllib.parse
@@ -45,9 +46,9 @@ def _already_in(text, lang):
     return False
 
 
-def _fetch(url, opener=None):
+def _fetch(url, opener=None, timeout=6):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with (opener or urllib.request.urlopen)(req, timeout=12) as r:
+    with (opener or urllib.request.urlopen)(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
 
 
@@ -65,13 +66,53 @@ def _google(texts, target, opener=None):
     return [line.strip() or orig for line, orig in zip(lines, texts)]
 
 
+def _clients5(texts, target, opener=None):
+    """Batch translate via clients5 (dict-chrome-ex); repeated q params.
+
+    translate.googleapis.com is unreachable from mainland China and a
+    hanging request there left the whole chart untranslated on a real
+    machine, so this endpoint is raced against it with hard timeouts.
+    """
+    qs = "&".join("q=" + urllib.parse.quote(t.replace("\n", " "))
+                  for t in texts)
+    url = ("https://clients5.google.com/translate_a/t?"
+           "client=dict-chrome-ex&sl=auto&tl="
+           + urllib.parse.quote(target) + "&" + qs)
+    data = json.loads(_fetch(url, opener))
+    if data and isinstance(data[0], str):
+        data = [data]
+    if not isinstance(data, list) or len(data) != len(texts):
+        raise ValueError("batch mismatch")
+    return [(x[0].strip() if x and x[0] and x[0].strip() else orig)
+            for x, orig in zip(data, texts)]
+
+
+def _batch(texts, target, opener=None):
+    """Race the batch endpoints; first success wins, none may hang."""
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=2)
+    futures = [pool.submit(fn, texts, target, opener)
+               for fn in (_clients5, _google)]
+    try:
+        for fut in concurrent.futures.as_completed(futures, timeout=8):
+            try:
+                return fut.result()
+            except Exception:
+                continue
+    except Exception:
+        pass
+    finally:
+        pool.shutdown(wait=False)
+    raise ValueError("all batch endpoints failed")
+
+
 def _mymemory(text, target, opener=None):
     url = ("https://api.mymemory.translated.net/get?"
            + urllib.parse.urlencode({"q": text[:450],
                                      "langpair": "autodetect|" + target}))
     data = json.loads(_fetch(url, opener))
     out = (data.get("responseData") or {}).get("translatedText") or ""
-    if not out or "INVALID" in out or "QUERY LENGTH" in out:
+    if not out or "INVALID" in out or "QUERY LENGTH" in out \
+            or "MYMEMORY WARNING" in out:
         raise ValueError("mymemory failed")
     return out
 
@@ -122,14 +163,18 @@ def translate_texts(texts, lang="zh-CN", opener=None):
     for chunk in chunks:
         originals = [t for _i, t in chunk]
         try:
-            translated = _google(originals, target, opener)
+            translated = _batch(originals, target, opener)
         except Exception:
-            translated = []
-            for text in originals:  # fallback endpoint, one by one
+            # fallback endpoint, in parallel (sequential per-text calls
+            # took minutes when the batch endpoints were unreachable)
+            def one(text):
                 try:
-                    translated.append(_mymemory(text, target, opener))
+                    return _mymemory(text, target, opener)
                 except Exception:
-                    translated.append(text)
+                    return text
+            with concurrent.futures.ThreadPoolExecutor(
+                    max_workers=min(8, len(originals))) as pool:
+                translated = list(pool.map(one, originals))
         for (i, text), out in zip(chunk, translated):
             result[i] = out
             if out != text:  # never cache failures as the original

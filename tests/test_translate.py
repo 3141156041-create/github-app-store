@@ -15,7 +15,11 @@ def fake_opener_factory(calls):
     def opener(req, timeout=None):
         url = req.full_url
         calls.append(url)
-        if "translate.googleapis.com" in url:
+        if "clients5.google.com" in url:
+            qs = urllib.parse.parse_qs(
+                urllib.parse.urlparse(url).query)["q"]
+            body = json.dumps([["译:" + q, "en"] for q in qs]).encode()
+        elif "translate.googleapis.com" in url:
             q = urllib.parse.parse_qs(
                 urllib.parse.urlparse(url).query)["q"][0]
             lines = ["译:" + line for line in q.split("\n")]
@@ -37,10 +41,11 @@ class TranslateTest(unittest.TestCase):
         out = translate.translate_texts(
             ["Fast downloader", "Video player"], "zh-CN", opener)
         self.assertEqual(out, ["译:Fast downloader", "译:Video player"])
-        self.assertEqual(len(calls), 1)  # one batched request
+        self.assertTrue(1 <= len(calls) <= 2)  # batch endpoints raced
+        before = len(calls)
         out2 = translate.translate_texts(["Fast downloader"], "zh-CN", opener)
         self.assertEqual(out2, ["译:Fast downloader"])
-        self.assertEqual(len(calls), 1)  # cache hit, no new request
+        self.assertEqual(len(calls), before)  # cache hit, no new request
 
     def test_already_in_target_skips_request(self):
         calls = []
@@ -77,7 +82,7 @@ class TranslateTest(unittest.TestCase):
               "description": "Fast downloader"}], "zh-CN", opener)
         self.assertEqual(names, ["译:Video Player"])
         self.assertEqual(descs, ["译:Fast downloader"])
-        self.assertEqual(len(calls), 1)  # name + desc share one request
+        self.assertTrue(1 <= len(calls) <= 2)  # name+desc share the batch
 
     def test_cli_and_gui_use_translated_name_and_desc(self):
         repo = {"name": "video-player", "full_name": "a/video-player",
@@ -100,6 +105,51 @@ class TranslateTest(unittest.TestCase):
             sys.stdout = old
         self.assertIn("视频播放器 (a/video-player)", buf.getvalue())
         self.assertIn("快速下载器", buf.getvalue())
+
+    def test_blocked_google_endpoint_still_translates(self):
+        # Real-machine bug: translate.googleapis.com unreachable
+        # (mainland China) left the chart in English. The clients5
+        # endpoint is raced against it, so translation still lands.
+        def opener(req, timeout=None):
+            if "translate.googleapis.com" in req.full_url:
+                raise OSError("blocked")
+            qs = urllib.parse.parse_qs(
+                urllib.parse.urlparse(req.full_url).query)["q"]
+            return io.BytesIO(json.dumps(
+                [["译:" + q, "en"] for q in qs]).encode())
+        out = translate.translate_texts(
+            ["Build Your Own X", "Fast downloader"], "zh-CN", opener)
+        self.assertEqual(out, ["译:Build Your Own X", "译:Fast downloader"])
+
+    def test_desktop_translate_endpoint_and_seed(self):
+        import threading
+        import urllib.request
+        html = webui.render_html(desktop=True)
+        self.assertIn("/api/translate", html)
+        self.assertIn("clients5.google.com", html)
+        self.assertIn("TR_SEED", html)
+        self.assertIn("自己动手造 X", html)  # chart seed, zh-CN
+        self.assertIn("fetchT", html)  # hard timeouts, no hanging fetch
+        orig = webui.translate.translate_texts
+        webui.translate.translate_texts = (
+            lambda texts, lang: ["译:" + t for t in texts])
+        srv = webui.make_server()
+        thread = threading.Thread(target=srv.serve_forever, daemon=True)
+        thread.start()
+        try:
+            req = urllib.request.Request(
+                f"http://127.0.0.1:{srv.server_address[1]}/api/translate",
+                data=json.dumps(
+                    {"texts": ["Fast downloader"], "lang": "zh-CN"}
+                ).encode(),
+                headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode())
+            self.assertEqual(data, {"texts": ["译:Fast downloader"]})
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            webui.translate.translate_texts = orig
 
     def test_web_page_translates_online_apps(self):
         html = webui.render_html()

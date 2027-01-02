@@ -20,6 +20,8 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -46,6 +48,65 @@ def _fetch_json(url, timeout=12):
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _latest_tag_via_redirect(repo, timeout=12):
+    """Latest release tag from github.com's /releases/latest redirect.
+
+    This is the fix for "new version exists but no update shown": the
+    REST API allows only 60 unauthenticated calls/hour, and checking 16
+    pinned apps plus charts/search burned that budget, after which every
+    check silently failed and the UI kept showing the old state. The web
+    redirect is not counted against the API budget, so the update check
+    keeps working without a login. Returns '' when unknown.
+    """
+    url = f"https://github.com/{repo}/releases/latest"
+    req = urllib.request.Request(url, headers=_UA, method="HEAD")
+    opener = urllib.request.build_opener(_NoRedirect)
+    try:
+        with opener.open(req, timeout=timeout) as resp:
+            location = resp.headers.get("Location", "")
+    except urllib.error.HTTPError as exc:
+        location = exc.headers.get("Location", "") if exc.headers else ""
+    except Exception:
+        return ""
+    match = re.search(r"/releases/tag/([^/?#]+)", location or "")
+    if not match:
+        return ""
+    return urllib.parse.unquote(match.group(1)).lstrip("v")
+
+
+def _candidate_asset(repo, tag, system=None):
+    """Release asset guessed from our naming, verified to exist.
+
+    Used only when the API is unavailable (rate limit); the download URL
+    pattern is stable, and a HEAD request confirms the file is really
+    there before we offer it.
+    """
+    system = system or platform.system()
+    name = repo.split("/")[-1]
+    if system == "Windows":
+        candidates = [f"{name}-windows.exe", f"{name}-windows.zip"]
+    elif system == "Darwin":
+        candidates = [f"{name}-macos.zip", f"{name}-macos.dmg"]
+    else:
+        candidates = [f"{name}-linux", f"{name}-linux.tar.gz"]
+    for candidate in candidates:
+        url = (f"https://github.com/{repo}/releases/download/"
+               f"v{tag}/{candidate}")
+        req = urllib.request.Request(url, headers=_UA, method="HEAD")
+        try:
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                if resp.status < 400:
+                    return {"name": candidate, "url": url}
+        except Exception:
+            continue
+    return None
 
 
 def parse_version(text):
@@ -93,7 +154,16 @@ def check_software_update(timeout=12):
     try:
         data = _fetch_json(RELEASES_API, timeout=timeout)
     except Exception as exc:
-        result["error"] = str(exc)
+        # API rate-limited/offline: the web redirect still tells us the
+        # newest tag, so a new store version is never hidden.
+        tag = _latest_tag_via_redirect(REPO, timeout=timeout)
+        if not tag:
+            result["error"] = str(exc)
+            return result
+        result["latest"] = tag
+        result["url"] = f"https://github.com/{REPO}/releases/tag/v{tag}"
+        result["asset"] = _candidate_asset(REPO, tag)
+        result["update"] = is_newer(tag)
         return result
     result["latest"] = str(data.get("tag_name", "")).lstrip("v")
     result["url"] = data.get("html_url") or RELEASES_PAGE
@@ -262,8 +332,20 @@ def pick_app_asset(assets, system=None):
     return best
 
 
+def _safety_for(repo, release):
+    from .safety import score_repo
+    owner = repo.split("/")[0]
+    return score_repo({"full_name": repo, "owner": {"login": owner}},
+                      release, pinned=(owner == "3141156041-create"))
+
+
 def check_app_update(repo, timeout=12):
-    """Latest release of one app repo. Never raises."""
+    """Latest release of one app repo. Never raises.
+
+    API first (asset list + safety signals); when the API is rate
+    limited the web redirect still yields the newest tag and a verified
+    download candidate, so updates never silently disappear.
+    """
     result = {"repo": repo, "latest": "", "url": f"https://github.com/{repo}/releases",
               "asset": None, "error": ""}
     if not _REPO_RE.fullmatch(repo or "") or ".." in repo:
@@ -273,17 +355,49 @@ def check_app_update(repo, timeout=12):
         data = _fetch_json(f"https://api.github.com/repos/{repo}/releases/latest",
                            timeout=timeout)
     except Exception as exc:
-        result["error"] = str(exc)
+        tag = _latest_tag_via_redirect(repo, timeout=timeout)
+        if not tag:
+            result["error"] = str(exc)
+            return result
+        result["latest"] = tag
+        result["url"] = f"https://github.com/{repo}/releases/tag/v{tag}"
+        result["asset"] = _candidate_asset(repo, tag)
+        assets = ([{"name": result["asset"]["name"]}]
+                  if result["asset"] else [])
+        result["safety"] = _safety_for(
+            repo, {"tag_name": f"v{tag}", "assets": assets})
         return result
     result["latest"] = str(data.get("tag_name", "")).lstrip("v")
     result["url"] = data.get("html_url") or result["url"]
     result["asset"] = pick_app_asset(data.get("assets"))
-    from .safety import score_repo
-    owner = repo.split("/")[0]
-    result["safety"] = score_repo(
-        {"full_name": repo, "owner": {"login": owner}}, data,
-        pinned=(owner == "3141156041-create"))
+    result["safety"] = _safety_for(repo, data)
     return result
+
+
+def _check_app_latest_light(repo, timeout=12):
+    """Newest tag only, via the web redirect (no API budget spent).
+
+    The bulk check runs for every pinned/installed app on each launch;
+    doing that through the REST API exhausted the 60/hour unauthenticated
+    budget and updates stopped showing. Asset/safety detail is fetched
+    on demand when the user actually downloads (check_app_update).
+    """
+    result = {"repo": repo, "latest": "",
+              "url": f"https://github.com/{repo}/releases",
+              "asset": None, "error": ""}
+    if not _REPO_RE.fullmatch(repo or "") or ".." in repo:
+        result["error"] = "bad repo"
+        return result
+    tag = _latest_tag_via_redirect(repo, timeout=timeout)
+    if tag:
+        result["latest"] = tag
+        result["url"] = f"https://github.com/{repo}/releases/tag/v{tag}"
+        # pinned apps keep their full score without asset detail; other
+        # repos are re-audited with the real release at download time
+        result["safety"] = _safety_for(
+            repo, {"tag_name": f"v{tag}", "assets": []})
+        return result
+    return check_app_update(repo, timeout=timeout)
 
 
 def check_app_updates(repos, timeout=12):
@@ -293,7 +407,8 @@ def check_app_updates(repos, timeout=12):
     if not repos:
         return []
     with ThreadPoolExecutor(max_workers=min(8, len(repos))) as pool:
-        return list(pool.map(lambda r: check_app_update(r, timeout), repos))
+        return list(pool.map(
+            lambda r: _check_app_latest_light(r, timeout), repos))
 
 
 def download_app_update(repo, dest_dir=None, progress=None):
@@ -363,23 +478,139 @@ def find_local_app(app_id):
     return str(cands[0])
 
 
+def version_from_name(path):
+    """Version embedded in a file/folder name, e.g. app-v1.2.3.exe."""
+    match = re.search(r"v?(\d+\.\d+(?:\.\d+)?)",
+                      Path(str(path or "")).name)
+    return match.group(1) if match else ""
+
+
+def _windows_uninstall_entries():
+    """(display_name, version, install_location) from the Windows
+    uninstall registry — how the store sees software that was installed
+    on this computer outside the store. Empty elsewhere."""
+    try:
+        import winreg
+    except ImportError:
+        return []
+    entries = []
+    roots = [(winreg.HKEY_CURRENT_USER, ""),
+             (winreg.HKEY_LOCAL_MACHINE, ""),
+             (winreg.HKEY_LOCAL_MACHINE, r"\WOW6432Node")]
+    for hive, extra in roots:
+        base = (r"Software" + extra
+                + r"\Microsoft\Windows\CurrentVersion\Uninstall")
+        try:
+            with winreg.OpenKey(hive, base) as key:
+                count = winreg.QueryInfoKey(key)[0]
+                for i in range(count):
+                    try:
+                        sub = winreg.EnumKey(key, i)
+                        with winreg.OpenKey(key, sub) as entry:
+                            def read(name):
+                                try:
+                                    return str(winreg.QueryValueEx(
+                                        entry, name)[0] or "")
+                                except OSError:
+                                    return ""
+                            entries.append((sub, read("DisplayName"),
+                                            read("DisplayVersion"),
+                                            read("InstallLocation")))
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+    return entries
+
+
+def _system_version(app_id, names, entries):
+    """Version of an app as installed on this computer, from the system
+    uninstall list (matches our own registration key, the repo id, or
+    any localized display name)."""
+    wanted = {str(app_id).lower(),
+              str(app_id).split("/")[-1].lower(),
+              ("githubsoftwarestore-" + _safe_key(app_id)).lower()}
+    wanted |= {str(n).strip().lower() for n in names if n}
+    for sub, display, version, _loc in entries:
+        if not version:
+            continue
+        if sub.lower() in wanted or display.strip().lower() in wanted:
+            return version.lstrip("v")
+    return ""
+
+
+def _catalog_names():
+    try:
+        from .catalog_data import CATALOG
+        return {a["id"]: list(a.get("name") or [])
+                for a in CATALOG.get("apps", [])}
+    except Exception:
+        return {}
+
+
+def _scan_install_root(app_id):
+    """Installed copy under the store's programs folder even when the
+    registry record was lost (older store versions, manual cleanup)."""
+    folder = install_root() / _safe_key(app_id)
+    if not folder.is_dir():
+        return None
+    main = _find_main_executable(folder, app_id, platform.system())
+    if main is None:
+        return None
+    return {"path": str(main), "install_dir": str(folder),
+            "version": version_from_name(main)}
+
+
 def local_apps(app_ids):
-    """Per-app local state: installed copy wins over a Downloads file."""
+    """Per-app local state with the best version we can determine.
+
+    Version sources, in order: store install record, Windows uninstall
+    registry (software installed on this computer by any route), store
+    download record, version in the file name. Before this, an app
+    installed from a manually downloaded exe had version "" and the
+    update check could never flag it — "has a new version but the
+    store shows no update".
+    """
+    names = _catalog_names()
+    entries = _windows_uninstall_entries()
+    downloads = _load_registry()
     out = {}
+
+    def describe(app_id, rec, installed):
+        path = (rec or {}).get("path", "")
+        version = str((rec or {}).get("version") or "").lstrip("v")
+        if not version:
+            version = _system_version(
+                app_id, names.get(app_id, [])
+                + [(rec or {}).get("name", "")], entries)
+        if not version:
+            version = str((downloads.get(app_id) or {})
+                          .get("version") or "").lstrip("v")
+        if not version and path:
+            version = version_from_name(path)
+        mtime = 0
+        try:
+            if path:
+                mtime = int(Path(path).stat().st_mtime)
+        except OSError:
+            pass
+        return {"path": path, "installed": bool(installed),
+                "version": version,
+                "install_dir": (rec or {}).get("install_dir", ""),
+                "mtime": mtime}
+
     for app_id in app_ids:
-        rec = find_installed(app_id)
+        rec = find_installed(app_id) or _scan_install_root(app_id)
         if rec:
-            out[app_id] = {"path": rec["path"], "installed": True,
-                           "version": rec.get("version", ""),
-                           "install_dir": rec.get("install_dir", "")}
+            out[app_id] = describe(app_id, rec, True)
         else:
-            out[app_id] = {"path": find_local_app(app_id),
-                           "installed": False}
+            path = find_local_app(app_id)
+            out[app_id] = describe(
+                app_id, {"path": path} if path else None, False)
     # online apps installed through the store are not in the pinned list
     for app_id, rec in installed_apps().items():
-        out.setdefault(app_id, {"path": rec["path"], "installed": True,
-                                "version": rec.get("version", ""),
-                                "install_dir": rec.get("install_dir", "")})
+        if app_id not in out:
+            out[app_id] = describe(app_id, rec, True)
     return out
 
 
@@ -673,6 +904,8 @@ def install_package(app_id, display_name, package_path, version="",
     package = Path(package_path)
     if not package.is_file():
         raise ValueError(f"package not found: {package_path}")
+    if not version:
+        version = version_from_name(package)
     display = _safe_display_name(display_name, _safe_key(app_id))
     if _is_installer_package(package):
         if not open_path(str(package)):
