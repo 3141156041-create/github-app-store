@@ -54,7 +54,7 @@ def build_argv(action, values, lang):
             argv.append(str(values["code_path"]).strip())
         return argv
     if action == "download":
-        return base + ["download", app, "--dest", str(Path.home() / "Downloads")]
+        return base + ["install", app]
     raise ValueError(f"未知操作：{action}")
 
 
@@ -1282,7 +1282,7 @@ class App:
         if not card or self.busy:
             return
         if not self.messagebox.askyesno(
-                TITLE, f"下载 {card['name']} 的最新版到 Downloads 文件夹？"):
+                TITLE, f"下载并安装 {card['name']} 的最新版到本地（桌面/开始菜单快捷方式）？"):
             return
         self.busy = True
         self._progress = -1
@@ -1295,11 +1295,16 @@ class App:
         import os
         import urllib.request
 
-        from .cli import detect_os, latest_assets, pick_asset, resolve_app
+        from .cli import (audit_app, detect_os, latest_assets, pick_asset,
+                          resolve_app)
         try:
             app = resolve_app(card["id"])
             if not app:
                 raise ValueError(f"无法识别软件：{card['id']}")
+            audit = audit_app(app)
+            if not audit["can_download"]:
+                raise ValueError(
+                    f"安全审核 {audit['score']}/100 高风险，已拦截安装")
             tag, assets = latest_assets(app)
             asset = pick_asset(assets, detect_os())
             if asset:
@@ -1330,8 +1335,17 @@ class App:
                         last = now
                         self.queue.put(("progress", card["name"],
                                         (done, total), False))
+            from . import updates
+            if name.endswith("-source.zip"):
+                raise ValueError("该软件暂无本机安装包，只有源码包，不能安装")
+            result = updates.install_package(
+                card["id"], card["name"], out,
+                version=(tag or "").lstrip("v"))
+            where = ("已打开系统安装程序，按提示完成安装"
+                     if result.get("installer_launched")
+                     else f"已安装到本地：{result['path']}")
             text = (f"{card['name']} {tag or ''}\n{url}\n"
-                    f"已保存：{out}（{done / 1048576:.1f} MB）\n")
+                    f"已下载：{out}（{done / 1048576:.1f} MB）\n{where}\n")
             self.queue.put(("download", card["name"], (0, text), False))
         except Exception as exc:
             self.queue.put(("download", card["name"],

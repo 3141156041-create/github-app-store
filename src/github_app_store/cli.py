@@ -301,6 +301,60 @@ def cmd_download(args):
             if not chunk: break
             f.write(chunk)
     print("saved:", out, out.stat().st_size, "bytes")
+    if getattr(args, "install", False):
+        from . import updates
+        if name.endswith("-source.zip"):
+            print("source zip cannot be installed as an app",
+                  file=sys.stderr); return 1
+        display = app_name(a, args.lang) if "tag" in a else a["id"].split("/")[-1]
+        try:
+            result = updates.install_package(a["id"], display, out,
+                                             version=(tag or "").lstrip("v"))
+        except Exception as e:
+            print(f"install failed: {e}", file=sys.stderr); return 1
+        if result.get("installer_launched"):
+            print("system installer opened — follow its prompts")
+        else:
+            print("installed:", result["path"])
+            for link in result.get("shortcuts") or []:
+                print("shortcut:", link)
+    return 0
+
+def cmd_install(args):
+    """Download + install to this computer (desktop / start-menu shortcuts)."""
+    args.install = True
+    args.dest = args.dest or str(Path.home() / "Downloads")
+    args.dry_run = False
+    return cmd_download(args)
+
+def cmd_uninstall(args):
+    a = resolve_app(args.app)
+    if not a: print("unknown app (use a pinned id or owner/repo):", args.app, file=sys.stderr); return 2
+    from . import updates
+    result = updates.uninstall_app(a["id"])
+    if not result.get("ok"):
+        print(result.get("error", "uninstall failed"), file=sys.stderr); return 1
+    print("uninstalled:", result.get("name", a["id"]))
+    return 0
+
+def cmd_installed(args):
+    from . import updates
+    rows = updates.installed_apps()
+    if not rows:
+        print("no apps installed through the store yet"); return 0
+    for app_id, rec in sorted(rows.items()):
+        print(f"- {rec.get('name', app_id)} ({app_id}) "
+              f"v{rec.get('version','')}  {rec.get('path','')}")
+    return 0
+
+def cmd_launch(args):
+    a = resolve_app(args.app)
+    if not a: print("unknown app (use a pinned id or owner/repo):", args.app, file=sys.stderr); return 2
+    from . import updates
+    result = updates.open_app(a["id"])
+    if not result.get("ok"):
+        print(result.get("error", "not installed"), file=sys.stderr); return 1
+    print("opened:", result.get("path", ""))
     return 0
 
 def index_html_path():
@@ -389,6 +443,17 @@ def main(argv=None):
     p.add_argument("--dest"); p.add_argument("--dry-run", action="store_true")
     p.add_argument("--force", action="store_true",
                    help="download even if the safety audit says risky")
+    p.add_argument("--install", action="store_true",
+                   help="install to this computer after downloading")
+    p = sub.add_parser("install", help="download + install locally with shortcuts")
+    p.add_argument("app"); p.add_argument("--os", choices=["windows", "macos", "linux"])
+    p.add_argument("--dest"); p.add_argument("--force", action="store_true",
+                   help="install even if the safety audit says risky")
+    p = sub.add_parser("uninstall", help="remove a store-installed app")
+    p.add_argument("app")
+    sub.add_parser("installed", help="list apps installed through the store")
+    p = sub.add_parser("launch", help="open an installed app")
+    p.add_argument("app")
     p = sub.add_parser("audit", help="safety audit score: pinned id or owner/repo")
     p.add_argument("app")
     p = sub.add_parser("serve"); p.add_argument("--port", type=int, default=8765)
@@ -401,6 +466,8 @@ def main(argv=None):
     args.lang = normalize_lang(args.lang)
     fn = {"list": cmd_list, "charts": cmd_charts, "search": cmd_search, "show": cmd_show,
           "code": cmd_code, "download": cmd_download, "audit": cmd_audit,
+          "install": cmd_install, "uninstall": cmd_uninstall,
+          "installed": cmd_installed, "launch": cmd_launch,
           "serve": cmd_serve, "open": cmd_open, "update": cmd_update,
           "updates": cmd_updates}.get(args.cmd)
     if not fn: ap.print_help(); return 0

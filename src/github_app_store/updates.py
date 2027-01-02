@@ -6,16 +6,22 @@
 和用户已下载版本对比（已下载版本由界面记录），有新版一键下载
 对应系统的安装包到「下载」文件夹。
 
-有新版时一键下载对应系统的安装包到「下载」文件夹并打开所在文件夹
-（不静默替换正在运行的程序，避免损坏）。离线/失败时只返回 error，
-绝不抛异常、绝不影响窗口打开。
+下载后自动安装到本地程序目录（Windows 为当前用户 Programs 目录，
+无需管理员权限），创建桌面/开始菜单等快捷方式，并登记版本以便在
+商店里打开、更新与卸载；只有真正的安装程序包（MSI/DMG/PKG/DEB/RPM
+或带 setup/installer 字样的 exe）才交给系统安装向导。离线/失败时
+只返回 error，绝不影响窗口打开。
 """
 import json
 import os
 import platform
 import re
+import shutil
 import subprocess
+import sys
+import tarfile
 import urllib.request
+import zipfile
 from pathlib import Path
 
 from . import __version__
@@ -300,8 +306,13 @@ def download_app_update(repo, dest_dir=None, progress=None):
 
 
 # ---------- downloaded apps: open / update ----------
+def _state_dir():
+    override = os.environ.get("GITHUB_APP_STORE_STATE_DIR")
+    return Path(override) if override else Path.home() / ".github-app-store"
+
+
 def _registry_path():
-    return Path.home() / ".github-app-store" / "downloads.json"
+    return _state_dir() / "downloads.json"
 
 
 def _load_registry():
@@ -344,18 +355,403 @@ def find_local_app(app_id):
 
 
 def local_apps(app_ids):
-    return {i: {"path": find_local_app(i)} for i in app_ids}
+    """Per-app local state: installed copy wins over a Downloads file."""
+    out = {}
+    for app_id in app_ids:
+        rec = find_installed(app_id)
+        if rec:
+            out[app_id] = {"path": rec["path"], "installed": True,
+                           "version": rec.get("version", ""),
+                           "install_dir": rec.get("install_dir", "")}
+        else:
+            out[app_id] = {"path": find_local_app(app_id),
+                           "installed": False}
+    # online apps installed through the store are not in the pinned list
+    for app_id, rec in installed_apps().items():
+        out.setdefault(app_id, {"path": rec["path"], "installed": True,
+                                "version": rec.get("version", ""),
+                                "install_dir": rec.get("install_dir", "")})
+    return out
 
 
 def open_app(app_id):
     """Launch a downloaded app directly. Only files in Downloads whose
     name starts with the app id (or the registered path) are launched."""
-    path = find_local_app(app_id)
+    rec = find_installed(app_id)
+    path = rec["path"] if rec else find_local_app(app_id)
     if not path:
         return {"ok": False, "error": "not downloaded"}
     p = Path(path)
-    if p.suffix.lower() in (".exe", ".msi", ".appimage", ".dmg", ".pkg") \
-            or os.access(p, os.X_OK):
+    if p.suffix.lower() in (".exe", ".msi", ".appimage", ".dmg", ".pkg",
+                            ".app") or os.access(p, os.X_OK):
         return {"ok": open_path(path), "path": path}
     # zip etc.: open the folder so the user can extract/run it
     return {"ok": open_path(str(p.parent)), "path": path, "folder": True}
+
+
+# ---------- install to this computer ----------
+# Downloaded portable packages used to just sit in Downloads and run from
+# there. The store now installs them properly for the current user (no
+# admin rights needed): files live in a per-app folder under the local
+# programs directory, desktop / start-menu shortcuts point at the
+# installed copy, and the store records version + location so the app can
+# be opened, updated in place and uninstalled from the store. Real
+# installer packages (MSI/DMG/PKG/DEB/RPM, setup*.exe) are handed to the
+# system installer instead of being copied.
+_INSTALLER_SUFFIXES = (".msi", ".dmg", ".pkg", ".deb", ".rpm")
+
+
+def install_root(system=None):
+    """Per-user programs folder the store installs apps into."""
+    override = os.environ.get("GITHUB_APP_STORE_INSTALL_ROOT")
+    if override:
+        return Path(override)
+    system = system or platform.system()
+    if system == "Windows":
+        base = os.environ.get("LOCALAPPDATA") or str(
+            Path.home() / "AppData" / "Local")
+        return Path(base) / "Programs" / "GitHubSoftwareStore"
+    if system == "Darwin":
+        return Path.home() / "Applications" / "GitHubSoftwareStore"
+    return Path.home() / ".local" / "share" / "github-software-store" / "apps"
+
+
+def _safe_key(app_id):
+    key = re.sub(r"[^A-Za-z0-9_.-]+", "-", str(app_id or "")).strip(".-")
+    return key or "app"
+
+
+def _safe_display_name(name, fallback):
+    cleaned = re.sub(r'[<>:"/\\|?*\x00-\x1f]', " ", str(name or ""))
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" .")
+    return cleaned[:80] or fallback
+
+
+def _installed_registry_path():
+    return _state_dir() / "installed.json"
+
+
+def _load_installed():
+    try:
+        data = json.loads(_installed_registry_path().read_text(
+            encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_installed(reg):
+    try:
+        _installed_registry_path().parent.mkdir(parents=True, exist_ok=True)
+        _installed_registry_path().write_text(
+            json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def find_installed(app_id):
+    """Installed record for an app, or None if not installed / gone."""
+    rec = _load_installed().get(str(app_id))
+    if rec and rec.get("path") and Path(rec["path"]).exists():
+        return rec
+    return None
+
+
+def installed_apps():
+    return {app_id: rec for app_id, rec in _load_installed().items()
+            if rec.get("path") and Path(rec["path"]).exists()}
+
+
+def _is_installer_package(path):
+    name = Path(path).name.lower()
+    if name.endswith(_INSTALLER_SUFFIXES):
+        return True
+    return name.endswith(".exe") and bool(
+        re.search(r"(^|[-_. ])(setup|installer|install)([-_. ]|$)", name))
+
+
+def _extract_archive(package, dest):
+    """Extract zip/tar into dest, refusing entries that escape dest."""
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    root = dest.resolve()
+
+    def safe_target(member_name):
+        target = (dest / member_name).resolve()
+        if target != root and root not in target.parents:
+            raise ValueError(f"unsafe archive entry: {member_name}")
+        return target
+
+    if zipfile.is_zipfile(package):
+        with zipfile.ZipFile(package) as zf:
+            for info in zf.infolist():
+                target = safe_target(info.filename)
+                if info.is_dir():
+                    target.mkdir(parents=True, exist_ok=True)
+                    continue
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with zf.open(info) as src, open(target, "wb") as out:
+                    shutil.copyfileobj(src, out)
+                mode = info.external_attr >> 16
+                if mode:
+                    try:
+                        os.chmod(target, mode)
+                    except OSError:
+                        pass
+        return True
+    if tarfile.is_tarfile(package):
+        with tarfile.open(package) as tf:
+            for member in tf.getmembers():
+                target = safe_target(member.name)
+                if member.isdir():
+                    target.mkdir(parents=True, exist_ok=True)
+                elif member.isfile():
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    src = tf.extractfile(member)
+                    if src is not None:
+                        with src, open(target, "wb") as out:
+                            shutil.copyfileobj(src, out)
+                    try:
+                        os.chmod(target, member.mode)
+                    except OSError:
+                        pass
+        return True
+    return False
+
+
+def _find_main_executable(folder, app_id, system):
+    """Best launchable file inside an extracted package."""
+    folder = Path(folder)
+    repo = str(app_id).split("/")[-1].lower()
+    cands = []
+    for path in folder.rglob("*"):
+        if path.is_dir() and path.suffix == ".app":
+            cands.append(path)
+            continue
+        if not path.is_file():
+            continue
+        name = path.name.lower()
+        if re.search(r"uninstall|unins|helper|crash|update|setup", name):
+            continue
+        if system == "Windows" and not name.endswith(".exe"):
+            continue
+        if system != "Windows" and name.endswith(
+                (".dll", ".so", ".dylib", ".txt", ".md", ".json")):
+            continue
+        if system != "Windows" and not (
+                name.endswith(".appimage") or os.access(path, os.X_OK)
+                or "." not in path.name):
+            continue
+        depth = len(path.relative_to(folder).parts)
+        score = (0 if repo and repo in name else 1, depth,
+                 -path.stat().st_size if path.is_file() else 0)
+        cands.append((score, path))
+    plain = [c[1] if isinstance(c, tuple) else c for c in cands]
+    if not plain:
+        return None
+    scored = sorted((c for c in cands if isinstance(c, tuple)),
+                    key=lambda c: c[0])
+    if scored:
+        return scored[0][1]
+    return plain[0]
+
+
+def _ps_quote(text):
+    return "'" + str(text).replace("'", "''") + "'"
+
+
+def _create_shortcuts(display_name, target, workdir, system):
+    """Desktop + start-menu shortcuts (Windows), .desktop entry (Linux).
+    Returns list of created shortcut paths; failures are non-fatal."""
+    created = []
+    if system == "Windows":
+        desktop = Path(os.environ.get("USERPROFILE") or Path.home()) / "Desktop"
+        start_menu = (Path(os.environ.get("APPDATA") or
+                           Path.home() / "AppData" / "Roaming")
+                      / "Microsoft" / "Windows" / "Start Menu" / "Programs")
+        for folder in (desktop, start_menu):
+            link = folder / f"{display_name}.lnk"
+            script = (
+                "$s=(New-Object -ComObject WScript.Shell)."
+                f"CreateShortcut({_ps_quote(link)});"
+                f"$s.TargetPath={_ps_quote(target)};"
+                f"$s.WorkingDirectory={_ps_quote(workdir)};"
+                f"$s.IconLocation={_ps_quote(str(target) + ',0')};"
+                "$s.Save()")
+            try:
+                folder.mkdir(parents=True, exist_ok=True)
+                subprocess.run(
+                    ["powershell", "-NoProfile", "-NonInteractive",
+                     "-Command", script],
+                    check=True, timeout=30,
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                if link.exists():
+                    created.append(str(link))
+            except Exception:
+                pass
+    elif system == "Linux":
+        folder = Path.home() / ".local" / "share" / "applications"
+        entry = folder / f"github-software-store-{_safe_key(display_name)}.desktop"
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            entry.write_text(
+                "[Desktop Entry]\nType=Application\n"
+                f"Name={display_name}\nExec=\"{target}\"\n"
+                f"Path={workdir}\nTerminal=false\nCategories=Utility;\n",
+                encoding="utf-8")
+            os.chmod(entry, 0o755)
+            created.append(str(entry))
+        except OSError:
+            pass
+    return created
+
+
+def _register_windows_uninstall(app_id, display_name, version, install_dir):
+    """Add an entry to Windows Settings > Apps (current user only)."""
+    try:
+        import winreg
+    except ImportError:
+        return False
+    if getattr(sys, "frozen", False):
+        uninstall = f'"{sys.executable}" uninstall "{app_id}"'
+    else:
+        uninstall = (f'"{sys.executable}" -m github_app_store '
+                     f'uninstall "{app_id}"')
+    try:
+        key_path = (r"Software\Microsoft\Windows\CurrentVersion"
+                    r"\Uninstall\GitHubSoftwareStore-" + _safe_key(app_id))
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, key_path) as key:
+            values = {
+                "DisplayName": display_name,
+                "DisplayVersion": str(version or ""),
+                "Publisher": "GitHub Software Store",
+                "InstallLocation": str(install_dir),
+                "UninstallString": uninstall,
+                "NoModify": 1, "NoRepair": 1,
+            }
+            for name, value in values.items():
+                kind = winreg.REG_DWORD if isinstance(value, int) \
+                    else winreg.REG_SZ
+                winreg.SetValueEx(key, name, 0, kind, value)
+        return True
+    except OSError:
+        return False
+
+
+def _remove_windows_uninstall(app_id):
+    try:
+        import winreg
+        winreg.DeleteKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion"
+            r"\Uninstall\GitHubSoftwareStore-" + _safe_key(app_id))
+        return True
+    except Exception:
+        return False
+
+
+def install_package(app_id, display_name, package_path, version="",
+                    system=None):
+    """Install a downloaded package on this computer.
+
+    Portable exe/binary/AppImage: copied into the per-app install folder.
+    Zip/tar: extracted there and the main program located. Installer
+    packages are opened with the system installer (``installer_launched``)
+    because only they know where they put files. Returns a result dict;
+    raises ValueError/OSError on failure so the UI can report honestly.
+    """
+    system = system or platform.system()
+    package = Path(package_path)
+    if not package.is_file():
+        raise ValueError(f"package not found: {package_path}")
+    display = _safe_display_name(display_name, _safe_key(app_id))
+    if _is_installer_package(package):
+        if not open_path(str(package)):
+            raise OSError(f"could not open installer: {package.name}")
+        return {"ok": True, "installed": False, "installer_launched": True,
+                "path": str(package), "name": display,
+                "version": str(version or "")}
+    root = install_root(system)
+    root.mkdir(parents=True, exist_ok=True)
+    target_dir = root / _safe_key(app_id)
+    staging = root / f".installing-{_safe_key(app_id)}"
+    shutil.rmtree(staging, ignore_errors=True)
+    staging.mkdir(parents=True)
+    try:
+        if _extract_archive(package, staging):
+            main = _find_main_executable(staging, app_id, system)
+            if main is None:
+                raise ValueError("no launchable program inside package")
+            rel_main = main.relative_to(staging)
+        else:
+            # single-file program (portable exe / binary / AppImage)
+            dest_name = package.name
+            shutil.copy2(package, staging / dest_name)
+            rel_main = Path(dest_name)
+        # swap staging into place (update replaces the old install)
+        backup = root / f".old-{_safe_key(app_id)}"
+        shutil.rmtree(backup, ignore_errors=True)
+        if target_dir.exists():
+            os.replace(target_dir, backup)
+        try:
+            os.replace(staging, target_dir)
+        except OSError:
+            if backup.exists() and not target_dir.exists():
+                os.replace(backup, target_dir)
+            raise
+        shutil.rmtree(backup, ignore_errors=True)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
+    installed_path = target_dir / rel_main
+    if system != "Windows" and installed_path.is_file():
+        try:
+            os.chmod(installed_path,
+                     installed_path.stat().st_mode | 0o755)
+        except OSError:
+            pass
+    shortcuts = _create_shortcuts(display, installed_path, target_dir,
+                                  system)
+    if system == "Windows":
+        _register_windows_uninstall(app_id, display, version, target_dir)
+    record = {"path": str(installed_path), "install_dir": str(target_dir),
+              "name": display, "version": str(version or ""),
+              "shortcuts": shortcuts, "package": str(package)}
+    reg = _load_installed()
+    reg[str(app_id)] = record
+    _save_installed(reg)
+    return {"ok": True, "installed": True, "installer_launched": False,
+            **record}
+
+
+def uninstall_app(app_id, system=None):
+    """Remove a store-installed app: files, shortcuts, registry entry.
+    Only folders the store itself created under install_root are removed."""
+    system = system or platform.system()
+    reg = _load_installed()
+    record = reg.get(str(app_id))
+    if not record:
+        return {"ok": False, "error": "not installed"}
+    root = install_root(system).resolve()
+    install_dir = Path(record.get("install_dir") or "").resolve()
+    if install_dir != root and root not in install_dir.parents:
+        return {"ok": False, "error": "install folder outside store root"}
+    shutil.rmtree(install_dir, ignore_errors=True)
+    for shortcut in record.get("shortcuts") or []:
+        try:
+            Path(shortcut).unlink()
+        except OSError:
+            pass
+    if system == "Windows":
+        _remove_windows_uninstall(app_id)
+    reg.pop(str(app_id), None)
+    _save_installed(reg)
+    return {"ok": True, "name": record.get("name", str(app_id))}
+
+
+def download_and_install(repo, app_id, display_name, progress=None):
+    """Download an app's newest package, then install it locally."""
+    done = download_app_update(repo, progress=progress)
+    register_download(app_id, done["path"], done.get("latest", ""))
+    result = install_package(app_id, display_name, done["path"],
+                             version=done.get("latest", ""))
+    return {**done, **result}

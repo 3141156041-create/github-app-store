@@ -118,31 +118,69 @@ def make_server(port=0):
                     info["id"] = app["id"]
                 return self._send_json({"apps": found})
             if self.path == "/api/download-app":
+                # download + install to this computer (not just Downloads)
                 app_id = str(payload.get("id") or "")
                 if app_id not in {a["id"] for a in CATALOG["apps"]}:
                     return self._send_json({"error": "unknown app"}, 400)
                 repo = f"{CATALOG['owner']}/{app_id}"
+                name = str(payload.get("name") or app_id)[:80]
                 _DL_PROGRESS[app_id] = 0
                 try:
-                    done = updates.download_app_update(
-                        repo,
+                    done = updates.download_and_install(
+                        repo, app_id, name,
                         progress=lambda pct: _DL_PROGRESS.__setitem__(
                             app_id, pct))
                 except Exception as exc:
                     return self._send_json({"error": str(exc)}, 500)
                 finally:
                     _DL_PROGRESS.pop(app_id, None)
-                updates.register_download(app_id, done["path"],
-                                          done.get("latest", ""))
+                return self._send_json({"ok": True, **done})
+            if self.path == "/api/install-repo":
+                # any online app: download + install locally the same way
+                repo = str(payload.get("repo") or "")
+                if not updates._REPO_RE.fullmatch(repo) or ".." in repo:
+                    return self._send_json({"error": "bad repo"}, 400)
+                name = str(payload.get("name") or repo.split("/")[-1])[:80]
+                _DL_PROGRESS[repo] = 0
+                try:
+                    done = updates.download_and_install(
+                        repo, repo, name,
+                        progress=lambda pct: _DL_PROGRESS.__setitem__(
+                            repo, pct))
+                except Exception as exc:
+                    return self._send_json({"error": str(exc)}, 500)
+                finally:
+                    _DL_PROGRESS.pop(repo, None)
+                return self._send_json({"ok": True, **done})
+            if self.path == "/api/install-downloaded":
+                # already in Downloads from before: install without
+                # downloading again
+                app_id = str(payload.get("id") or "")
+                if app_id not in {a["id"] for a in CATALOG["apps"]}:
+                    return self._send_json({"error": "unknown app"}, 400)
+                package = updates.find_local_app(app_id)
+                if not package:
+                    return self._send_json({"error": "not downloaded"}, 400)
+                name = str(payload.get("name") or app_id)[:80]
+                version = str(payload.get("version") or "")[:32]
+                try:
+                    done = updates.install_package(app_id, name, package,
+                                                   version=version)
+                except Exception as exc:
+                    return self._send_json({"error": str(exc)}, 500)
                 return self._send_json({"ok": True, **done})
             if self.path == "/api/local-apps":
                 ids = [a["id"] for a in CATALOG["apps"]]
                 return self._send_json({"apps": updates.local_apps(ids)})
-            if self.path == "/api/open-app":
+            if self.path in ("/api/open-app", "/api/uninstall-app"):
                 app_id = str(payload.get("id") or "")
-                if app_id not in {a["id"] for a in CATALOG["apps"]}:
+                known = app_id in {a["id"] for a in CATALOG["apps"]} or \
+                    bool(updates._REPO_RE.fullmatch(app_id))
+                if not known or ".." in app_id:
                     return self._send_json({"error": "unknown app"}, 400)
-                return self._send_json(updates.open_app(app_id))
+                if self.path == "/api/open-app":
+                    return self._send_json(updates.open_app(app_id))
+                return self._send_json(updates.uninstall_app(app_id))
             if self.path == "/api/download-progress":
                 app_id = str(payload.get("id") or "")
                 return self._send_json(
@@ -239,6 +277,8 @@ def self_test():
                   "checkAppUpdates", "/api/check-app-updates",
                   "/api/download-app", "pageUpdates",
                   "/api/open-app", "/api/local-apps", "openApp",
+                  "/api/install-repo", "/api/install-downloaded",
+                  "/api/uninstall-app", "installBtn", "uninstallApp",
                   "safetyScore", "safetyBadge", "safetyPanel", "auditGate"):
         assert token in html, token
     srv = make_server()

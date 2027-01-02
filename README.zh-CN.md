@@ -6,7 +6,8 @@
 
 ## 📥 下载直接使用
 
-- **免安装**：Releases 下载 `github-app-store-windows.exe` / `-macos` / `-linux` 双击即用；双击打开 简约式干净商店窗口；或用浏览器打开单文件 **`index.html`**（也可 GitHub Pages 部署 `docs/`）。
+- **商店内一键安装到本地**：桌面版商店点「安装」，软件会装到本机程序目录并创建桌面/开始菜单快捷方式，可在商店里打开、更新、卸载；MSI/DMG 等真安装包会打开系统安装程序。
+- **商店本身免安装**：Releases 下载 `github-app-store-windows.exe` / `-macos` / `-linux` 双击即用；双击打开 简约式干净商店窗口；或用浏览器打开单文件 **`index.html`**（也可 GitHub Pages 部署 `docs/`）。
 - **源码一键启动**（Python 3.10+）：双击 `start-windows.bat` / `start-mac.command`，或 `./start-linux.sh`，自动打开商店。
 - 打包说明见 [PACKAGING.md](PACKAGING.md)。
 

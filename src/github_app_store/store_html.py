@@ -52,6 +52,7 @@ a:hover{text-decoration:underline}
   font-weight:700;border-radius:999px;padding:1px 8px}
 .get.upd{background:var(--blue);color:#fff}
 .get.upd:hover{opacity:.88}
+.get.ghostbtn{background:transparent;color:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
 .st-upd{color:var(--link);font-weight:700}
 .updbar{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .banner{display:none;background:var(--pill);border-radius:12px;padding:12px 16px;
@@ -191,6 +192,15 @@ const LANG_NAMES = {"zh-CN":"简体中文","en":"English","ja":"日本語","ko":
 const EXTRA = {
   discover:{"zh-CN":"发现","en":"Discover","ja":"見つける","ko":"둘러보기","es":"Descubrir","fr":"Découvrir","de":"Entdecken","pt":"Descobrir","ru":"Обзор","ar":"اكتشف"},
   get:{"zh-CN":"获取","en":"GET","ja":"入手","ko":"받기","es":"OBTENER","fr":"OBTENIR","de":"LADEN","pt":"OBTER","ru":"СКАЧАТЬ","ar":"احصل"},
+  installBtn:{"zh-CN": "安装", "en": "INSTALL", "ja": "インストール", "ko": "설치", "es": "INSTALAR", "fr": "INSTALLER", "de": "INSTALLIEREN", "pt": "INSTALAR", "ru": "УСТАНОВИТЬ", "ar": "تثبيت"},
+  installedLabel:{"zh-CN": "已安装", "en": "Installed", "ja": "インストール済み", "ko": "설치됨", "es": "Instalado", "fr": "Installé", "de": "Installiert", "pt": "Instalado", "ru": "Установлено", "ar": "مثبّت"},
+  installing:{"zh-CN": "正在安装到本地…", "en": "Installing on this computer…", "ja": "このパソコンにインストール中…", "ko": "이 컴퓨터에 설치 중…", "es": "Instalando en este equipo…", "fr": "Installation sur cet ordinateur…", "de": "Wird auf diesem Computer installiert…", "pt": "Instalando neste computador…", "ru": "Установка на этот компьютер…", "ar": "جارٍ التثبيت على هذا الكمبيوتر…"},
+  installedTo:{"zh-CN": "已安装到本地，可从桌面或开始菜单打开", "en": "Installed — open it from the desktop or Start menu", "ja": "インストール完了。デスクトップやスタートメニューから開けます", "ko": "설치 완료. 바탕화면이나 시작 메뉴에서 여세요", "es": "Instalado: ábrelo desde el escritorio o el menú Inicio", "fr": "Installé : ouvrez-le depuis le bureau ou le menu Démarrer", "de": "Installiert — über Desktop oder Startmenü öffnen", "pt": "Instalado: abra pela área de trabalho ou menu Iniciar", "ru": "Установлено — открывайте с рабочего стола или из меню «Пуск»", "ar": "تم التثبيت — افتحه من سطح المكتب أو قائمة ابدأ"},
+  uninstallBtn:{"zh-CN": "卸载", "en": "UNINSTALL", "ja": "アンインストール", "ko": "제거", "es": "DESINSTALAR", "fr": "DÉSINSTALLER", "de": "DEINSTALLIEREN", "pt": "DESINSTALAR", "ru": "УДАЛИТЬ", "ar": "إلغاء التثبيت"},
+  uninstallConfirm:{"zh-CN": "卸载这个软件？本地安装文件和快捷方式会被删除。", "en": "Uninstall this app? Its local files and shortcuts will be removed.", "ja": "このアプリをアンインストールしますか？ローカルファイルとショートカットが削除されます。", "ko": "이 앱을 제거할까요? 로컬 파일과 바로가기가 삭제됩니다.", "es": "¿Desinstalar esta app? Se borrarán sus archivos locales y accesos directos.", "fr": "Désinstaller cette appli ? Ses fichiers locaux et raccourcis seront supprimés.", "de": "Diese App deinstallieren? Lokale Dateien und Verknüpfungen werden entfernt.", "pt": "Desinstalar este app? Arquivos locais e atalhos serão removidos.", "ru": "Удалить это приложение? Локальные файлы и ярлыки будут удалены.", "ar": "إلغاء تثبيت هذا التطبيق؟ ستُحذف ملفاته المحلية واختصاراته."},
+  uninstalled:{"zh-CN": "已卸载", "en": "Uninstalled", "ja": "アンインストールしました", "ko": "제거했습니다", "es": "Desinstalado", "fr": "Désinstallé", "de": "Deinstalliert", "pt": "Desinstalado", "ru": "Удалено", "ar": "تم إلغاء التثبيت"},
+  installerLaunched:{"zh-CN": "已打开系统安装程序，按提示完成安装", "en": "System installer opened — follow its prompts to finish", "ja": "システムのインストーラーを開きました。案内に従ってください", "ko": "시스템 설치 프로그램을 열었습니다. 안내를 따라 완료하세요", "es": "Instalador del sistema abierto: sigue sus pasos", "fr": "Programme d'installation ouvert : suivez ses étapes", "de": "System-Installer geöffnet — den Anweisungen folgen", "pt": "Instalador do sistema aberto: siga as instruções", "ru": "Открыт системный установщик — следуйте его подсказкам", "ar": "تم فتح مثبّت النظام — اتبع خطواته للإنهاء"},
+  installInApp:{"zh-CN": "网页版只能下载；用商店桌面版可一键安装到本地", "en": "Web version downloads only; the desktop store installs locally in one click", "ja": "ウェブ版はダウンロードのみ。デスクトップ版ならワンクリックでインストール", "ko": "웹 버전은 다운로드만 됩니다. 데스크톱 스토어에서 원클릭 설치하세요", "es": "La web solo descarga; la tienda de escritorio instala en un clic", "fr": "Le web télécharge seulement ; la boutique bureau installe en un clic", "de": "Web lädt nur herunter; der Desktop-Store installiert per Klick", "pt": "A web só baixa; a loja desktop instala em um clique", "ru": "Веб-версия только скачивает; настольный магазин устанавливает в один клик", "ar": "الويب للتنزيل فقط؛ متجر سطح المكتب يثبّت بنقرة واحدة"},
   ours:{"zh-CN":"我们的软件","en":"Our apps","ja":"自作アプリ","ko":"우리 앱","es":"Nuestras apps","fr":"Nos applis","de":"Unsere Apps","pt":"Nossos apps","ru":"Наши приложения","ar":"تطبيقاتنا"},
   checkStoreUpdate:{"zh-CN":"检查商店自身更新","en":"Check for store updates","ja":"ストア自体の更新を確認","ko":"스토어 자체 업데이트 확인","es":"Buscar actualizaciones de la tienda","fr":"Mises à jour de la boutique","de":"Store-Updates prüfen","pt":"Verificar atualizações da loja","ru":"Проверить обновления магазина","ar":"التحقق من تحديثات المتجر"},
   storeNewVersion:{"zh-CN":"商店自身有新版（不是商店里的软件）","en":"A new version of the store itself is available (not an app in the store)","ja":"ストア自体の新バージョンがあります（ストア内のアプリではありません）","ko":"스토어 자체의 새 버전이 있습니다(스토어 안 앱이 아님)","es":"Hay una nueva versión de la tienda misma (no de una app)","fr":"Nouvelle version de la boutique elle-même (pas d'une appli)","de":"Neue Version des Stores selbst verfügbar (keine App im Store)","pt":"Nova versão da própria loja disponível (não de um app)","ru":"Доступна новая версия самого магазина (не приложения в нём)","ar":"يتوفر إصدار جديد من المتجر نفسه (ليس تطبيقًا فيه)"},
@@ -208,7 +218,7 @@ const EXTRA = {
   notDownloaded:{"zh-CN":"未下载","en":"Not downloaded","ja":"未ダウンロード","ko":"미다운로드","es":"Sin descargar","fr":"Non téléchargé","de":"Nicht geladen","pt":"Não baixado","ru":"Не скачано","ar":"غير منزّل"},
   downloadedVer:{"zh-CN":"已下载","en":"Downloaded","ja":"ダウンロード済み","ko":"다운로드됨","es":"Descargado","fr":"Téléchargé","de":"Geladen","pt":"Baixado","ru":"Скачано","ar":"تم تنزيله"},
   latestVer:{"zh-CN":"最新","en":"Latest","ja":"最新","ko":"최신","es":"Última","fr":"Dernière","de":"Neueste","pt":"Última","ru":"Последняя","ar":"الأحدث"},
-  updatesNote:{"zh-CN":"自动对比你已下载的版本和每个软件的最新版，有新版点「更新」下载新版安装包，运行它即可替换旧版。","en":"Compares the version you downloaded with each app's latest release. Tap Update to download the new package, then run it to replace the old one.","ja":"ダウンロード済みと最新版を比較します。「更新」で新版を入手し、実行して置き換えてください。","ko":"다운로드한 버전과 최신 버전을 비교합니다. 업데이트를 눌러 새 패키지를 받아 실행하세요.","es":"Compara tu versión descargada con la última de cada app. Pulsa Actualizar y ejecuta el paquete nuevo.","fr":"Compare votre version téléchargée à la dernière de chaque appli. Cliquez Mettre à jour puis lancez le nouveau paquet.","de":"Vergleicht deine geladene Version mit der neuesten jeder App. Update lädt das neue Paket; ausführen ersetzt die alte.","pt":"Compara sua versão baixada com a última de cada app. Toque Atualizar e execute o pacote novo.","ru":"Сравнивает скачанную версию с последней у каждого приложения. Обновить скачает новый пакет — запустите его.","ar":"يقارن إصدارك المنزّل بأحدث إصدار لكل تطبيق. اضغط تحديث ثم شغّل الحزمة الجديدة."},
+  updatesNote:{"zh-CN":"自动对比你已安装的版本和每个软件的最新版，有新版点「更新」，新版会自动安装并替换本地旧版，快捷方式不变。","en":"Compares the version you downloaded with each app's latest release. Tap Update to download the new package, then run it to replace the old one.","ja":"ダウンロード済みと最新版を比較します。「更新」で新版を入手し、実行して置き換えてください。","ko":"다운로드한 버전과 최신 버전을 비교합니다. 업데이트를 눌러 새 패키지를 받아 실행하세요.","es":"Compara tu versión descargada con la última de cada app. Pulsa Actualizar y ejecuta el paquete nuevo.","fr":"Compare votre version téléchargée à la dernière de chaque appli. Cliquez Mettre à jour puis lancez le nouveau paquet.","de":"Vergleicht deine geladene Version mit der neuesten jeder App. Update lädt das neue Paket; ausführen ersetzt die alte.","pt":"Compara sua versão baixada com a última de cada app. Toque Atualizar e execute o pacote novo.","ru":"Сравнивает скачанную версию с последней у каждого приложения. Обновить скачает новый пакет — запустите его.","ar":"يقارن إصدارك المنزّل بأحدث إصدار لكل تطبيق. اضغط تحديث ثم شغّل الحزمة الجديدة."},
   noUpdates:{"zh-CN":"全部已是最新版","en":"Everything is up to date","ja":"すべて最新です","ko":"모두 최신입니다","es":"Todo está actualizado","fr":"Tout est à jour","de":"Alles aktuell","pt":"Tudo atualizado","ru":"Всё обновлено","ar":"الكل محدّث"},
   updatesFound:{"zh-CN":"个软件有新版","en":"app(s) have updates","ja":"件の更新があります","ko":"개 업데이트 있음","es":"app(s) con actualización","fr":"appli(s) à mettre à jour","de":"App(s) mit Update","pt":"app(s) com atualização","ru":"приложений с обновлением","ar":"تطبيق لديه تحديث"},
   checkFailed:{"zh-CN":"检查失败（可能离线）","en":"Check failed (offline?)","ja":"確認失敗（オフライン？）","ko":"확인 실패(오프라인?)","es":"Falló la comprobación (¿sin conexión?)","fr":"Échec (hors ligne ?)","de":"Prüfung fehlgeschlagen (offline?)","pt":"Falha (offline?)","ru":"Проверка не удалась (нет сети?)","ar":"فشل التحقق (غير متصل؟)"},
@@ -561,12 +571,38 @@ function iconHTML(a, big){
   return `<div class="icon ${big?"dicon":""}" style="background:${esc(color)}">${esc(glyph)}</div>`;
 }
 let localApps = {};
+let detailReopen = null;
 function isDownloaded(id){ return !!(localApps[id] && localApps[id].path) || !!downloadedMap()[id]; }
+function isInstalled(id){ return !!(localApps[id] && localApps[id].installed); }
+function installLabel(){ return DESKTOP ? extra("installBtn") : extra("get"); }
 function appButtons(id, st){
-  const open = isDownloaded(id) ? `<button class="get" data-openapp="${esc(id)}">${esc(extra("openBtn"))}</button>` : "";
-  const main = st.has ? `<button class="get upd" data-get="${esc(id)}">${esc(extra("updateBtn"))}</button>`
-    : isDownloaded(id) ? "" : `<button class="get" data-get="${esc(id)}">${esc(extra("get"))}</button>`;
-  return `<span class="btns">${open}${main}</span>`;
+  if (isInstalled(id)){
+    const main = st.has ? `<button class="get upd" data-get="${esc(id)}" data-mode="update">${esc(extra("updateBtn"))}</button>`
+      : `<button class="get ghostbtn" data-uninstall="${esc(id)}">${esc(extra("uninstallBtn"))}</button>`;
+    return `<span class="btns"><button class="get" data-openapp="${esc(id)}">${esc(extra("openBtn"))}</button>${main}</span>`;
+  }
+  if (DESKTOP && isDownloaded(id))
+    return `<span class="btns"><button class="get" data-get="${esc(id)}" data-mode="install-downloaded">${esc(extra("installBtn"))}</button><button class="get ghostbtn" data-openapp="${esc(id)}">${esc(extra("openBtn"))}</button></span>`;
+  return `<span class="btns"><button class="get" data-get="${esc(id)}">${esc(installLabel())}</button></span>`;
+}
+function repoButtons(full){
+  if (DESKTOP && isInstalled(full))
+    return `<span class="btns"><button class="get" data-openapp="${esc(full)}">${esc(extra("openBtn"))}</button><button class="get ghostbtn" data-uninstall="${esc(full)}">${esc(extra("uninstallBtn"))}</button></span>`;
+  return `<button class="get" data-getrepo="${esc(full)}">${esc(installLabel())}</button>`;
+}
+async function uninstallApp(id, btn){
+  if (!confirm(extra("uninstallConfirm"))) return;
+  btn.disabled = true;
+  try {
+    const r = await fetch("/api/uninstall-app", {method:"POST",
+      headers:{"Content-Type":"application/json"}, body: JSON.stringify({id})});
+    const d = await r.json().catch(()=>({}));
+    if (!d.ok) throw new Error(d.error || r.status);
+    localApps[id] = {path:"", installed:false};
+    toast(extra("uninstalled"));
+    await loadLocalApps();
+    if (detailOpen && detailReopen) detailReopen(); else render();
+  } catch(e){ toast(String(e.message || e)); btn.disabled = false; }
 }
 async function openApp(id, btn){
   if (!DESKTOP){ toast(extra("downloadedTo")); return; }
@@ -594,7 +630,7 @@ function pinnedRow(a){
     ${iconHTML(a)}
     <div class="rmid"><div class="rname">${esc(appName(a))}</div>
       <div class="rtag">${esc(tagline(a))}</div>
-      <div class="rmeta">${safetyBadge(pinnedSafety(a.id))} ${esc(u[a.cat]||"")} · ${esc(u.pinnedBadge)}${st.latest?` · v${esc(st.latest)}`:""}${st.has?` · <span class="st-upd">${esc(extra("hasUpdate"))}</span>`:""}</div></div>
+      <div class="rmeta">${safetyBadge(pinnedSafety(a.id))} ${esc(u[a.cat]||"")} · ${esc(u.pinnedBadge)}${isInstalled(a.id)?` · ${esc(extra("installedLabel"))}`:""}${st.latest?` · v${esc(st.latest)}`:""}${st.has?` · <span class="st-upd">${esc(extra("hasUpdate"))}</span>`:""}</div></div>
     ${appButtons(a.id, st)}</div>`;
 }
 function repoRow(r, rank){
@@ -608,16 +644,17 @@ function repoRow(r, rank){
     <div class="rmid"><div class="rname" data-tr-name="${esc(r.full_name)}" title="${esc(r.full_name)}">${esc(nameFor(r.full_name))}</div>
       <div class="rtag" data-tr-desc="${esc(r.full_name)}">${esc(descFor(r.full_name) || u.noDesc)}</div>
       <div class="rmeta">${safetyBadge(safetyScore(r, null, false, true))} ${esc(meta)}</div></div>
-    <button class="get" data-getrepo="${esc(r.full_name)}">${esc(extra("get"))}</button></div>`;
+    ${repoButtons(r.full_name)}</div>`;
 }
 function bindRows(scope){
   scope.querySelectorAll("[data-open]").forEach(el => el.onclick = e => {
-    if (e.target.closest("[data-get],[data-openapp]")) return; openPinned(el.dataset.open); });
+    if (e.target.closest("[data-get],[data-openapp],[data-uninstall]")) return; openPinned(el.dataset.open); });
   scope.querySelectorAll("[data-repo]").forEach(el => el.onclick = e => {
-    if (e.target.closest("[data-getrepo]")) return; openRepo(el.dataset.repo); });
+    if (e.target.closest("[data-getrepo],[data-openapp],[data-uninstall]")) return; openRepo(el.dataset.repo); });
   scope.querySelectorAll("[data-get]").forEach(b => b.onclick = () => download(b.dataset.get, b));
   scope.querySelectorAll("[data-openapp]").forEach(b => b.onclick = () => openApp(b.dataset.openapp, b));
   scope.querySelectorAll("[data-getrepo]").forEach(b => b.onclick = () => download(b.dataset.getrepo, b));
+  scope.querySelectorAll("[data-uninstall]").forEach(b => b.onclick = () => uninstallApp(b.dataset.uninstall, b));
 }
 const footer = () => `<footer>${esc(ui().footer)}</footer>`;
 
@@ -794,12 +831,13 @@ async function loadCode(full, path){
   } catch(e){ box.innerHTML = apiError(e); }
 }
 function openPinned(id){
+  detailReopen = () => openPinned(id);
   const a = CATALOG.apps.find(x => x.id === id); if (!a) return;
   const u = ui(), full = CATALOG.owner + "/" + a.id;
   detailShell(
     `<div class="dhead">${iconHTML(a, true)}<div><h1>${esc(appName(a))}</h1>
       <p class="lede">${esc(tagline(a))}</p>
-      <div class="dactions"><button class="get big" data-get="${esc(a.id)}">${esc(extra("get"))}</button>
+      <div class="dactions">${appButtons(a.id, appStatus(a.id))}
       <a class="ghost" href="${esc(a.repo)}" target="_blank" rel="noopener">${esc(u.repo)}</a>
       <a class="ghost" href="${esc(a.releases)}" target="_blank" rel="noopener">${esc(u.releases)}</a></div>
     </div></div>`,
@@ -812,6 +850,7 @@ function openPinned(id){
   loadCode(full, "");
 }
 async function openRepo(full){
+  detailReopen = () => openRepo(full);
   const u = ui();
   detailShell(`<p class="note">${esc(u.loading)}</p>`, "");
   try {
@@ -827,7 +866,7 @@ async function openRepo(full){
        <p class="lede" data-tr-desc="${esc(full)}">${esc(descFor(full) || u.noDesc)}</p>
        ${((ONLINE_NAME[full] && !alreadyIn(ONLINE_NAME[full])) ||
           (r.description && !alreadyIn(r.description))) ? `<p class="trnote">${esc(extra("autoTranslated"))} · <button id="trToggle">${esc(extra("showOriginal"))}</button></p>` : ""}
-       <div class="dactions"><button class="get big" data-getrepo="${esc(full)}">${esc(extra("get"))}</button>
+       <div class="dactions">${repoButtons(full)}
        <a class="ghost" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(u.repo)}</a>
        <a class="ghost" href="${esc(r.html_url)}/releases" target="_blank" rel="noopener">${esc(u.releases)}</a></div>
        </div></div>`,
@@ -885,49 +924,66 @@ async function download(id, btn){
   if (!(await auditGate(full, pinned ? id : null))){
     btn.disabled = false; btn.textContent = old; return;
   }
-  toast(u.checking);
   try {
-    // cached installer link from the update check: skip the API round-trip
-    const cached = pinned && appLatest[id];
-    if (!DESKTOP && cached && cached.asset && cached.asset.url
-        && Date.now() - (cached.t || 0) < 6e5){
-      recordDownload(id, cached.latest);
-      location.href = cached.asset.url; toast(cached.asset.name);
-      if (view.kind === "updates") render(); else renderSide();
-      btn.disabled = false; btn.textContent = old;
-      return;
-    }
-    if (DESKTOP && pinned){
+    if (DESKTOP){
+      // desktop store: download, then install to this computer with
+      // shortcuts — the package no longer just sits in Downloads
+      const mode = btn.dataset.mode || "";
+      const displayName = pinned ? appName(pinned) : nameFor(full);
+      toast(mode === "install-downloaded" ? extra("installing") : u.checking);
+      const progressId = pinned ? id : full;
       const poll = setInterval(async () => {
         try {
           const pr = await fetch("/api/download-progress", {method:"POST",
             headers:{"Content-Type":"application/json"},
-            body: JSON.stringify({id})});
+            body: JSON.stringify({id: progressId})});
           const pd = await pr.json();
           if (pd.pct != null) btn.textContent = pd.pct + "%";
         } catch(e){}
       }, 400);
       let r, d;
       try {
-        r = await fetch("/api/download-app", {method:"POST",
+        const endpoint = mode === "install-downloaded"
+          ? "/api/install-downloaded"
+          : pinned ? "/api/download-app" : "/api/install-repo";
+        const payload = pinned
+          ? {id, name: displayName,
+             version: downloadedMap()[id] || ""}
+          : {repo: full, name: displayName};
+        r = await fetch(endpoint, {method:"POST",
           headers:{"Content-Type":"application/json"},
-          body: JSON.stringify({id})});
+          body: JSON.stringify(payload)});
         d = await r.json().catch(()=>({}));
       } finally { clearInterval(poll); }
       if (!r.ok) throw new Error(d.error || r.status);
-      recordDownload(id, d.latest); localApps[id] = {path: d.path};
-      toast(extra("downloadedTo"));
+      if (pinned) recordDownload(id, d.latest || d.version);
+      localApps[pinned ? id : full] = {path: d.path,
+        installed: !!d.installed, version: d.version || d.latest || ""};
+      toast(d.installer_launched ? extra("installerLaunched")
+                                 : extra("installedTo"));
+      await loadLocalApps();
+      if (detailOpen && detailReopen) detailReopen();
+      else if (view.kind === "updates") render(); else render();
+      return;
+    }
+    // web version can only download; local install needs the desktop store
+    const cached = pinned && appLatest[id];
+    if (cached && cached.asset && cached.asset.url
+        && Date.now() - (cached.t || 0) < 6e5){
+      recordDownload(id, cached.latest);
+      location.href = cached.asset.url; toast(extra("installInApp"));
       if (view.kind === "updates") render(); else renderSide();
       return;
     }
+    toast(u.checking);
     const rel = await gh(`${API}/repos/${full}/releases/latest`);
     const asset = pickAsset(rel.assets, detectOS());
     if (asset){ if (pinned) recordDownload(id, rel.tag_name);
-      location.href = asset.browser_download_url; toast(asset.name);
+      location.href = asset.browser_download_url; toast(extra("installInApp"));
       if (view.kind === "updates") render(); else renderSide(); }
     else { window.open(`https://github.com/${full}/releases`, "_blank"); toast(u.noAsset); }
   } catch(e){
-    if (DESKTOP && pinned){ toast(String(e.message || e)); return; }
+    if (DESKTOP){ toast(String(e.message || e)); return; }
     location.href = pinned ? pinned.zip : `${API}/repos/${full}/zipball`;
     toast(u.noRelease);
   } finally { btn.disabled = false; btn.textContent = old; }
@@ -948,7 +1004,7 @@ function recordDownload(id, version){
 function appStatus(id){
   const info = appLatest[id] || {};
   const current = id === "github-app-store" ? VERSION
-    : (downloadedMap()[id] || "");
+    : ((localApps[id] && localApps[id].version) || downloadedMap()[id] || "");
   const latest = info.latest || "";
   return {current, latest, error: info.error || "",
     has: !!(current && latest && verNewer(latest, current))};
