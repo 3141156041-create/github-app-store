@@ -17,7 +17,9 @@ class WebuiTest(unittest.TestCase):
         html = webui.render_html()
         for token in ("发现", "我们的软件", "获取", "agent-guard",
                       "hackintosh-helper", "search/repositories",
-                      "data-chart", "pickAsset", "prefers-color-scheme"):
+                      "data-chart", "pickAsset", "prefers-color-scheme",
+                      'http-equiv="Cache-Control"',
+                      "no-cache, no-store, must-revalidate"):
             self.assertIn(token, html)
         # reference dark storefront: hero gradient ok, still no glass/glow
         for token in ("探索", "创作", "工作", "游戏", "开发", "类别",
