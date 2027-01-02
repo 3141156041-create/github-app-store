@@ -108,7 +108,13 @@ def make_server(port=0):
                     path = updates.download_update(info["asset"])
                 except Exception as exc:
                     return self._send_json({"error": str(exc)}, 500)
-                updates.open_path(os.path.dirname(path))
+                # Windows self-update downloads the setup installer:
+                # launch it so updating means installing, not running a
+                # portable exe from Downloads.
+                if updates._is_installer_package(path):
+                    updates.open_path(path)
+                else:
+                    updates.open_path(os.path.dirname(path))
                 return self._send_json({"ok": True, "path": path,
                                         "latest": info["latest"]})
             if self.path == "/api/check-app-updates":

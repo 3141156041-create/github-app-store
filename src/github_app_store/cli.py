@@ -409,8 +409,14 @@ def cmd_update(args):
     if not info["asset"]:
         print(info["url"], file=sys.stderr); return 1
     path = updates.download_update(info["asset"])
-    print(("已下载到 %s，运行它即可替换当前商店。" if zh else
-           "Downloaded to %s — run it to replace this store.") % path)
+    if updates._is_installer_package(path):
+        updates.open_path(path)
+        print(("已下载安装包 %s 并打开，按提示安装即可更新商店。" if zh else
+               "Downloaded installer %s and opened it — follow the setup "
+               "wizard to update the store.") % path)
+    else:
+        print(("已下载到 %s，运行它即可替换当前商店。" if zh else
+               "Downloaded to %s — run it to replace this store.") % path)
     return 0
 
 def cmd_updates(args):

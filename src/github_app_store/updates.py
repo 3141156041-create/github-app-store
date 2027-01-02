@@ -91,7 +91,8 @@ def _candidate_asset(repo, tag, system=None):
     system = system or platform.system()
     name = repo.split("/")[-1]
     if system == "Windows":
-        candidates = [f"{name}-windows.exe", f"{name}-windows.zip"]
+        candidates = [f"{name}-windows-setup.exe",
+                      f"{name}-windows.exe", f"{name}-windows.zip"]
     elif system == "Darwin":
         candidates = [f"{name}-macos.zip", f"{name}-macos.dmg"]
     else:
@@ -122,15 +123,18 @@ def is_newer(latest, current=__version__):
 def pick_asset(assets, system=None):
     """Choose the download for this OS from release assets.
 
-    Asset names look like ``github-app-store-windows.exe`` /
+    Asset names look like ``github-app-store-windows-setup.exe`` /
     ``github-app-store-macos.zip`` / ``github-app-store-linux``; never hand
-    another system's package to the user.
+    another system's package to the user. On Windows a real installer
+    (setup/installer) always beats a portable exe.
     """
     system = system or platform.system()
     names = [(a.get("name", ""), a.get("browser_download_url", ""))
              for a in assets or []]
     if system == "Windows":
-        prefs = [lambda n: "windows" in n and n.endswith(".exe"),
+        prefs = [lambda n: "windows" in n and n.endswith(".exe")
+                 and ("setup" in n or "installer" in n),
+                 lambda n: "windows" in n and n.endswith(".exe"),
                  lambda n: n.endswith(".exe")]
         bad = ("macos", "linux")
     elif system == "Darwin":
@@ -297,6 +301,8 @@ def _asset_score(name, system):
             score += 4
         if n.endswith((".exe", ".msi")):
             score += 5
+        if re.search(r"(^|[-_. ])(setup|installer|install)([-_. ]|$)", n):
+            score += 3
     elif system == "Darwin":
         if re.search(r"windows|win32|win64|linux|android", n):
             return -1

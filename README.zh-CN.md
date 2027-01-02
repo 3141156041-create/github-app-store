@@ -1,6 +1,6 @@
 # GitHub 软件商店
 
-> 🖥️ **图形窗口版**：下载 Releases 的 `github-app-store-windows.exe` 后**双击即打开窗口**，填好点按钮就能用，无需命令行；带参数运行仍是原命令行。源码双击 `start-windows.bat` / `start-mac.command` 也打开窗口。
+> 🖥️ **Windows 安装版**：下载 Releases 的 `github-app-store-windows-setup.exe`，双击按向导安装；安装后从桌面或开始菜单打开「GitHub 软件商店」，可在 Windows「设置 → 应用」中卸载。源码双击 `start-windows.bat` / `start-mac.command` 也打开窗口。
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
@@ -11,7 +11,7 @@
 - **按系统分类**：全部 / 安卓软件 / 苹果软件（iPhone·iPad·Mac）/ 电脑软件（Windows·Mac·Linux），发现页、榜单、搜索都可切换；每个应用带系统标签。
 - **点星**：每个应用行和详情页都有「☆ 点星」（在线应用带星数），登录 GitHub 后一点即星、再点取消，已点星的显示 ★。
 - **所有应用都能评论**：详情页可打分写评论（登录 GitHub 后发表），评论不管什么国家的语言，都会自动翻译成你选择的语言，可切换查看原文。评论公开保存在商店仓库的 Issues 里。
-- **商店本身免安装**：Releases 下载 `github-app-store-windows.exe` / `-macos` / `-linux` 双击即用；双击打开 简约式干净商店窗口；或用浏览器打开单文件 **`index.html`**（也可 GitHub Pages 部署 `docs/`）。
+- **商店本身 Windows 安装版**：Releases 下载 `github-app-store-windows-setup.exe` 安装到本机（当前用户目录、无需管理员权限，创建桌面/开始菜单快捷方式，可正常卸载），以后从快捷方式打开，不用每次运行安装包；macOS/Linux 下载 `-macos` / `-linux`；或用浏览器打开单文件 **`index.html`**（也可 GitHub Pages 部署 `docs/`）。
 - **源码一键启动**（Python 3.10+）：双击 `start-windows.bat` / `start-mac.command`，或 `./start-linux.sh`，自动打开商店。
 - 打包说明见 [PACKAGING.md](PACKAGING.md)。
 

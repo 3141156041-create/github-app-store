@@ -1,6 +1,6 @@
 # GitHub Software Store
 
-> 🖥️ **图形窗口版**：下载 Releases 的 `github-app-store-windows.exe` 后**双击即打开窗口**，填好点按钮就能用，无需命令行；带参数运行仍是原命令行。源码双击 `start-windows.bat` / `start-mac.command` 也打开窗口。
+> 🖥️ **Windows installer**: download `github-app-store-windows-setup.exe` from Releases and run the setup wizard. Afterwards open **GitHub Software Store** from the desktop or Start menu; uninstall from Windows Settings. Source checkouts can still double-click `start-windows.bat` / `start-mac.command`.
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
@@ -8,7 +8,7 @@
 
 - **Sign in with your own GitHub account**: sidebar → "Sign in with GitHub", create a token on github.com (scopes pre-selected) and paste it back — never a password. Rate limits jump (core API 60/hour → 5000/hour); see My starred / My repositories and star apps from detail pages. The token is stored only on this computer and deleted on sign-out.
 
-- **No-install**: download `github-app-store-windows.exe` / `-macos` / `-linux` from **Releases**, or just open the single-file **`index.html`** in a browser (also deployable via GitHub Pages from `docs/`).
+- **Windows installer**: download `github-app-store-windows-setup.exe` from **Releases** and install it (per-user, no administrator rights, desktop/Start-menu shortcuts, normal uninstall). macOS/Linux use `-macos` / `-linux`, or open the single-file **`index.html`** in a browser (also deployable via GitHub Pages from `docs/`).
 - **Source one-click** (Python 3.10+): `start-windows.bat` / `start-mac.command` / `./start-linux.sh` — opens the store.
 - Packaging notes: [PACKAGING.md](PACKAGING.md)
 

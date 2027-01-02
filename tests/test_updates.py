@@ -130,3 +130,37 @@ class UpdateUiTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WindowsInstallerTest(unittest.TestCase):
+    def test_setup_asset_beats_portable_exe(self):
+        assets = [
+            {"name": "github-app-store-windows.exe",
+             "browser_download_url": "portable"},
+            {"name": "github-app-store-windows-setup.exe",
+             "browser_download_url": "setup"},
+            {"name": "github-app-store-windows-setup.exe.sha256",
+             "browser_download_url": "sha"},
+        ]
+        self.assertEqual(
+            updates.pick_asset(assets, "Windows")["url"], "setup")
+        self.assertEqual(
+            updates.pick_app_asset(assets, "Windows")["url"], "setup")
+
+    def test_installer_script_and_workflow(self):
+        root = Path(__file__).resolve().parents[1]
+        script = (root / "installer" / "github-app-store.nsi").read_text(
+            encoding="utf-8")
+        for token in ("RequestExecutionLevel user",
+                      "$LOCALAPPDATA\\Programs\\GitHubSoftwareStore",
+                      "CreateShortcut \"$DESKTOP",
+                      "WriteUninstaller",
+                      "CurrentVersion\\Uninstall\\GitHubSoftwareStore",
+                      "MUI_LANGUAGE \"SimpChinese\""):
+            self.assertIn(token, script)
+        workflow = (root / ".github" / "workflows" /
+                    "build-release.yml").read_text(encoding="utf-8")
+        self.assertIn("github-app-store-windows-setup.exe", workflow)
+        self.assertIn("choco install nsis", workflow)
+        self.assertIn("makensis", workflow)
+        self.assertIn("make_installer_bitmap.py", workflow)
