@@ -49,6 +49,8 @@ github-app-store whoami                          # current account
 github-app-store starred                         # my starred repos
 github-app-store my-repos                        # my own repos
 github-app-store logout                          # sign out
+github-app-store list --platform android        # Android apps only (apple/desktop too)
+github-app-store star agent-guard               # tap-to-star (login; --unstar to undo)
 github-app-store comments agent-guard            # reviews, auto-translated
 github-app-store comments yt-dlp/yt-dlp --post "Great" --rating 5  # post (login)
 github-app-store serve --port 8765              # local web store

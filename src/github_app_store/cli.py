@@ -78,6 +78,22 @@ def github_get_json(url, opener=None):
         return json.loads(r.read().decode("utf-8"))
 
 # ---- charts + search (all of GitHub) ----
+PLATFORMS = ("android", "apple", "desktop")
+def repo_platforms(r):
+    """Classify an online repo: android / apple / desktop."""
+    hay = (" ".join(r.get("topics") or []) + " " + (r.get("full_name") or "")
+           + " " + (r.get("description") or "")).lower()
+    lang = (r.get("language") or "").lower(); out = set()
+    if re.search(r"android|apk\b", hay) or lang == "kotlin": out.add("android")
+    if re.search(r"\bios\b|iphone|ipad|macos|mac-app|swiftui|cocoa|darwin", hay) \
+            or lang in ("swift", "objective-c"): out.add("apple")
+    if re.search(r"windows|linux|desktop|electron|tauri|win32|gtk|qt\b", hay) \
+            or lang in ("c#", "c++", "rust", "go"): out.add("desktop")
+    return sorted(out) or ["desktop"]
+def platform_query(query, platform):
+    return query + {"android": " topic:android", "apple": " topic:ios",
+                    "desktop": " topic:desktop"}.get(platform or "", "")
+
 def chart_query(chart_id, today=None):
     for c in CATALOG.get("charts", []):
         if c["id"] == chart_id:
@@ -158,7 +174,9 @@ def cmd_list(args):
     print(u["pinned"], "·", u["sub"])
     for a in apps():
         if args.category and a["cat"] != args.category: continue
-        print(f"- {app_name(a, args.lang)} ({a['id']}) [{u[a['cat']]}] {tagline(a, args.lang)}")
+        if args.platform and args.platform not in a.get("platforms", ["desktop"]): continue
+        plats = "/".join(a.get("platforms", ["desktop"]))
+        print(f"- {app_name(a, args.lang)} ({a['id']}) [{u[a['cat']]}] [{plats}] {tagline(a, args.lang)}")
     return 0
 
 def cmd_charts(args):
@@ -171,6 +189,7 @@ def cmd_charts(args):
 def cmd_search(args):
     u = ui(args.lang)
     query = chart_query(args.chart) if args.chart else " ".join(args.query).strip()
+    query = platform_query(query, args.platform) if query else query
     if not query:
         print("usage: search <words...> | search --chart top|ai|security|productivity|system|dev|game|media|rising",
               file=sys.stderr); return 2
@@ -181,6 +200,8 @@ def cmd_search(args):
               file=sys.stderr); return 1
     print(f"{total} {u['results']} · {query}")
     # online apps: names + descriptions auto-translated into UI language
+    if args.platform:
+        items = [r for r in items if args.platform in repo_platforms(r)]
     names, descs = translate_repo_names_and_descriptions(items, args.lang)
     base = (args.page - 1) * args.limit
     for i, (r, n, d) in enumerate(zip(items, names, descs), 1):
@@ -489,6 +510,22 @@ def cmd_starred(args):
     print(f"{len(repos)} starred")
     return _print_my_repos(repos, args.lang)
 
+def cmd_star(args):
+    """Tap-to-star any app (pinned id or owner/repo); login required."""
+    from . import auth
+    a = resolve_app(args.app)
+    if not a:
+        print("unknown app (use a pinned id or owner/repo):", args.app, file=sys.stderr); return 2
+    full = a["id"] if "/" in a["id"] else f"{CATALOG['owner']}/{a['id']}"
+    try:
+        auth.set_star(full, star=not args.unstar)
+    except Exception as e:
+        print(f"star failed ({e}); login first", file=sys.stderr); return 1
+    zh = args.lang == "zh-CN"
+    print(("已取消点星 " if args.unstar else "已点星 ★ ") + full if zh
+          else ("Star removed " if args.unstar else "Starred ★ ") + full)
+    return 0
+
 def cmd_my_repos(args):
     from . import auth
     try:
@@ -554,11 +591,13 @@ def main(argv=None):
     ap.add_argument("--lang", default=os.environ.get("GITHUB_APP_STORE_LANG", "zh-CN"))
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("list", help="our pinned 16"); p.add_argument("--category", choices=["security", "ai", "productivity", "system"])
+    p.add_argument("--platform", choices=list(PLATFORMS), help="android / apple / desktop")
     sub.add_parser("charts", help="category charts")
     p = sub.add_parser("search", help="search all of GitHub")
     p.add_argument("query", nargs="*"); p.add_argument("--chart", choices=[c["id"] for c in CATALOG.get("charts", [])])
     p.add_argument("--sort", choices=["stars", "forks", "updated", ""], default="stars")
     p.add_argument("--limit", type=int, default=20); p.add_argument("--page", type=int, default=1)
+    p.add_argument("--platform", choices=list(PLATFORMS), help="android / apple / desktop")
     p = sub.add_parser("show", help="pinned id or owner/repo"); p.add_argument("app")
     p = sub.add_parser("code", help="list/read code: pinned id or owner/repo [path]")
     p.add_argument("app"); p.add_argument("path", nargs="?")
@@ -594,6 +633,8 @@ def main(argv=None):
     sub.add_parser("logout", help="log out and delete the local token")
     sub.add_parser("whoami", help="show the logged-in GitHub account")
     sub.add_parser("starred", help="your starred repos (login required)")
+    p = sub.add_parser("star", help="tap-to-star an app (login required)")
+    p.add_argument("app"); p.add_argument("--unstar", action="store_true")
     sub.add_parser("my-repos", help="your own repos (login required)")
     p = sub.add_parser("update", help="check/download a newer store itself")
     p.add_argument("--check", action="store_true")
@@ -606,7 +647,7 @@ def main(argv=None):
           "serve": cmd_serve, "open": cmd_open, "update": cmd_update,
           "updates": cmd_updates, "login": cmd_login,
           "logout": cmd_logout, "whoami": cmd_whoami,
-          "starred": cmd_starred, "my-repos": cmd_my_repos,
+          "starred": cmd_starred, "my-repos": cmd_my_repos, "star": cmd_star,
           "comments": cmd_comments}.get(args.cmd)
     if not fn: ap.print_help(); return 0
     return fn(args)

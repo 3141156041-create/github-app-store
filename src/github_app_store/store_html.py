@@ -178,6 +178,16 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
 .star-pick{display:flex;gap:2px}
 .star-pick button{font-size:22px;color:var(--line);line-height:1;padding:2px}
 .star-pick button.on{color:#f5a623}
+.starpill{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;font-size:13px;font-weight:600;color:var(--sub);background:var(--bg)}
+.starpill:hover{border-color:#f5a623;color:#f5a623}
+.starpill.on{color:#f5a623;border-color:#f5a623;background:rgba(245,166,35,.1)}
+.platbar{display:flex;gap:4px;background:var(--pill);border-radius:999px;
+  padding:4px;margin-top:20px;width:max-content;max-width:100%;flex-wrap:wrap}
+.platbar button{padding:6px 18px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--sub)}
+.platbar button.on{background:var(--bg);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.platbadge{display:inline-block;background:var(--pill);color:var(--sub);font-size:11px;
+  font-weight:600;border-radius:999px;padding:1px 8px;margin-inline-end:4px}
 /* ---------- GitHub account ---------- */
 #account{margin:14px 2px 10px;border-top:1px solid var(--line);padding-top:12px}
 .acct{display:flex;align-items:center;gap:9px;padding:2px 8px 8px}
@@ -300,7 +310,7 @@ const EXTRA = {
   ckReleasePending:{"zh-CN": "发布包待详情页核查", "en": "Release checked on detail page", "ja": "リリースは詳細で確認", "ko": "릴리스는 상세에서 확인", "es": "Release se verifica en detalle", "fr": "Release vérifiée en détail", "de": "Release wird im Detail geprüft", "pt": "Release verificado no detalhe", "ru": "Релиз проверяется в деталях", "ar": "يُتحقق من الإصدار في التفاصيل"},
   loginGithub:{"zh-CN":"使用 GitHub 登录","en":"Sign in with GitHub","ja":"GitHubでログイン","ko":"GitHub로 로그인","es":"Iniciar sesión con GitHub","fr":"Se connecter avec GitHub","de":"Mit GitHub anmelden","pt":"Entrar com GitHub","ru":"Войти через GitHub","ar":"تسجيل الدخول عبر GitHub"},
   logout:{"zh-CN":"退出登录","en":"Sign out","ja":"ログアウト","ko":"로그아웃","es":"Cerrar sesión","fr":"Se déconnecter","de":"Abmelden","pt":"Sair","ru":"Выйти","ar":"تسجيل الخروج"},
-  myStarred:{"zh-CN":"我的收藏","en":"My starred","ja":"スター済み","ko":"내 즐겨찾기","es":"Mis favoritos","fr":"Mes favoris","de":"Meine Sterne","pt":"Meus favoritos","ru":"Мои звёзды","ar":"المفضلة لدي"},
+  myStarred:{"zh-CN":"我点星的","en":"My starred","ja":"スター済み","ko":"내 즐겨찾기","es":"Mis favoritos","fr":"Mes favoris","de":"Meine Sterne","pt":"Meus favoritos","ru":"Мои звёзды","ar":"المفضلة لدي"},
   myRepos:{"zh-CN":"我的仓库","en":"My repositories","ja":"自分のリポジトリ","ko":"내 저장소","es":"Mis repositorios","fr":"Mes dépôts","de":"Meine Repos","pt":"Meus repositórios","ru":"Мои репозитории","ar":"مستودعاتي"},
   loginTitle:{"zh-CN":"登录自己的 GitHub 账号","en":"Sign in to your GitHub account","ja":"自分のGitHubアカウントでログイン","ko":"내 GitHub 계정으로 로그인","es":"Inicia sesión en tu cuenta de GitHub","fr":"Connectez-vous à votre compte GitHub","de":"Mit deinem GitHub-Konto anmelden","pt":"Entre na sua conta do GitHub","ru":"Вход в ваш аккаунт GitHub","ar":"سجّل الدخول إلى حساب GitHub الخاص بك"},
   loginWhy:{"zh-CN":"登录后搜索/榜单限流大幅放宽（核心接口 60 次/小时 → 5000 次/小时），还能看你的收藏和自己的仓库、在详情页收藏软件。商店永远不会要你的密码。","en":"Signing in raises GitHub rate limits a lot (core API 60/hour → 5000/hour) and shows your starred and own repos; you can also star apps from detail pages. The store never asks for your password.","ja":"ログインすると制限が大幅に緩和され（60回/時→5000回/時）、スター済みと自分のリポジトリが見られます。パスワードは決して聞きません。","ko":"로그인하면 제한이 크게 완화되고(시간당 60회→5000회) 즐겨찾기와 내 저장소를 볼 수 있습니다. 비밀번호는 절대 묻지 않습니다.","es":"Al iniciar sesión, los límites suben mucho (60/hora → 5000/hora) y ves tus favoritos y repos. Nunca pedimos tu contraseña.","fr":"La connexion relève fortement les limites (60/h → 5000/h) et affiche vos favoris et dépôts. Nous ne demandons jamais votre mot de passe.","de":"Anmeldung hebt die Limits stark an (60/Stunde → 5000/Stunde) und zeigt deine Sterne und Repos. Dein Passwort fragen wir nie.","pt":"Entrar eleva muito os limites (60/hora → 5000/hora) e mostra favoritos e seus repos. Nunca pedimos sua senha.","ru":"Вход сильно поднимает лимиты (60/час → 5000/час) и показывает ваши звёзды и репозитории. Пароль мы никогда не спрашиваем.","ar":"تسجيل الدخول يرفع الحدود كثيرًا (60/ساعة ← 5000/ساعة) ويعرض مفضلتك ومستودعاتك. لا نطلب كلمة المرور أبدًا."},
@@ -316,8 +326,16 @@ const EXTRA = {
   loggedOut:{"zh-CN":"已退出登录","en":"Signed out","ja":"ログアウトしました","ko":"로그아웃했습니다","es":"Sesión cerrada","fr":"Déconnecté","de":"Abgemeldet","pt":"Saiu","ru":"Вы вышли","ar":"تم الخروج"},
   deviceLogin:{"zh-CN":"用设备码登录","en":"Sign in with a device code","ja":"デバイスコードでログイン","ko":"기기 코드로 로그인","es":"Entrar con código de dispositivo","fr":"Connexion par code d'appareil","de":"Mit Gerätecode anmelden","pt":"Entrar com código do dispositivo","ru":"Вход по коду устройства","ar":"الدخول برمز الجهاز"},
   deviceHint:{"zh-CN":"在 GitHub 页面输入这个代码并批准，商店会自动登录：","en":"Enter this code on GitHub and approve; the store signs in automatically:","ja":"GitHubでこのコードを入力して承認すると自動ログインします：","ko":"GitHub에서 이 코드를 입력하고 승인하면 자동 로그인됩니다:","es":"Introduce este código en GitHub y aprueba; entrarás automáticamente:","fr":"Entrez ce code sur GitHub et approuvez ; connexion automatique :","de":"Diesen Code auf GitHub eingeben und bestätigen; Anmeldung erfolgt automatisch:","pt":"Digite este código no GitHub e aprove; o login é automático:","ru":"Введите этот код на GitHub и подтвердите — вход выполнится сам:","ar":"أدخل هذا الرمز على GitHub ووافق؛ سيتم الدخول تلقائيًا:"},
-  starBtn:{"zh-CN":"☆ 收藏","en":"☆ Star","ja":"☆ スター","ko":"☆ 즐겨찾기","es":"☆ Favorito","fr":"☆ Favori","de":"☆ Stern","pt":"☆ Favoritar","ru":"☆ В звёзды","ar":"☆ المفضلة"},
-  starredBtn:{"zh-CN":"★ 已收藏","en":"★ Starred","ja":"★ スター済み","ko":"★ 즐겨찾기됨","es":"★ Favorito","fr":"★ Favori","de":"★ Markiert","pt":"★ Favoritado","ru":"★ В звёздах","ar":"★ في المفضلة"},
+  starBtn:{"zh-CN":"☆ 点星","en":"☆ Star","ja":"☆ スター","ko":"☆ 즐겨찾기","es":"☆ Favorito","fr":"☆ Favori","de":"☆ Stern","pt":"☆ Favoritar","ru":"☆ В звёзды","ar":"☆ المفضلة"},
+  starredBtn:{"zh-CN":"★ 已点星","en":"★ Starred","ja":"★ スター済み","ko":"★ 즐겨찾기됨","es":"★ Favorito","fr":"★ Favori","de":"★ Markiert","pt":"★ Favoritado","ru":"★ В звёздах","ar":"★ في المفضلة"},
+  platAll:{"zh-CN":"全部","en":"All","ja":"すべて","ko":"전체","es":"Todo","fr":"Tout","de":"Alle","pt":"Tudo","ru":"Все","ar":"الكل"},
+  platAndroid:{"zh-CN":"安卓软件","en":"Android apps","ja":"Androidアプリ","ko":"안드로이드 앱","es":"Apps Android","fr":"Applis Android","de":"Android-Apps","pt":"Apps Android","ru":"Приложения Android","ar":"تطبيقات أندرويد"},
+  platApple:{"zh-CN":"苹果软件","en":"Apple apps","ja":"Appleアプリ","ko":"Apple 앱","es":"Apps Apple","fr":"Applis Apple","de":"Apple-Apps","pt":"Apps Apple","ru":"Приложения Apple","ar":"تطبيقات Apple"},
+  platDesktop:{"zh-CN":"电脑软件","en":"Computer apps","ja":"パソコンアプリ","ko":"컴퓨터 앱","es":"Apps de ordenador","fr":"Applis ordinateur","de":"Computer-Apps","pt":"Apps de computador","ru":"Программы для компьютера","ar":"تطبيقات الكمبيوتر"},
+  platNote:{"zh-CN":"按系统分类：安卓 / 苹果（iPhone·iPad·Mac）/ 电脑（Windows·Mac·Linux）","en":"By system: Android / Apple (iPhone·iPad·Mac) / Computer (Windows·Mac·Linux)","ja":"システム別：Android / Apple（iPhone・iPad・Mac）/ パソコン（Windows・Mac・Linux）","ko":"시스템별: 안드로이드 / Apple(iPhone·iPad·Mac) / 컴퓨터(Windows·Mac·Linux)","es":"Por sistema: Android / Apple (iPhone·iPad·Mac) / Ordenador (Windows·Mac·Linux)","fr":"Par système : Android / Apple (iPhone·iPad·Mac) / Ordinateur (Windows·Mac·Linux)","de":"Nach System: Android / Apple (iPhone·iPad·Mac) / Computer (Windows·Mac·Linux)","pt":"Por sistema: Android / Apple (iPhone·iPad·Mac) / Computador (Windows·Mac·Linux)","ru":"По системе: Android / Apple (iPhone·iPad·Mac) / Компьютер (Windows·Mac·Linux)","ar":"حسب النظام: أندرويد / Apple (iPhone·iPad·Mac) / الكمبيوتر (Windows·Mac·Linux)"},
+  starTap:{"zh-CN":"点星","en":"Star","ja":"スター","ko":"별표","es":"Estrella","fr":"Étoile","de":"Stern","pt":"Estrela","ru":"Звезда","ar":"نجمة"},
+  starDone:{"zh-CN":"已点星 ★","en":"Starred ★","ja":"スターしました ★","ko":"별표 완료 ★","es":"Estrella añadida ★","fr":"Étoile ajoutée ★","de":"Stern vergeben ★","pt":"Estrela adicionada ★","ru":"Звезда поставлена ★","ar":"تمت إضافة النجمة ★"},
+  unstarDone:{"zh-CN":"已取消点星","en":"Star removed","ja":"スターを取り消しました","ko":"별표 취소됨","es":"Estrella quitada","fr":"Étoile retirée","de":"Stern entfernt","pt":"Estrela removida","ru":"Звезда убрана","ar":"أُزيلت النجمة"},
   needLogin:{"zh-CN":"先登录 GitHub 账号","en":"Sign in to GitHub first","ja":"まずGitHubにログイン","ko":"먼저 GitHub에 로그인하세요","es":"Primero inicia sesión en GitHub","fr":"Connectez-vous d'abord à GitHub","de":"Bitte zuerst bei GitHub anmelden","pt":"Entre no GitHub primeiro","ru":"Сначала войдите в GitHub","ar":"سجّل الدخول إلى GitHub أولًا"},
   commentTranslated:{"zh-CN":"评论已自动翻译","en":"Comment auto-translated","ja":"コメント自動翻訳済み","ko":"댓글 자동 번역됨","es":"Comentario traducido automáticamente","fr":"Commentaire traduit automatiquement","de":"Kommentar automatisch übersetzt","pt":"Comentário traduzido automaticamente","ru":"Комментарий переведён автоматически","ar":"تمت ترجمة التعليق تلقائيًا"},
   reviews:{"zh-CN":"评论","en":"Reviews","ja":"レビュー","ko":"리뷰","es":"Reseñas","fr":"Avis","de":"Bewertungen","pt":"Avaliações","ru":"Отзывы","ar":"التقييمات"},
@@ -337,6 +355,8 @@ if (!CATALOG.langs.includes(lang)) lang = "zh-CN";
 let view = {kind:"discover"};
 let detailOpen = false;
 let chartId = "top", searchState = null;
+let platformFilter = localStorage.getItem("gas-platform") || "all";
+let starredSet = null;  // full_names the signed-in user starred (null=unknown)
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ui = () => CATALOG.ui[lang] || CATALOG.ui.en;
@@ -495,6 +515,7 @@ async function loadAuth(){
     }
   } catch(e){ authUser = null; }
   renderSide();
+  loadStarredSet();
 }
 function renderAccount(){
   const box = $("#account"); if (!box) return;
@@ -559,6 +580,7 @@ async function loginWithToken(){
     input.value = "";
     closeLogin();
     if (detailOpen && detailReopen) detailReopen(); else render();
+    loadStarredSet();
     toast(extra("loginOk") + " · @" + authUser.login);
   } catch(e){
     btn.disabled = false; btn.textContent = extra("loginBtn");
@@ -583,7 +605,8 @@ async function startDeviceLogin(){
         if (r.state === "done"){
           authUser = r.user; closeLogin();
           if (detailOpen && detailReopen) detailReopen(); else render();
-          toast(extra("loginOk") + " · @" + authUser.login); return;
+          loadStarredSet();
+    toast(extra("loginOk") + " · @" + authUser.login); return;
         }
         if (r.state === "expired" || r.state === "denied" || r.state === "error"){
           toast(extra("loginFailed")); return;
@@ -599,7 +622,7 @@ async function logoutGithub(){
   try { if (DESKTOP) await authPost("/api/auth/logout"); } catch(e){}
   localStorage.removeItem("gas-gh-token");
   localStorage.removeItem("gas-gh-user");
-  authUser = null;
+  authUser = null; starredSet = null;
   if (view.kind === "starred" || view.kind === "myrepos")
     view = {kind:"discover"};
   render(); toast(extra("loggedOut"));
@@ -651,29 +674,113 @@ async function starAction(full, action){
   return {starred: action === "star"};
 }
 async function bindStarBtn(full){
+  detailFull = full;
   const btn = $("#starBtn"); if (!btn) return;
-  if (!authUser){
-    btn.onclick = openLogin;
-    return;
-  }
-  try {
-    const d = await starAction(full, "check");
-    btn.textContent = extra(d.starred ? "starredBtn" : "starBtn");
-    btn.dataset.starred = d.starred ? "1" : "";
-  } catch(e){}
-  btn.onclick = async () => {
-    const now = btn.dataset.starred === "1";
-    btn.disabled = true;
+  if (!authUser){ btn.onclick = () => { toast(extra("needLogin")); openLogin(); }; return; }
+  if (starredSet){
+    const on = starredSet.has(full);
+    btn.dataset.starred = on ? "1" : "";
+    btn.textContent = extra(on ? "starredBtn" : "starBtn");
+  } else {
     try {
-      const d = await starAction(full, now ? "unstar" : "star");
+      const d = await starAction(full, "check");
       btn.dataset.starred = d.starred ? "1" : "";
       btn.textContent = extra(d.starred ? "starredBtn" : "starBtn");
-    } catch(e){ toast(extra("loginFailed")); }
-    btn.disabled = false;
-  };
+      if (!starredSet) starredSet = new Set();
+      if (d.starred) starredSet.add(full);
+    } catch(e){}
+  }
+  btn.onclick = () => toggleStar(full, btn);
 }
 
-/* ---------- sidebar ---------- */
+/* ---------- platform categories + tap-to-star ----------
+   Categories: android / apple (iPhone·iPad·Mac) / desktop
+   (Windows·Mac·Linux). Pinned apps carry catalog `platforms`;
+   online repos are classified from topics/name/description/language
+   and the search/chart queries get platform terms appended. */
+const PLATFORMS = ["all","android","apple","desktop"];
+function platLabel(p){ return extra(p==="all"?"platAll":p==="android"?"platAndroid"
+  :p==="apple"?"platApple":"platDesktop"); }
+function platBar(){
+  return `<div class="platbar" role="tablist">${PLATFORMS.map(p =>
+    `<button data-plat="${p}" class="${platformFilter===p?"on":""}">${esc(platLabel(p))}</button>`).join("")}</div>
+    <p class="trnote">${esc(extra("platNote"))}</p>`;
+}
+function bindPlatBar(scope){
+  scope.querySelectorAll("[data-plat]").forEach(b => b.onclick = () => {
+    platformFilter = b.dataset.plat;
+    localStorage.setItem("gas-platform", platformFilter); render(); });
+}
+function pinnedPlatforms(a){ return a.platforms || ["desktop"]; }
+function repoPlatforms(r){
+  const hay = ((r.topics||[]).join(" ") + " " + (r.full_name||"") + " " +
+    (r.description||"")).toLowerCase(), lang = (r.language||"").toLowerCase();
+  const out = new Set();
+  if (/android|apk\b/.test(hay) || lang === "kotlin") out.add("android");
+  if (/\bios\b|iphone|ipad|macos|mac-app|swiftui|cocoa|darwin/.test(hay)
+      || lang === "swift" || lang === "objective-c") out.add("apple");
+  if (/windows|linux|desktop|electron|tauri|win32|gtk|qt\b/.test(hay)
+      || ["c#","c++","rust","go"].includes(lang)) out.add("desktop");
+  if (!out.size) out.add("desktop");
+  return [...out];
+}
+function platBadges(plats){
+  return plats.map(p => `<span class="platbadge">${esc(platLabel(p))}</span>`).join("");
+}
+function platQuery(q){
+  if (platformFilter === "android") return q + " topic:android";
+  if (platformFilter === "apple") return q + " topic:ios";
+  if (platformFilter === "desktop") return q + " topic:desktop";
+  return q;
+}
+function starPill(full, count){
+  const on = starredSet && starredSet.has(full);
+  const label = count == null ? (on ? "★ " + extra("starTap") : "☆ " + extra("starTap"))
+    : (on ? "★ " : "☆ ") + fmt(count + (on && !starPillCounted(full) ? 0 : 0));
+  return `<button class="starpill ${on?"on":""}" data-starbtn="${esc(full)}"
+    data-count="${count == null ? "" : count}" title="${esc(extra("starTap"))}">${esc(label)}</button>`;
+}
+const starDelta = {};
+function starPillCounted(){ return false; }
+async function loadStarredSet(){
+  if (!authUser){ starredSet = null; return; }
+  try {
+    const repos = await myRepoList("starred");
+    starredSet = new Set(repos.map(r => r.full_name));
+    document.querySelectorAll("[data-starbtn]").forEach(paintStarPill);
+  } catch(e){}
+}
+function paintStarPill(btn){
+  const full = btn.dataset.starbtn, on = starredSet && starredSet.has(full);
+  btn.classList.toggle("on", !!on);
+  const base = btn.dataset.count === "" ? null : Number(btn.dataset.count);
+  btn.textContent = base == null
+    ? (on ? "★ " : "☆ ") + extra("starTap")
+    : (on ? "★ " : "☆ ") + fmt(base + (starDelta[full] || 0));
+}
+async function toggleStar(full, btn){
+  if (!authUser){ toast(extra("needLogin")); openLogin(); return; }
+  const was = starredSet ? starredSet.has(full)
+    : btn.classList.contains("on") || btn.dataset.starred === "1";
+  btn.disabled = true;
+  try {
+    const d = await starAction(full, was ? "unstar" : "star");
+    if (!starredSet) starredSet = new Set();
+    if (d.starred) starredSet.add(full); else starredSet.delete(full);
+    starDelta[full] = (starDelta[full] || 0) + (d.starred ? 1 : -1);
+    document.querySelectorAll(`[data-starbtn="${CSS.escape(full)}"]`)
+      .forEach(paintStarPill);
+    const db = $("#starBtn");
+    if (db && detailFull === full){
+      db.dataset.starred = d.starred ? "1" : "";
+      db.textContent = extra(d.starred ? "starredBtn" : "starBtn");
+    }
+    toast(extra(d.starred ? "starDone" : "unstarDone"));
+  } catch(e){ toast(extra("loginFailed")); }
+  btn.disabled = false;
+}
+let detailFull = "";
+
 const ICONS = {
   discover:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>',
   charts:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
@@ -922,30 +1029,31 @@ function pinnedRow(a){
     ${iconHTML(a)}
     <div class="rmid"><div class="rname">${esc(appName(a))}</div>
       <div class="rtag">${esc(tagline(a))}</div>
-      <div class="rmeta">${safetyBadge(pinnedSafety(a.id))} ${esc(u[a.cat]||"")} · ${esc(u.pinnedBadge)}${isInstalled(a.id)?` · ${esc(extra("installedLabel"))}`:""}${st.latest?` · v${esc(st.latest)}`:""}${st.has?` · <span class="st-upd">${esc(extra("hasUpdate"))}</span>`:""}</div></div>
-    ${appButtons(a.id, st)}</div>`;
+      <div class="rmeta">${safetyBadge(pinnedSafety(a.id))} ${platBadges(pinnedPlatforms(a))} ${esc(u[a.cat]||"")} · ${esc(u.pinnedBadge)}${isInstalled(a.id)?` · ${esc(extra("installedLabel"))}`:""}${st.latest?` · v${esc(st.latest)}`:""}${st.has?` · <span class="st-upd">${esc(extra("hasUpdate"))}</span>`:""}</div></div>
+    <span class="btns">${starPill(CATALOG.owner + "/" + a.id, null)}${appButtons(a.id, st)}</span></div>`;
 }
 function repoRow(r, rank){
   const u = ui();
   registerOnline(r);
-  const meta = [r.full_name, `★ ${fmt(r.stargazers_count)}`, r.language,
+  const meta = [r.full_name, r.language,
                 (r.license||{}).spdx_id].filter(Boolean).join(" · ");
   return `<div class="row" data-repo="${esc(r.full_name)}" role="button" tabindex="0">
     ${rank ? `<div class="rank">${rank}</div>` : ""}
     <div class="icon"><img src="${esc(r.owner.avatar_url)}&s=124" alt="" loading="lazy"></div>
     <div class="rmid"><div class="rname" data-tr-name="${esc(r.full_name)}" title="${esc(r.full_name)}">${esc(nameFor(r.full_name))}</div>
       <div class="rtag" data-tr-desc="${esc(r.full_name)}">${esc(descFor(r.full_name) || u.noDesc)}</div>
-      <div class="rmeta">${safetyBadge(safetyScore(r, null, false, true))} ${esc(meta)}</div></div>
-    ${repoButtons(r.full_name)}</div>`;
+      <div class="rmeta">${safetyBadge(safetyScore(r, null, false, true))} ${platBadges(repoPlatforms(r))} ${esc(meta)}</div></div>
+    <span class="btns">${starPill(r.full_name, r.stargazers_count || 0)}${repoButtons(r.full_name)}</span></div>`;
 }
 function bindRows(scope){
   scope.querySelectorAll("[data-open]").forEach(el => el.onclick = e => {
-    if (e.target.closest("[data-get],[data-openapp],[data-uninstall]")) return; openPinned(el.dataset.open); });
+    if (e.target.closest("[data-get],[data-openapp],[data-uninstall],[data-starbtn]")) return; openPinned(el.dataset.open); });
   scope.querySelectorAll("[data-repo]").forEach(el => el.onclick = e => {
-    if (e.target.closest("[data-getrepo],[data-openapp],[data-uninstall]")) return; openRepo(el.dataset.repo); });
+    if (e.target.closest("[data-getrepo],[data-openapp],[data-uninstall],[data-starbtn]")) return; openRepo(el.dataset.repo); });
   scope.querySelectorAll("[data-get]").forEach(b => b.onclick = () => download(b.dataset.get, b));
   scope.querySelectorAll("[data-openapp]").forEach(b => b.onclick = () => openApp(b.dataset.openapp, b));
   scope.querySelectorAll("[data-getrepo]").forEach(b => b.onclick = () => download(b.dataset.getrepo, b));
+  scope.querySelectorAll("[data-starbtn]").forEach(b => b.onclick = e => { e.stopPropagation(); toggleStar(b.dataset.starbtn, b); });
   scope.querySelectorAll("[data-uninstall]").forEach(b => b.onclick = () => uninstallApp(b.dataset.uninstall, b));
 }
 const footer = () => `<footer>${esc(ui().footer)}</footer>`;
@@ -954,10 +1062,14 @@ const footer = () => `<footer>${esc(ui().footer)}</footer>`;
 function pageDiscover(){
   const u = ui();
   const cats = ["security","ai","productivity","system"];
+  const ours = CATALOG.apps.filter(a => platformFilter === "all"
+    || pinnedPlatforms(a).includes(platformFilter));
   return `<h1>${esc(extra("discover"))}</h1><p class="lede">${esc(clean(u.sub))}</p>
+    ${platBar()}
     <section><div class="sec-head"><h2>${esc(extra("ours"))}</h2>
       <span class="hint">${esc(extra("pinnedNote"))}</span></div>
-      <div class="grid">${CATALOG.apps.map(pinnedRow).join("")}</div></section>
+      <div class="grid">${ours.length ? ours.map(pinnedRow).join("")
+        : `<p class="note">${esc(u.empty)}</p>`}</div></section>
     <section><div class="sec-head"><h2>${esc(clean(u.charts))}</h2></div>
       <div class="tabs">${CATALOG.charts.map(c =>
         `<button class="tab" data-chart="${c.id}">${esc(clean(u["chart_"+c.id]||c.id))}</button>`).join("")}</div>
@@ -971,6 +1083,7 @@ function pageCat(cat){
 function pageCharts(){
   const u = ui();
   return `<h1>${esc(clean(u.charts))}</h1><p class="lede">${esc(clean(u.explore))}</p>
+    ${platBar()}
     <div class="tabs">${CATALOG.charts.map(c =>
       `<button class="tab ${c.id===chartId?"on":""}" data-chart="${c.id}">${esc(clean(u["chart_"+c.id]||c.id))}</button>`).join("")}</div>
     <section><div id="chartList"><p class="note">${esc(u.loading)}</p></div>
@@ -1000,6 +1113,7 @@ function pageUpdates(){
 function pageSearch(){
   const u = ui();
   return `<h1>${esc(u.searchBtn)}</h1><p class="lede">“${esc(searchState.q)}” · ${esc(u.searchHint)}</p>
+    ${platBar()}
     <section><div id="searchList"><p class="note">${esc(u.loading)}</p></div>
     <button class="more" id="searchMore" hidden>${esc(u.loadMore)}</button></section>${footer()}`;
 }
@@ -1016,6 +1130,7 @@ function render(){
     : pageDiscover());
   $("#main").scrollTop = 0;
   bindStoreBanner(page);
+  bindPlatBar(page);
   bindRows(page);
   page.querySelectorAll("[data-chart]").forEach(b => b.onclick = () => {
     chartId = b.dataset.chart; view = {kind:"charts"}; render(); });
@@ -1063,11 +1178,12 @@ async function loadChart(page, append){
   const box = $("#chartList"); if (!box) return;
   chartPage = page;
   try {
-    const d = await searchRepos(chartQuery(chartId), page);
-    const html = d.items.map((r,i) => repoRow(r, (page-1)*30 + i + 1)).join("");
+    const d = await searchRepos(platQuery(chartQuery(chartId)), page);
+    const items = d.items.filter(r => platformFilter === "all" || repoPlatforms(r).includes(platformFilter));
+    const html = items.map((r,i) => repoRow(r, (page-1)*30 + i + 1)).join("");
     if (append) box.insertAdjacentHTML("beforeend", html); else box.innerHTML = html || `<p class="note">${esc(ui().empty)}</p>`;
     bindRows(box);
-    translateOnline(d.items);
+    translateOnline(items);
     const more = $("#chartMore");
     more.hidden = page * 30 >= Math.min(d.total_count, 1000);
     more.onclick = () => loadChart(page + 1, true);
@@ -1076,11 +1192,12 @@ async function loadChart(page, append){
 async function loadSearch(page, append){
   const box = $("#searchList"); if (!box) return;
   try {
-    const d = await searchRepos(searchState.q, page);
-    const html = d.items.map(r => repoRow(r)).join("");
+    const d = await searchRepos(platQuery(searchState.q), page);
+    const items = d.items.filter(r => platformFilter === "all" || repoPlatforms(r).includes(platformFilter));
+    const html = items.map(r => repoRow(r)).join("");
     if (append) box.insertAdjacentHTML("beforeend", html); else box.innerHTML = html || `<p class="note">${esc(ui().empty)}</p>`;
     bindRows(box);
-    translateOnline(d.items);
+    translateOnline(items);
     const more = $("#searchMore");
     more.hidden = page * 30 >= Math.min(d.total_count, 1000);
     more.onclick = () => loadSearch(page + 1, true);
@@ -1140,6 +1257,7 @@ function openPinned(id){
   detailShell(
     `<div class="dhead">${iconHTML(a, true)}<div><h1>${esc(appName(a))}</h1>
       <p class="lede">${esc(tagline(a))}</p>
+      <p style="margin-top:8px">${platBadges(pinnedPlatforms(a))}</p>
       <div class="dactions">${appButtons(a.id, appStatus(a.id))}
       <a class="ghost" href="${esc(a.repo)}" target="_blank" rel="noopener">${esc(u.repo)}</a>
       <a class="ghost" href="${esc(a.releases)}" target="_blank" rel="noopener">${esc(u.releases)}</a>
@@ -1171,6 +1289,7 @@ async function openRepo(full){
        <div><h1 data-tr-name="${esc(full)}" title="${esc(full)}">${esc(nameFor(full))}</h1>
        <p class="trnote">${esc(full)}</p>
        <p class="lede" data-tr-desc="${esc(full)}">${esc(descFor(full) || u.noDesc)}</p>
+       <p style="margin-top:8px">${platBadges(repoPlatforms(r))}</p>
        ${((ONLINE_NAME[full] && !alreadyIn(ONLINE_NAME[full])) ||
           (r.description && !alreadyIn(r.description))) ? `<p class="trnote">${esc(extra("autoTranslated"))} · <button id="trToggle">${esc(extra("showOriginal"))}</button></p>` : ""}
        <div class="dactions">${repoButtons(full)}
