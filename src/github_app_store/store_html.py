@@ -20,13 +20,9 @@ HTML = r"""<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,__ICON_URI__">
 <style>
 :root{
-  --bg:#fff; --side:#f5f5f7; --text:#1d1d1f; --sub:#86868b; --line:#e8e8ed;
-  --blue:#0071e3; --link:#0066cc; --pill:#f0f0f5; --hover:#ececf1; --sel:#e3e3ea;
-  --search:#e8e8ed; --card:#fbfbfd;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#1c1c1e;--side:#242426;--text:#f5f5f7;--sub:#98989f;--line:#38383a;
-  --link:#2997ff;--pill:#3a3a3c;--hover:#323234;--sel:#3a3a3c;--search:#3a3a3c;--card:#242426}
+  --bg:#232325; --side:#333335; --text:#f5f5f7; --sub:#a1a1a6; --line:#3d3d40;
+  --blue:#0a84ff; --link:#2997ff; --pill:#3a3a3c; --hover:#3f3f42; --sel:#4a4a4d;
+  --search:#3d3d40; --card:#2e2e30;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -38,18 +34,21 @@ a:hover{text-decoration:underline}
 #app{display:flex;height:100vh;overflow:hidden}
 
 /* ---------- sidebar ---------- */
-#side{width:236px;flex:0 0 236px;background:var(--side);border-right:1px solid var(--line);
-  padding:18px 14px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
-#side .brand{display:flex;gap:11px;align-items:center;padding:2px 8px 16px}
-#side .brand .bicon{width:44px;height:44px;border-radius:10px;overflow:hidden;flex:0 0 44px}
+#side{width:252px;flex:0 0 252px;background:var(--side);border-right:1px solid #1b1b1d;
+  padding:14px 12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.lights{display:flex;gap:8px;padding:2px 6px 16px}
+.lights i{width:13px;height:13px;border-radius:50%;display:block}
+.lights .lr{background:#ff5f57}.lights .ly{background:#febc2e}.lights .lg{background:#28c840}
+#side .brand{display:flex;gap:10px;align-items:center;padding:10px 8px 4px}
+#side .brand .bicon{width:36px;height:36px;border-radius:50%;overflow:hidden;flex:0 0 36px}
 #side .brand .bicon svg{width:100%;height:100%;display:block}
-#side .brand b{font-size:15px;font-weight:700;letter-spacing:-.01em;display:block}
-#side .brand span{display:block;font-size:11px;font-weight:400;color:var(--sub);margin-top:2px}
+#side .brand b{font-size:14px;font-weight:700;letter-spacing:-.01em;display:block;white-space:nowrap}
+#side .brand span{display:block;font-size:11px;font-weight:400;color:var(--sub);margin-top:1px}
 .sidebtn{display:block;width:100%;text-align:left;padding:6px 10px;border-radius:7px;
   font-size:13px;color:var(--link)}
 .sidebtn:hover{background:var(--hover)}
 .sidebtn:disabled{color:var(--sub)}
-.nav .badge{margin-inline-start:auto;background:var(--blue);color:#fff;font-size:11px;
+.nav .badge{margin-inline-start:auto;background:#5a5a5e;color:#fff;font-size:11px;
   font-weight:700;border-radius:999px;padding:1px 8px}
 .get.upd{background:var(--blue);color:#fff}
 .get.upd:hover{opacity:.88}
@@ -60,16 +59,17 @@ a:hover{text-decoration:underline}
   margin-bottom:22px;font-size:13px;align-items:center;gap:12px}
 .banner.show{display:flex}
 .banner b{flex:1}
-.searchbox{position:relative;margin:0 2px 16px}
+.searchbox{position:relative;margin:0 2px 14px}
 .searchbox svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);opacity:.45}
 .searchbox input{width:100%;border:0;outline:0;background:var(--search);border-radius:8px;
-  padding:7px 10px 7px 30px;font-size:13px;color:var(--text)}
+  padding:7px 10px 7px 30px;font-size:14px;color:var(--text);border-radius:6px}
 .searchbox input::placeholder{color:var(--sub)}
-.nav{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:6px 10px;
-  border-radius:7px;font-size:14px;color:var(--text)}
+.nav{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:7px 10px;
+  border-radius:6px;font-size:15px;color:var(--text)}
 .nav:hover{background:var(--hover)}
-.nav.on{background:var(--sel);font-weight:600}
-.nav svg{flex:0 0 auto;opacity:.75}
+.nav.on{background:var(--sel);font-weight:500}
+.nav svg{flex:0 0 auto;color:var(--blue)}
+.nav.on svg{color:var(--blue)}
 .sidehead{font-size:11px;font-weight:600;color:var(--sub);padding:16px 10px 5px}
 #side .spacer{flex:1}
 #lang{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);
@@ -77,7 +77,7 @@ a:hover{text-decoration:underline}
 .sidefoot{font-size:11px;color:var(--sub);padding:10px 10px 0;line-height:1.5}
 /* ---------- main ---------- */
 #main{flex:1;overflow-y:auto;scroll-behavior:smooth}
-.page{max-width:1020px;margin:0 auto;padding:36px 44px 64px;animation:fade .18s ease}
+.page{max-width:1180px;margin:0 auto;padding:26px 34px 64px;animation:fade .18s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 h1{font-size:32px;font-weight:700;letter-spacing:-.02em}
 .lede{color:var(--sub);font-size:15px;margin-top:6px}
@@ -110,12 +110,57 @@ section{margin-top:38px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .tab{padding:6px 15px;border-radius:999px;background:var(--pill);font-size:13px;font-weight:500}
 .tab:hover{background:var(--hover)}
-.tab.on{background:var(--text);color:var(--bg)}
+.tab.on{background:#f5f5f7;color:#1d1d1f}
 .note{color:var(--sub);font-size:13px;padding:26px 2px;text-align:center}
 .more[hidden]{display:none}
 .more{display:block;margin:22px auto 0;color:var(--link);font-size:14px;font-weight:500}
 footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);
   margin-top:48px;padding-top:16px}
+
+/* ---------- discover hero (reference layout) ---------- */
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.02em;color:#d6d6da}
+.hero{position:relative;overflow:hidden;border-radius:10px;color:#fff;
+  background:linear-gradient(100deg,#241b3d 0%,#453366 26%,#8f7cc4 46%,#c9bce8 60%,#efeaf8 71%,#f5d90a 71.4%,#f7e733 100%);
+  padding:40px 42px;min-height:368px;display:flex;align-items:flex-start;margin-top:2px}
+.hero::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,rgba(20,12,45,.55) 0%,rgba(20,12,45,.18) 42%,transparent 62%)}
+.hero>div{position:relative;z-index:1}
+.hero .eyebrow{color:#fff;font-size:14px}
+.hero h2{font-size:44px;font-weight:700;letter-spacing:-.01em;line-height:1.18;margin-top:14px;max-width:460px;
+  text-shadow:0 1px 12px rgba(20,12,45,.35)}
+.hero p{color:#f2eefc;font-size:17px;line-height:1.55;margin-top:14px;max-width:420px;
+  text-shadow:0 1px 8px rgba(20,12,45,.4)}
+.hero .tiles{position:absolute;right:72px;bottom:44px;z-index:1;
+  display:grid;grid-template-columns:repeat(3,96px);gap:20px;align-items:end}
+.hero .tiles .icon{width:96px;height:96px;flex:none;border-radius:6px;font-size:22px;
+  border:7px solid #fff;box-shadow:0 14px 30px rgba(20,12,45,.35)}
+.hero .tiles .icon:nth-child(1){transform:rotate(-7deg) translateY(14px)}
+.hero .tiles .icon:nth-child(2){transform:rotate(3deg) translateY(-16px)}
+.hero .tiles .icon:nth-child(3){transform:rotate(8deg)}
+.hero .tiles .icon:nth-child(4){transform:rotate(5deg) translateY(10px)}
+.hero .tiles .icon:nth-child(5){transform:rotate(-4deg) translateY(-8px)}
+.hero .tiles .icon:nth-child(6){transform:rotate(-8deg) translateY(16px)}
+@media(max-width:1080px){.hero .tiles{grid-template-columns:repeat(3,72px);right:36px}
+  .hero .tiles .icon{width:72px;height:72px}}
+@media(max-width:900px){.hero .tiles{display:none}.hero{min-height:300px}.hero h2{font-size:36px}}
+.cards{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.cards::before,.cards::after{position:absolute;top:50%;transform:translateY(-50%);
+  font-size:34px;font-weight:300;color:var(--link);z-index:2;pointer-events:none}
+.cards::before{content:"\2039";left:-24px}
+.cards::after{content:"\203A";right:-24px}
+@media(max-width:820px){.cards{grid-template-columns:1fr}.cards::before,.cards::after{display:none}}
+.ecard{position:relative;overflow:hidden;text-align:left;background:var(--card);border:0;border-radius:10px;
+  padding:28px 30px;min-height:216px;display:flex;gap:18px;align-items:center;width:100%}
+.ecard .eyebrow{color:#d6d6da;font-size:13px}
+.ecard h3{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-top:10px;max-width:58%}
+.ecard p{color:var(--sub);font-size:15px;line-height:1.55;margin-top:10px;max-width:56%}
+.ecard .eicons{position:absolute;right:26px;top:50%;transform:translateY(-50%);
+  width:176px;height:176px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 32% 30%,#7ee787,#1db954 42%,#6d28d9 100%)}
+.ecard.alt .eicons{background:radial-gradient(circle at 32% 30%,#ffd60a,#ff7a1a 42%,#0a84ff 100%)}
+.ecard .eicons .icon{width:56px;height:56px;flex:none;border-radius:14px;font-size:14px;margin-inline-start:-14px;
+  border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.ecard .eicons .icon:first-child{margin-inline-start:0}
 /* ---------- detail ---------- */
 .back{color:var(--link);font-size:14px;margin-bottom:22px;display:inline-block}
 .dhead{display:flex;gap:24px;align-items:center}
@@ -186,7 +231,21 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
 .platbar{display:flex;gap:4px;background:var(--pill);border-radius:999px;
   padding:4px;margin-top:20px;width:max-content;max-width:100%;flex-wrap:wrap}
 .platbar button{padding:6px 18px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--sub)}
-.platbar button.on{background:var(--bg);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.platbar button.on{background:#5a5a5e;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.cattile{background:var(--card);border-radius:12px;padding:22px;text-align:left;min-height:118px}
+.cattile:hover{background:var(--hover)} .cattile b{font-size:19px;display:block}
+.cattile span{color:var(--sub);font-size:13px;display:block;margin-top:8px;line-height:1.5}
+.preview{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.pcard{flex:0 0 300px;scroll-snap-align:start;background:var(--card);border-radius:12px;padding:22px;min-height:190px}
+.pcard .icon{margin-bottom:18px}.pcard b{font-size:17px;line-height:1.4;display:block}
+.pcard p{color:var(--sub);font-size:13px;line-height:1.55;margin-top:8px}
+.desc.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.morebtn{color:var(--link);font-size:13px;margin-top:8px}
+.acctbtn{width:100%;text-align:left;border-radius:8px}.acctbtn:hover{background:var(--hover)}
+.switchrow{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--sub);font-size:13px}
+.switchrow input{width:18px;height:18px;accent-color:var(--blue)}
+@media(max-width:900px){.catgrid{grid-template-columns:1fr 1fr}}
 .platbadge{display:inline-block;background:var(--pill);color:var(--sub);font-size:11px;
   font-weight:600;border-radius:999px;padding:1px 8px;margin-inline-end:4px}
 /* ---------- GitHub account ---------- */
@@ -196,7 +255,7 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
 .acct b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .acct span{display:block;font-size:11px;color:var(--sub)}
 .loginbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-  background:var(--text);color:var(--bg);font-weight:600;font-size:13px;
+  background:#f5f5f7;color:#1d1d1f;font-weight:600;font-size:13px;
   border-radius:9px;padding:8px 10px}
 .loginbtn:hover{opacity:.88}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;
@@ -224,16 +283,17 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
 <body>
 <div id="app">
   <aside id="side">
-    <div class="brand"><div class="bicon">__ICON_SVG__</div>
-      <div><b id="btitle"></b><span id="bsub"></span></div></div>
+    <div class="lights" aria-hidden="true"><i class="lr"></i><i class="ly"></i><i class="lg"></i></div>
     <div class="searchbox">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" autocomplete="off">
     </div>
     <div id="nav"></div>
-    <button class="sidebtn" id="updsw"></button>
     <div class="spacer"></div>
+    <div class="brand"><div class="bicon">__ICON_SVG__</div>
+      <div><b id="btitle"></b><span id="bsub"></span></div></div>
     <div id="account"></div>
+    <button class="sidebtn" id="updsw"></button>
     <select id="lang" aria-label="Language"></select>
     <div class="sidefoot" id="sidefoot"></div>
   </aside>
@@ -350,6 +410,41 @@ const EXTRA = {
   reviewPosted:{"zh-CN":"评论已发表","en":"Review posted","ja":"レビューを投稿しました","ko":"리뷰가 게시됐습니다","es":"Reseña publicada","fr":"Avis publié","de":"Bewertung veröffentlicht","pt":"Avaliação publicada","ru":"Отзыв опубликован","ar":"تم نشر التقييم"},
   reviewFailed:{"zh-CN":"发表失败（可能离线或限流），稍后再试","en":"Posting failed (offline/rate-limited), retry later","ja":"投稿失敗、後で再試行","ko":"게시 실패, 나중에 다시 시도","es":"Error al publicar, reintenta luego","fr":"Échec de publication, réessayez","de":"Veröffentlichen fehlgeschlagen, später erneut","pt":"Falha ao publicar, tente depois","ru":"Не удалось опубликовать, повторите позже","ar":"فشل النشر، حاول لاحقًا"},
   reviewsCount:{"zh-CN":"条评论","en":"reviews","ja":"件のレビュー","ko":"개 리뷰","es":"reseñas","fr":"avis","de":"Bewertungen","pt":"avaliações","ru":"отзывов","ar":"تقييم"},
+  navExplore:{"zh-CN":"探索","en":"Discover","ja":"見つける","ko":"탐색","es":"Descubrir","fr":"Découvrir","de":"Entdecken","pt":"Descobrir","ru":"Обзор","ar":"اكتشف"},
+  navCreate:{"zh-CN":"创作","en":"Create","ja":"制作","ko":"창작","es":"Crear","fr":"Créer","de":"Erstellen","pt":"Criar","ru":"Творчество","ar":"إنشاء"},
+  navWork:{"zh-CN":"工作","en":"Work","ja":"仕事","ko":"업무","es":"Trabajo","fr":"Travail","de":"Arbeit","pt":"Trabalho","ru":"Работа","ar":"العمل"},
+  navGame:{"zh-CN":"游戏","en":"Play","ja":"ゲーム","ko":"게임","es":"Jugar","fr":"Jeux","de":"Spiele","pt":"Jogos","ru":"Игры","ar":"الألعاب"},
+  navDev:{"zh-CN":"开发","en":"Develop","ja":"開発","ko":"개발","es":"Desarrollar","fr":"Développer","de":"Entwickeln","pt":"Desenvolver","ru":"Разработка","ar":"التطوير"},
+  navCats:{"zh-CN":"类别","en":"Categories","ja":"カテゴリ","ko":"카테고리","es":"Categorías","fr":"Catégories","de":"Kategorien","pt":"Categorias","ru":"Категории","ar":"الفئات"},
+  navUpdates:{"zh-CN":"更新","en":"Updates","ja":"アップデート","ko":"업데이트","es":"Actualizaciones","fr":"Mises à jour","de":"Updates","pt":"Atualizações","ru":"Обновления","ar":"التحديثات"},
+  searchWord:{"zh-CN":"搜索","en":"Search","ja":"検索","ko":"검색","es":"Buscar","fr":"Rechercher","de":"Suchen","pt":"Pesquisar","ru":"Поиск","ar":"بحث"},
+  heroEyebrow:{"zh-CN":"精选 APP","en":"Featured","ja":"おすすめ","ko":"추천","es":"Destacado","fr":"À la une","de":"Empfohlen","pt":"Destaque","ru":"Выбор редакции","ar":"مميز"},
+  heroTitle:{"zh-CN":"好软件，一处装齐","en":"Great software, all in one place","ja":"良いソフトを、ここに全部","ko":"좋은 소프트웨어를 한곳에","es":"Buen software, todo en un sitio","fr":"Les bons logiciels, au même endroit","de":"Gute Software an einem Ort","pt":"Bons programas num só lugar","ru":"Хорошие программы в одном месте","ar":"برامج رائعة في مكان واحد"},
+  heroSub:{"zh-CN":"我们的 16 款软件置顶，全球热门开源软件也能搜、能审、能装，名称和介绍自动翻译成你的语言。","en":"Our 16 apps pinned up top, plus the world's popular open source — searchable, safety-checked, installable, auto-translated into your language.","ja":"自作16アプリを固定表示。世界の人気オープンソースも検索・安全確認・インストールでき、名前と説明は自動翻訳。","ko":"우리 앱 16개 고정, 전 세계 인기 오픈소스도 검색·안전 확인·설치 가능, 이름과 소개는 자동 번역.","es":"Nuestras 16 apps fijadas y el open source popular del mundo: buscar, revisar seguridad e instalar, con traducción automática.","fr":"Nos 16 applis épinglées, plus l'open source populaire : recherche, contrôle de sécurité, installation, traduction automatique.","de":"Unsere 16 Apps angeheftet, dazu beliebte Open Source weltweit — suchen, Sicherheit prüfen, installieren, automatisch übersetzt.","pt":"As nossas 16 apps fixadas e o open source popular do mundo: pesquisar, verificar segurança e instalar, com tradução automática.","ru":"Наши 16 приложений закреплены, плюс популярный open source со всего мира: поиск, проверка безопасности, установка, автоперевод.","ar":"تطبيقاتنا الـ16 مثبّتة، إضافة إلى أشهر البرامج مفتوحة المصدر: بحث وفحص أمان وتثبيت وترجمة تلقائية."},
+  editors:{"zh-CN":"精选 APP","en":"From the editors","ja":"編集部のおすすめ","ko":"편집자 추천","es":"De los editores","fr":"Choix de la rédaction","de":"Von der Redaktion","pt":"Dos editores","ru":"Выбор редакции","ar":"من المحررين"},
+  editorsTitle:{"zh-CN":"AI 工具精选","en":"AI tools, hand-picked","ja":"AIツール厳選","ko":"AI 도구 엄선","es":"Herramientas de IA selectas","fr":"Outils IA sélectionnés","de":"KI-Tools, handverlesen","pt":"Ferramentas de IA selecionadas","ru":"ИИ-инструменты, отбор вручную","ar":"أدوات ذكاء اصطناعي مختارة"},
+  editorsSub:{"zh-CN":"本地大模型、AI 表格、隐私脱敏……装之前先看安全评分。","en":"Local models, AI sheets, privacy scrubbing — check the safety score before you install.","ja":"ローカルモデル、AI表、プライバシー保護。入れる前に安全スコアを確認。","ko":"로컬 모델, AI 표, 개인정보 보호. 설치 전에 안전 점수를 확인하세요.","es":"Modelos locales, hojas con IA, privacidad: mira la puntuación de seguridad antes de instalar.","fr":"Modèles locaux, tableurs IA, vie privée : vérifiez le score de sécurité avant d'installer.","de":"Lokale Modelle, KI-Tabellen, Datenschutz — vor dem Installieren den Sicherheitswert prüfen.","pt":"Modelos locais, planilhas com IA, privacidade: veja a pontuação de segurança antes de instalar.","ru":"Локальные модели, ИИ-таблицы, приватность — проверьте оценку безопасности перед установкой.","ar":"نماذج محلية وجداول ذكية وحماية خصوصية — تحقق من درجة الأمان قبل التثبيت."},
+  tips:{"zh-CN":"入门","en":"Life hack","ja":"使い方のコツ","ko":"사용 팁","es":"Truco útil","fr":"Astuce","de":"Tipp","pt":"Dica útil","ru":"Лайфхак","ar":"نصيحة مفيدة"},
+  tipsTitle:{"zh-CN":"全球热门榜","en":"Global top charts","ja":"世界の人気ランキング","ko":"글로벌 인기 차트","es":"Listas globales","fr":"Classements mondiaux","de":"Globale Charts","pt":"Paradas globais","ru":"Мировые чарты","ar":"التصنيفات العالمية"},
+  tipsSub:{"zh-CN":"按星数看全球最受欢迎的开源软件，点星、评论、安装都在这里。","en":"The world's most-starred open source — star it, review it, install it, all here.","ja":"星の数で見る世界の人気オープンソース。スター、レビュー、インストールまでここで。","ko":"별 개수로 보는 전 세계 인기 오픈소스. 별점·리뷰·설치까지 여기서.","es":"El open source con más estrellas del mundo: puntúa, comenta e instala aquí.","fr":"L'open source le plus étoilé au monde : notez, commentez, installez ici.","de":"Die meistgesternte Open Source der Welt — bewerten, kommentieren, installieren.","pt":"O open source com mais estrelas do mundo: avalie, comente e instale aqui.","ru":"Самый звёздный open source мира: оценивайте, комментируйте, устанавливайте здесь.","ar":"أشهر البرامج مفتوحة المصدر عالميًا — قيّم وعلّق وثبّت من هنا."},
+  library:{"zh-CN":"我的软件库","en":"My library","ja":"マイライブラリ","ko":"내 라이브러리","es":"Mi biblioteca","fr":"Ma bibliothèque","de":"Meine Bibliothek","pt":"Minha biblioteca","ru":"Моя библиотека","ar":"مكتبتي"},
+  librarySub:{"zh-CN":"已安装、已下载、点星和我的仓库都在这里","en":"Installed, downloaded, starred and your repos","ja":"インストール済み・ダウンロード済み・スター・自分のリポジトリ","ko":"설치·다운로드·별표·내 저장소","es":"Instaladas, descargadas, favoritas y tus repos","fr":"Installées, téléchargées, étoilées et vos dépôts","de":"Installiert, geladen, Sterne und deine Repos","pt":"Instalados, baixados, favoritos e seus repos","ru":"Установлено, скачано, звёзды и ваши репозитории","ar":"المثبّت والمنزّل والمفضلة ومستودعاتك"},
+  categoriesSub:{"zh-CN":"按主题浏览软件","en":"Browse apps by topic","ja":"テーマ別に探す","ko":"주제별로 탐색","es":"Explora por tema","fr":"Parcourir par thème","de":"Nach Thema stöbern","pt":"Explorar por tema","ru":"Обзор по темам","ar":"تصفح حسب الموضوع"},
+  featuredIn:{"zh-CN":"精选推荐","en":"Featured","ja":"おすすめ","ko":"추천","es":"Destacadas","fr":"À la une","de":"Empfohlen","pt":"Destaques","ru":"Рекомендуем","ar":"مميز"},
+  topApps:{"zh-CN":"热门软件","en":"Top apps","ja":"人気アプリ","ko":"인기 앱","es":"Apps populares","fr":"Applis populaires","de":"Top-Apps","pt":"Apps populares","ru":"Популярные приложения","ar":"أشهر التطبيقات"},
+  preview:{"zh-CN":"预览","en":"Preview","ja":"プレビュー","ko":"미리보기","es":"Vista previa","fr":"Aperçu","de":"Vorschau","pt":"Pré-visualização","ru":"Предпросмотр","ar":"معاينة"},
+  whatsNew:{"zh-CN":"最新动态","en":"What’s new","ja":"新着情報","ko":"새로운 소식","es":"Novedades","fr":"Nouveautés","de":"Neuigkeiten","pt":"Novidades","ru":"Что нового","ar":"الجديد"},
+  information:{"zh-CN":"信息","en":"Information","ja":"情報","ko":"정보","es":"Información","fr":"Informations","de":"Informationen","pt":"Informações","ru":"Информация","ar":"معلومات"},
+  developer:{"zh-CN":"开发者","en":"Developer","ja":"開発者","ko":"개발자","es":"Desarrollador","fr":"Développeur","de":"Entwickler","pt":"Desenvolvedor","ru":"Разработчик","ar":"المطوّر"},
+  compatibility:{"zh-CN":"兼容性","en":"Compatibility","ja":"互換性","ko":"호환성","es":"Compatibilidad","fr":"Compatibilité","de":"Kompatibilität","pt":"Compatibilidade","ru":"Совместимость","ar":"التوافق"},
+  size:{"zh-CN":"大小","en":"Size","ja":"サイズ","ko":"크기","es":"Tamaño","fr":"Taille","de":"Größe","pt":"Tamanho","ru":"Размер","ar":"الحجم"},
+  moreWord:{"zh-CN":"更多","en":"More","ja":"もっと見る","ko":"더 보기","es":"Más","fr":"Plus","de":"Mehr","pt":"Mais","ru":"Ещё","ar":"المزيد"},
+  lessWord:{"zh-CN":"收起","en":"Less","ja":"閉じる","ko":"접기","es":"Menos","fr":"Moins","de":"Weniger","pt":"Menos","ru":"Свернуть","ar":"أقل"},
+  autoCheck:{"zh-CN":"自动检查更新","en":"Automatically check for updates","ja":"更新を自動確認","ko":"업데이트 자동 확인","es":"Buscar actualizaciones automáticamente","fr":"Rechercher automatiquement les mises à jour","de":"Automatisch nach Updates suchen","pt":"Verificar atualizações automaticamente","ru":"Автоматически проверять обновления","ar":"التحقق تلقائيًا من التحديثات"},
+  account:{"zh-CN":"账户","en":"Account","ja":"アカウント","ko":"계정","es":"Cuenta","fr":"Compte","de":"Konto","pt":"Conta","ru":"Аккаунт","ar":"الحساب"},
+  myApps:{"zh-CN":"我的软件","en":"My apps","ja":"マイアプリ","ko":"내 앱","es":"Mis apps","fr":"Mes applis","de":"Meine Apps","pt":"Meus apps","ru":"Мои приложения","ar":"تطبيقاتي"},
+  pinnedResults:{"zh-CN":"我们的软件","en":"Our apps","ja":"自作アプリ","ko":"우리 앱","es":"Nuestras apps","fr":"Nos applis","de":"Unsere Apps","pt":"Nossos apps","ru":"Наши приложения","ar":"تطبيقاتنا"},
+  onlineResults:{"zh-CN":"全球软件","en":"Apps worldwide","ja":"世界のアプリ","ko":"전 세계 앱","es":"Apps del mundo","fr":"Applis du monde entier","de":"Apps weltweit","pt":"Apps do mundo","ru":"Приложения со всего мира","ar":"تطبيقات العالم"},
   pinnedNote:{"zh-CN":"置顶 · 以后上传的软件都会更新到这里","en":"Pinned · every app we ship lands here","ja":"固定 · 新作はここに追加","ko":"고정 · 새 앱은 여기에 추가","es":"Fijado · cada app nueva llega aquí","fr":"Épinglé · chaque nouveauté arrive ici","de":"Angeheftet · jede neue App landet hier","pt":"Fixado · cada app novo chega aqui","ru":"Закреплено · каждое новое приложение — сюда","ar":"مثبّت · كل تطبيق جديد يصل هنا"}
 };
 let lang = localStorage.getItem("gas-lang") || "zh-CN";
@@ -577,15 +672,18 @@ async function loadAuth(){
 function renderAccount(){
   const box = $("#account"); if (!box) return;
   if (authUser){
-    box.innerHTML = `<div class="acct">
+    box.innerHTML = `<button class="acctbtn" id="libraryBtn"><div class="acct">
       <img src="${esc(authUser.avatar_url)}${(authUser.avatar_url||"").startsWith("http") ? ((authUser.avatar_url).includes("?") ? "&" : "?") + "s=68" : ""}" alt="">
       <div><b>${esc(authUser.name || authUser.login)}</b>
-      <span>@${esc(authUser.login)}</span></div></div>
+      <span>@${esc(authUser.login)}</span></div></div></button>
       <button class="sidebtn" id="logoutBtn">${esc(extra("logout"))}</button>`;
+    $("#libraryBtn").onclick = () => { view = {kind:"library"}; render(); };
     $("#logoutBtn").onclick = logoutGithub;
   } else {
-    box.innerHTML = `<button class="loginbtn" id="loginBtn">${GH_ICON}${esc(extra("loginGithub"))}</button>`;
+    box.innerHTML = `<button class="loginbtn" id="loginBtn">${GH_ICON}${esc(extra("loginGithub"))}</button>
+      <button class="sidebtn" id="libraryBtn">${esc(extra("library"))}</button>`;
     $("#loginBtn").onclick = openLogin;
+    $("#libraryBtn").onclick = () => { view = {kind:"library"}; render(); };
   }
 }
 function openLogin(){
@@ -839,10 +937,14 @@ async function toggleStar(full, btn){
 let detailFull = "";
 
 const ICONS = {
-  discover:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>',
-  charts:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
-  updates:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg>',
-  cat:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/></svg>'};
+  explore:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+  create:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.5 4.5c2.8-1.8 6-1.6 6-1.6s.2 3.2-1.6 6c-1.5 2.3-4.4 3.4-6.4 3.4l-1.6-1.6c0-2 1.3-4.7 3.6-6.2Z"/><path d="m10.9 10.7-5.4 5.4c-.8.8-2.2 4-2.2 4s3.2-1.4 4-2.2l5.4-5.4"/></svg>',
+  work:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg>',
+  game:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 15c5-3.5 7-8.5 7-12-3.5 0-8.5 2-12 7l-2.5 6L12 15Z"/><circle cx="14.5" cy="9.5" r="1.8"/><path d="M5 15c-1.5.5-2.5 2-3 5 3-.5 4.5-1.5 5-3M9 19c-.5 1.5-2 2.5-5 3 .5-3 1.5-4.5 3-5"/></svg>',
+  dev:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m14.5 6.5 3-3 4 4-3 3M13 8l3 3M12.5 8.5 4 17l3 3 8.5-8.5M15 4l5 5"/></svg>',
+  cats:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>',
+  updates:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+  cat:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/></svg>'};
 function renderSide(){
   const u = ui();
   document.documentElement.lang = lang;
@@ -852,20 +954,22 @@ function renderSide(){
   $("#bsub").textContent = extra("versionLabel") + " " + VERSION;
   const us = $("#updsw"); us.textContent = "↓ " + extra("checkStoreUpdate");
   us.onclick = () => checkStoreUpdate(true);
-  $("#q").placeholder = clean(u.globalSearch).split("，")[0].split(",")[0];
+  $("#q").placeholder = extra("searchWord");
   const item = (kind, key, label, icon) =>
     `<button class="nav ${view.kind===kind && (view.key||"")===key ? "on":""}"
        data-nav="${kind}" data-key="${key}">${icon}${esc(label)}</button>`;
   $("#nav").innerHTML =
-    item("discover","",""+extra("discover"),ICONS.discover) +
-    item("charts","",""+clean(u.charts),ICONS.charts) +
-    `<button class="nav ${view.kind==="updates"?"on":""}" data-nav="updates" data-key="">${ICONS.updates}${esc(extra("updates"))}${updateCount()?`<span class="badge">${updateCount()}</span>`:""}</button>` +
-    (authUser ? item("starred","",extra("myStarred"),ICONS.cat) +
-                item("myrepos","",extra("myRepos"),ICONS.cat) : "") +
-    `<div class="sidehead">${esc(extra("ours"))}</div>` +
-    ["security","ai","productivity","system"].map(c =>
-      item("cat",c,u[c],ICONS.cat)).join("");
+    item("discover","",extra("navExplore"),ICONS.explore) +
+    item("section","ai",extra("navCreate"),ICONS.create) +
+    item("section","productivity",extra("navWork"),ICONS.work) +
+    item("section","game",extra("navGame"),ICONS.game) +
+    item("section","dev",extra("navDev"),ICONS.dev) +
+    item("categories","",extra("navCats"),ICONS.cats) +
+    `<button class="nav ${view.kind==="updates"?"on":""}" data-nav="updates" data-key="">${ICONS.updates}${esc(extra("navUpdates"))}${updateCount()?`<span class="badge">${updateCount()}</span>`:""}</button>` +
+    (authUser ? item("starred","",extra("myStarred"),ICONS.explore) +
+                item("myrepos","",extra("myRepos"),ICONS.cats) : "");
   document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => {
+    if (b.dataset.nav === "charts" || b.dataset.nav === "section") chartId = b.dataset.key || "top";
     view = {kind:b.dataset.nav, key:b.dataset.key}; render(); });
   const sel = $("#lang");
   sel.innerHTML = CATALOG.langs.map(l =>
@@ -1126,7 +1230,22 @@ function pageDiscover(){
   const cats = ["security","ai","productivity","system"];
   const ours = CATALOG.apps.filter(a => platformFilter === "all"
     || pinnedPlatforms(a).includes(platformFilter));
-  return `<h1>${esc(extra("discover"))}</h1><p class="lede">${esc(clean(u.sub))}</p>
+  const tiles = CATALOG.apps.slice(0,6).map(a => iconHTML(a)).join("");
+  const aiIcons = CATALOG.apps.filter(a => a.cat === "ai").slice(0,3).map(a => iconHTML(a)).join("");
+  return `<div class="hero">
+      <div><div class="eyebrow">${esc(extra("heroEyebrow"))}</div>
+      <h2>${esc(extra("heroTitle"))}</h2><p>${esc(extra("heroSub"))}</p></div>
+      <div class="tiles">${tiles}</div></div>
+    <div class="cards">
+      <button class="ecard" data-navcat="ai"><div style="flex:1">
+        <div class="eyebrow">${esc(extra("editors"))}</div>
+        <h3>${esc(extra("editorsTitle"))}</h3><p>${esc(extra("editorsSub"))}</p></div>
+        <div class="eicons">${aiIcons}</div></button>
+      <button class="ecard alt" data-chart="top"><div style="flex:1">
+        <div class="eyebrow">${esc(extra("tips"))}</div>
+        <h3>${esc(extra("tipsTitle"))}</h3><p>${esc(extra("tipsSub"))}</p></div>
+        <div class="eicons">${CATALOG.apps.slice(6,9).map(a => iconHTML(a)).join("")}</div></button>
+    </div>
     ${platBar()}
     <section><div class="sec-head"><h2>${esc(extra("ours"))}</h2>
       <span class="hint">${esc(extra("pinnedNote"))}</span></div>
@@ -1158,6 +1277,46 @@ function updateMeta(st){
         : st.present ? extra("unknownVer")+" · "
         : extra("notDownloaded")+" · "}${extra("latestVer")} v${st.latest}${st.has ? " · "+extra("hasUpdate") : st.current ? " · "+extra("upToDate") : ""}`;
 }
+
+function sectionTitle(key){ return extra({ai:"navCreate",productivity:"navWork",game:"navGame",dev:"navDev"}[key] || "navExplore"); }
+function pageSection(key){
+  const u = ui();
+  const cats = key === "dev" ? ["security","system"] : [key];
+  const featured = CATALOG.apps.filter(a => cats.includes(a.cat)).slice(0,6);
+  return `<h1>${esc(sectionTitle(key))}</h1><p class="lede">${esc(extra("categoriesSub"))}</p>
+    ${platBar()}
+    ${featured.length ? `<section><div class="sec-head"><h2>${esc(extra("featuredIn"))}</h2></div>
+      <div class="grid">${featured.map(pinnedRow).join("")}</div></section>` : ""}
+    <section><div class="sec-head"><h2>${esc(extra("topApps"))}</h2>
+      <span class="hint">${esc(clean(u.explore))}</span></div>
+      <div id="chartList"><p class="note">${esc(u.loading)}</p></div>
+      <button class="more" id="chartMore" hidden>${esc(u.loadMore)}</button></section>${footer()}`;
+}
+function pageCategories(){
+  const u = ui();
+  const tiles = CATALOG.charts.map(c => `<button class="cattile" data-chart="${c.id}">
+      <b>${esc(clean(u["chart_"+c.id] || c.id))}</b><span>${esc(extra("topApps"))}</span></button>`).join("")
+    + ["security","ai","productivity","system"].map(c => `<button class="cattile" data-navcat="${c}">
+      <b>${esc(u[c])}</b><span>${esc(extra("ours"))}</span></button>`).join("");
+  return `<h1>${esc(extra("navCats"))}</h1><p class="lede">${esc(extra("categoriesSub"))}</p>
+    <div class="catgrid">${tiles}</div>${footer()}`;
+}
+function pageLibrary(){
+  const mine = CATALOG.apps.filter(a => isInstalled(a.id) || isDownloaded(a.id));
+  const online = installedOnlineRepos();
+  return `<h1>${esc(extra("library"))}</h1>
+    <p class="lede">${authUser ? "@"+esc(authUser.login)+" · " : ""}${esc(extra("librarySub"))}</p>
+    ${authUser ? `<div class="tabs"><button class="tab" data-library="starred">${esc(extra("myStarred"))}</button>
+      <button class="tab" data-library="myrepos">${esc(extra("myRepos"))}</button></div>`
+      : `<div class="updbar"><button class="get big" id="libraryLogin">${esc(extra("loginGithub"))}</button></div>`}
+    <section><div class="sec-head"><h2>${esc(extra("myApps"))}</h2></div>
+      ${mine.length ? `<div class="grid">${mine.map(pinnedRow).join("")}</div>` : `<p class="note">${esc(ui().empty)}</p>`}
+      ${online.length ? online.map(full => `<div class="row" data-repo="${esc(full)}" role="button" tabindex="0">
+        <div class="icon">${esc(full.split("/")[1].slice(0,2).toUpperCase())}</div>
+        <div class="rmid"><div class="rname" data-tr-name="${esc(full)}">${esc(nameFor(full))}</div>
+        <div class="rtag">${esc(full)}</div><div class="rmeta">${esc(extra("installedLabel"))}</div></div>${repoButtons(full)}</div>`).join("") : ""}
+    </section>${footer()}`;
+}
 function pageUpdates(){
   const n = updateCount();
   const rows = CATALOG.apps.map(a => {
@@ -1177,6 +1336,7 @@ function pageUpdates(){
         <div class="rmeta ${st.has?"st-upd":""}">${esc(updateMeta(st))}</div></div>${repoButtons(full)}</div>`;
   }).join("");
   return `<h1>${esc(extra("updates"))}</h1><p class="lede">${esc(extra("updatesNote"))}</p>
+    <label class="switchrow"><input type="checkbox" id="autoCheck" ${localStorage.getItem("gas-auto-check") === "0" ? "" : "checked"}>${esc(extra("autoCheck"))}</label>
     <div class="updbar">
       <button class="get big" id="checkAll">${esc(extra("checkAppUpdates"))}</button>
       ${n?`<button class="ghost" id="updateAll">${esc(extra("updateAll"))} (${n})</button>`:""}
@@ -1184,17 +1344,24 @@ function pageUpdates(){
     <section><div>${rows}</div></section>${footer()}`;
 }
 function pageSearch(){
-  const u = ui();
+  const u = ui(), q = searchState.q.toLowerCase();
+  const mine = CATALOG.apps.filter(a => [a.id, appName(a), tagline(a), appDesc(a)].join(" ").toLowerCase().includes(q));
   return `<h1>${esc(u.searchBtn)}</h1><p class="lede">“${esc(searchState.q)}” · ${esc(u.searchHint)}</p>
     ${platBar()}
-    <section><div id="searchList"><p class="note">${esc(u.loading)}</p></div>
+    ${mine.length ? `<section><div class="sec-head"><h2>${esc(extra("pinnedResults"))}</h2></div>
+      <div class="grid">${mine.map(pinnedRow).join("")}</div></section>` : ""}
+    <section><div class="sec-head"><h2>${esc(extra("onlineResults"))}</h2></div>
+    <div id="searchList"><p class="note">${esc(u.loading)}</p></div>
     <button class="more" id="searchMore" hidden>${esc(u.loadMore)}</button></section>${footer()}`;
 }
 function render(){
   detailOpen = false;
   renderSide();
   const page = $("#page");
-  page.innerHTML = storeBanner() + (view.kind === "cat" ? pageCat(view.key)
+  page.innerHTML = storeBanner() + (view.kind === "section" ? pageSection(view.key)
+    : view.kind === "categories" ? pageCategories()
+    : view.kind === "library" ? pageLibrary()
+    : view.kind === "cat" ? pageCat(view.key)
     : view.kind === "updates" ? pageUpdates()
     : view.kind === "charts" ? pageCharts()
     : view.kind === "search" ? pageSearch()
@@ -1207,14 +1374,20 @@ function render(){
   bindRows(page);
   page.querySelectorAll("[data-chart]").forEach(b => b.onclick = () => {
     chartId = b.dataset.chart; view = {kind:"charts"}; render(); });
+  page.querySelectorAll("[data-navcat]").forEach(b => b.onclick = () => {
+    view = {kind:"cat", key:b.dataset.navcat}; render(); });
+  page.querySelectorAll("[data-library]").forEach(b => b.onclick = () => { view = {kind:b.dataset.library}; render(); });
+  const ll = $("#libraryLogin"); if (ll) ll.onclick = openLogin;
   if (view.kind === "updates"){
+    const ac = $("#autoCheck");
+    if (ac) ac.onchange = () => localStorage.setItem("gas-auto-check", ac.checked ? "1" : "0");
     const ca = $("#checkAll"); if (ca) ca.onclick = () => checkAppUpdates(true, true);
     const ua = $("#updateAll"); if (ua) ua.onclick = () => updateAllApps(ua);
-    if (!appChecked && localLoaded) checkAppUpdates(false, false);
+    if (!appChecked && localLoaded && localStorage.getItem("gas-auto-check") !== "0") checkAppUpdates(false, false);
   }
   if (view.kind === "starred" || view.kind === "myrepos")
     loadMine(view.kind);
-  if (view.kind === "charts") loadChart(1, false);
+  if (view.kind === "charts" || view.kind === "section") loadChart(1, false);
   if (view.kind === "search") loadSearch(1, false);
 }
 
@@ -1282,6 +1455,7 @@ $("#q").addEventListener("keydown", e => {
   searchState = {q}; view = {kind:"search"}; render();
 });
 
+
 /* ---------- detail ---------- */
 function detailShell(head, body){
   detailOpen = true;
@@ -1292,8 +1466,9 @@ function detailShell(head, body){
   bindRows($("#page"));
 }
 function infoGrid(pairs){
-  return `<section><dl class="info">${pairs.filter(p=>p[1]).map(p =>
-    `<div><dt>${esc(p[0])}</dt><dd>${esc(p[1])}</dd></div>`).join("")}</dl></section>`;
+  return `<section><div class="sec-head"><h2>${esc(extra("information"))}</h2></div>
+    <dl class="info">${pairs.filter(p=>p[1]).map(p =>
+    `<div><dt>${esc(p[0])}</dt><dd ${p[2] ? `id="${esc(p[2])}"` : ""}>${esc(p[1])}</dd></div>`).join("")}</dl></section>`;
 }
 function codeSection(full){
   return `<section><div class="sec-head"><h2>${esc(ui().files)}</h2></div>
@@ -1323,6 +1498,41 @@ async function loadCode(full, path){
     }
   } catch(e){ box.innerHTML = apiError(e); }
 }
+
+function previewSection(cards){
+  if (!cards.length) return "";
+  return `<section><div class="sec-head"><h2>${esc(extra("preview"))}</h2></div>
+    <div class="preview">${cards.join("")}</div></section>`;
+}
+function whatsNewSection(){
+  return `<section><div class="sec-head"><h2>${esc(extra("whatsNew"))}</h2>
+    <span class="hint" id="releaseHint"></span></div>
+    <div id="releaseBox"><p class="note">${esc(ui().loading)}</p></div></section>`;
+}
+async function loadReleaseInfo(full){
+  const box = $("#releaseBox"); if (!box) return;
+  try {
+    const rel = await gh(`${API}/repos/${full}/releases/latest`);
+    if (!$("#releaseBox")) return;
+    const asset = pickAsset(rel.assets, detectOS());
+    const size = asset && asset.size ? (asset.size / 1048576).toFixed(1) + " MB" : "";
+    const hint = $("#releaseHint");
+    if (hint) hint.textContent = [rel.tag_name, (rel.published_at || "").slice(0,10), size].filter(Boolean).join(" · ");
+    const body = String(rel.body || rel.name || "").trim().slice(0, 1200);
+    box.innerHTML = body ? `<p class="desc">${esc(body)}</p>` : `<p class="note">${esc(ui().empty)}</p>`;
+    const sizeEl = $("#infoSize"); if (sizeEl && size) sizeEl.textContent = size;
+  } catch(e){ if ($("#releaseBox")) box.innerHTML = `<p class="note">${esc(ui().noRelease)}</p>`; }
+}
+function descSection(text){
+  const long = String(text || "").length > 220;
+  return `<section><p class="desc ${long ? "clamp" : ""}" id="detailDesc">${esc(text)}</p>
+    ${long ? `<button class="morebtn" id="descMore">${esc(extra("moreWord"))}</button>` : ""}</section>`;
+}
+function bindDescMore(){
+  const b = $("#descMore"); if (!b) return;
+  b.onclick = () => { const d = $("#detailDesc"), on = d.classList.toggle("clamp");
+    b.textContent = extra(on ? "moreWord" : "lessWord"); };
+}
 function openPinned(id){
   detailReopen = () => openPinned(id);
   const a = CATALOG.apps.find(x => x.id === id); if (!a) return;
@@ -1336,15 +1546,18 @@ function openPinned(id){
       <a class="ghost" href="${esc(a.releases)}" target="_blank" rel="noopener">${esc(u.releases)}</a>
       <button class="ghost" id="starBtn">${esc(extra("starBtn"))}</button></div>
     </div></div>`,
-    `<section><p class="desc">${esc(appDesc(a))}</p></section>
+    `${previewSection(appFeat(a).slice(0,6).map(f => `<div class="pcard">${iconHTML(a)}<b>${esc(f)}</b><p>${esc(tagline(a))}</p></div>`))}
+     ${descSection(appDesc(a))}
      <section><div class="sec-head"><h2>${esc(u.features)}</h2></div>
        <ul class="feats">${appFeat(a).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>
-     ${safetyPanel(pinnedSafety(a.id))}
-     ${infoGrid([[extra("ours"), u[a.cat]],[u.license,"MIT"],[u.lang,"10"],[u.pinnedBadge, extra("ours")]])}
      ${commentsSection(full)}
+     ${whatsNewSection()}
+     ${safetyPanel(pinnedSafety(a.id))}
+     ${infoGrid([[extra("developer"), CATALOG.owner],[extra("compatibility"), pinnedPlatforms(a).join(" · ")],
+       [extra("size"), "—", "infoSize"],[u.license,"MIT"],[u.lang,"10"],[extra("ours"), u[a.cat]]])}
      ${codeSection(full)}`);
-  bindStarBtn(full);
-  loadComments(full);
+  bindStarBtn(full); bindDescMore();
+  loadComments(full); loadReleaseInfo(full);
   loadCode(full, "");
 }
 async function openRepo(full){
@@ -1370,12 +1583,19 @@ async function openRepo(full){
        <a class="ghost" href="${esc(r.html_url)}/releases" target="_blank" rel="noopener">${esc(u.releases)}</a>
        <button class="ghost" id="starBtn">${esc(extra("starBtn"))}</button></div>
        </div></div>`,
-      `${safetyPanel(audit)}
-       ${infoGrid([[u.stars, fmt(r.stargazers_count)],[u.forks, fmt(r.forks_count)],
-        [u.language, r.language||""],[u.license, (r.license||{}).spdx_id||""],
-        [u.updated, (r.updated_at||"").slice(0,10)]])}
+      `${previewSection([
+         [fmt(r.stargazers_count), u.stars],[fmt(r.forks_count), u.forks],
+         [r.language || "—", u.language],[(r.license||{}).spdx_id || "—", u.license]
+       ].map(x => `<div class="pcard"><div class="icon"><img src="${esc(r.owner.avatar_url)}&s=124" alt=""></div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`))}
+       ${descSection(descFor(full) || r.description || u.noDesc)}
        ${commentsSection(full)}
-     ${codeSection(full)}`);
+       ${whatsNewSection()}
+       ${safetyPanel(audit)}
+       ${infoGrid([[extra("developer"), r.owner.login],[extra("compatibility"), repoPlatforms(r).join(" · ")],
+         [extra("size"), "—", "infoSize"],[u.stars, fmt(r.stargazers_count)],[u.forks, fmt(r.forks_count)],
+         [u.language, r.language||""],[u.license, (r.license||{}).spdx_id||""],
+         [u.updated, (r.updated_at||"").slice(0,10)]])}
+       ${codeSection(full)}`);
     const tg = $("#trToggle");
     if (tg){ let showingOrig = false;
       tg.onclick = () => { showingOrig = !showingOrig;
@@ -1388,8 +1608,8 @@ async function openRepo(full){
           nameEl.textContent = showingOrig ? (ONLINE_NAME[full] || full)
                                            : nameFor(full); }
         tg.textContent = extra(showingOrig ? "showTranslated" : "showOriginal"); }; }
-    bindStarBtn(full);
-    loadComments(full);
+    bindStarBtn(full); bindDescMore();
+    loadComments(full); loadReleaseInfo(full);
     translateOnline([r]);
     loadCode(full, "");
   } catch(e){ detailShell(apiError(e), ""); }
@@ -1846,16 +2066,19 @@ async function checkStoreUpdate(manual){
 }
 
 const _params = new URLSearchParams(location.search);
-if (_params.get("view") === "charts") view = {kind:"charts"};
-if (_params.get("view") === "updates") view = {kind:"updates"};
+if (["charts","updates","categories","library"].includes(_params.get("view")))
+  view = {kind:_params.get("view")};
+if (_params.get("view") === "section")
+  view = {kind:"section", key:_params.get("section") || "ai"};
 if (_params.get("chart")) chartId = _params.get("chart");
+if (view.kind === "section") chartId = view.key;
 render();
 if (_params.get("detail")) openPinned(_params.get("detail"));
 if (DESKTOP) setInterval(() => fetch("/__ping").catch(()=>{}), 4000);
 checkStoreUpdate(false);  // auto-check on open; offline never blocks
 // local installed/downloaded state first, then compare with latest —
 // checking before localApps loaded made installed apps look absent
-loadLocalApps().then(() => checkAppUpdates(false, false));
+loadLocalApps().then(() => { if (localStorage.getItem("gas-auto-check") !== "0") checkAppUpdates(false, false); });
 loadAuth();  // restore GitHub login (sidebar + reviews)
 </script>
 </body>

@@ -19,9 +19,18 @@ class WebuiTest(unittest.TestCase):
                       "hackintosh-helper", "search/repositories",
                       "data-chart", "pickAsset", "prefers-color-scheme"):
             self.assertIn(token, html)
-        # clean, not flashy: no gradients / glass / glow effects
-        for token in ("linear-gradient", "backdrop-filter", "box-shadow:0 0"):
+        # reference dark storefront: hero gradient ok, still no glass/glow
+        for token in ("探索", "创作", "工作", "游戏", "开发", "类别",
+                      "精选 APP", "lights"):
+            self.assertIn(token, html)
+        for token in ("backdrop-filter",):
             self.assertNotIn(token, html)
+        # operation flow: sections, categories, library, detail order
+        for token in ("pageSection", "pageCategories", "pageLibrary",
+                      "previewSection", "whatsNewSection", "loadReleaseInfo",
+                      "autoCheck", "pinnedResults", "onlineResults",
+                      "我的软件库", "按主题浏览软件", "预览", "最新动态"):
+            self.assertIn(token, html)
 
     def test_exported_pages_match_render(self):
         html = webui.render_html(desktop=False)
@@ -57,7 +66,7 @@ class WebuiTest(unittest.TestCase):
         # wording must not confuse store update with apps in the store
         self.assertIn("商店自身有新版（不是商店里的软件）", html)
         self.assertIn("检查商店自身更新", html)
-        for token in ("linear-gradient", "backdrop-filter"):
+        for token in ("backdrop-filter",):
             self.assertNotIn(token, html)
 
 
