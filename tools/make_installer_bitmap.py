@@ -26,7 +26,7 @@ def font(size):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--version", default="0.10.6")
+    parser.add_argument("--version", default="0.10.9")
     parser.add_argument("--welcome", default=str(ROOT / "installer" / "welcome.bmp"))
     parser.add_argument("--header", default=str(ROOT / "installer" / "header.bmp"))
     args = parser.parse_args()

@@ -106,6 +106,8 @@ section{margin-top:38px}
   border-radius:999px;padding:6px 20px;min-width:74px}
 .get:hover{background:var(--hover)}
 .get:disabled{color:var(--sub);cursor:default}
+.get.armed{background:var(--link);color:#fff}
+.get .ring{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-inline-end:7px;background:conic-gradient(var(--link) calc(var(--p,0)*1%),var(--pill) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
 .rank{width:26px;flex:0 0 26px;text-align:center;font-size:17px;font-weight:600;color:var(--sub)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .tab{padding:6px 15px;border-radius:999px;background:var(--pill);font-size:13px;font-weight:500}
@@ -248,6 +250,18 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
 @media(max-width:900px){.catgrid{grid-template-columns:1fr 1fr}}
 .platbadge{display:inline-block;background:var(--pill);color:var(--sub);font-size:11px;
   font-weight:600;border-radius:999px;padding:1px 8px;margin-inline-end:4px}
+
+/* ---------- account page / switch account ---------- */
+.accthero{display:flex;align-items:center;gap:20px;margin:8px 0 6px}
+.accthero img,.accthero .noavatar{width:92px;height:92px;border-radius:50%;flex:0 0 92px;background:var(--pill)}
+.accthero .noavatar{background:var(--pill);color:var(--sub);display:flex;align-items:center;justify-content:center}
+.accthero h1{margin:0}.accthero .lede{margin-top:4px}
+.acctactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.acctrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:13px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.acctrow img{width:36px;height:36px;border-radius:50%}
+.acctrow .grow{flex:1}.acctrow .sub{color:var(--sub);font-size:13px;display:block;margin-top:2px}
+.acctrow .chev{color:var(--sub);font-size:18px}
 /* ---------- GitHub account ---------- */
 #account{margin:14px 2px 10px;border-top:1px solid var(--line);padding-top:12px}
 .acct{display:flex;align-items:center;gap:9px;padding:2px 8px 8px}
@@ -276,6 +290,87 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
   color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;
   transition:.22s ease;max-width:82vw;text-align:center;z-index:9}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- motion system (fluid, interruptible, spring-feel) ----------
+   One shared vocabulary: instant press feedback, ~0.22s micro motion,
+   ~0.36s page motion, long feather settle, no bounce on navigation. */
+:root{--ease:cubic-bezier(.32,.72,0,1);--ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.25,.64,1);--dur-press:.1s;--dur-micro:.22s;--dur-page:.36s}
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+#main{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#55555a transparent}
+#main::-webkit-scrollbar,#side::-webkit-scrollbar{width:8px}
+#main::-webkit-scrollbar-thumb,#side::-webkit-scrollbar-thumb{background:#55555a;border-radius:99px}
+.page{animation:none}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px) scale(.997)}to{opacity:1;transform:none}}
+@keyframes detailIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page.enter{animation:pageIn var(--dur-page) var(--ease)}
+.page.enter-detail{animation:detailIn var(--dur-page) var(--ease)}
+.page.enter .stagger,.page.enter-detail .stagger{animation:riseIn .42s var(--ease) both;
+  animation-delay:calc(var(--i,0)*32ms)}
+/* sidebar */
+.nav,.sidebtn,.acctbtn{transition:background var(--dur-micro) var(--ease),color var(--dur-micro) var(--ease),transform var(--dur-press) var(--ease-out)}
+.nav svg{transition:transform var(--dur-micro) var(--ease-spring)}
+.nav:hover svg{transform:scale(1.12)}
+.nav:active,.sidebtn:active,.acctbtn:active{transform:scale(.975)}
+.nav .badge{animation:pop .3s var(--ease-spring)}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.searchbox input{transition:box-shadow var(--dur-micro) var(--ease),background var(--dur-micro) var(--ease)}
+.searchbox:focus-within input{box-shadow:0 0 0 3px rgba(10,132,255,.45);background:#45454a}
+.searchbox svg{transition:opacity var(--dur-micro) var(--ease),color var(--dur-micro) var(--ease)}
+.searchbox:focus-within svg{opacity:1;color:var(--link)}
+.lights i{transition:transform var(--dur-micro) var(--ease-spring)}
+.lights:hover i{transform:scale(1.18)}
+/* buttons: respond on press, settle with spring */
+.get,.tab,.platbar button,.starpill,.ghost,.loginbtn,.more,.back,.morebtn{
+  transition:background var(--dur-micro) var(--ease),color var(--dur-micro) var(--ease),
+  opacity var(--dur-micro) var(--ease),transform var(--dur-press) var(--ease-out),
+  box-shadow var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease)}
+.get:active,.tab:active,.platbar button:active,.starpill:active,.ghost:active,.loginbtn:active{transform:scale(.93)}
+.get.armed{animation:pop .32s var(--ease-spring)}
+.get .ring{transition:--p .35s var(--ease-out)}
+.tab.on,.platbar button.on{animation:pop .28s var(--ease-spring)}
+.star-pick button{transition:transform var(--dur-micro) var(--ease-spring),color var(--dur-micro) var(--ease)}
+.star-pick button:hover{transform:scale(1.3) rotate(-8deg)}
+.star-pick button:active{transform:scale(.9)}
+/* rows + cards lift toward the pointer, press back down */
+.row{transition:background var(--dur-micro) var(--ease);border-radius:10px}
+.row:hover{background:rgba(255,255,255,.035)}
+.row .icon{transition:transform var(--dur-micro) var(--ease-spring),box-shadow var(--dur-micro) var(--ease)}
+.row:hover .icon{transform:scale(1.055);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.row:active .icon{transform:scale(.97)}
+.ecard,.cattile,.pcard,.acctrow{transition:transform var(--dur-micro) var(--ease),background var(--dur-micro) var(--ease),box-shadow var(--dur-micro) var(--ease)}
+.ecard:hover,.cattile:hover,.pcard:hover{transform:translateY(-3px) scale(1.004);box-shadow:0 14px 34px rgba(0,0,0,.38)}
+.ecard:active,.cattile:active,.pcard:active{transform:translateY(0) scale(.99)}
+.ecard .eicons{transition:transform .45s var(--ease)}
+.ecard:hover .eicons{transform:translateY(-50%) scale(1.045) rotate(-2deg)}
+.hero .tiles .icon{transition:transform .5s var(--ease)}
+.hero:hover .tiles .icon:nth-child(1){transform:rotate(-3deg) translateY(2px)}
+.hero:hover .tiles .icon:nth-child(2){transform:rotate(1deg) translateY(-26px)}
+.hero:hover .tiles .icon:nth-child(3){transform:rotate(4deg) translateY(-10px)}
+.hero:hover .tiles .icon:nth-child(4){transform:rotate(2deg) translateY(0)}
+.hero:hover .tiles .icon:nth-child(5){transform:rotate(-2deg) translateY(-18px)}
+.hero:hover .tiles .icon:nth-child(6){transform:rotate(-4deg) translateY(4px)}
+.preview{scroll-behavior:smooth;overscroll-behavior-x:contain}
+.dicon{animation:pop .45s var(--ease-spring)}
+.safebar i{transition:width .7s var(--ease)}
+.banner.show{animation:riseIn .35s var(--ease)}
+/* sheet + toast present from their trigger, spring settle */
+.modal{display:flex;opacity:0;visibility:hidden;transition:opacity .24s var(--ease),visibility 0s linear .24s}
+.modal.show{opacity:1;visibility:visible;transition:opacity .24s var(--ease)}
+.modal .sheet{transform:translateY(22px) scale(.965);opacity:.6;
+  transition:transform .38s var(--ease),opacity .24s var(--ease)}
+.modal.show .sheet{transform:none;opacity:1}
+#toast{transition:opacity .24s var(--ease),transform .34s var(--ease-spring)}
+/* loading shimmer */
+.note{animation:notePulse 1.4s var(--ease) infinite}
+@keyframes notePulse{0%,100%{opacity:.55}50%{opacity:1}}
+/* honour system reduce-motion: crossfade only, no travel */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .page.enter .stagger,.page.enter-detail .stagger{animation:none}
+}
 @media(max-width:820px){#side{display:none}.grid{grid-template-columns:1fr}
   .page{padding:24px 20px 48px}.info{grid-template-columns:1fr 1fr}}
 </style>
@@ -445,6 +540,17 @@ const EXTRA = {
   myApps:{"zh-CN":"我的软件","en":"My apps","ja":"マイアプリ","ko":"내 앱","es":"Mis apps","fr":"Mes applis","de":"Meine Apps","pt":"Meus apps","ru":"Мои приложения","ar":"تطبيقاتي"},
   pinnedResults:{"zh-CN":"我们的软件","en":"Our apps","ja":"自作アプリ","ko":"우리 앱","es":"Nuestras apps","fr":"Nos applis","de":"Unsere Apps","pt":"Nossos apps","ru":"Наши приложения","ar":"تطبيقاتنا"},
   onlineResults:{"zh-CN":"全球软件","en":"Apps worldwide","ja":"世界のアプリ","ko":"전 세계 앱","es":"Apps del mundo","fr":"Applis du monde entier","de":"Apps weltweit","pt":"Apps do mundo","ru":"Приложения со всего мира","ar":"تطبيقات العالم"},
+  switchAccount:{"zh-CN":"切换账户", "en":"Switch account", "ja":"アカウントを切り替え", "ko":"계정 전환", "es":"Cambiar de cuenta", "fr":"Changer de compte", "de":"Konto wechseln", "pt":"Trocar de conta", "ru":"Сменить аккаунт", "ar":"تبديل الحساب"},
+  loginOther:{"zh-CN":"登录其他账户", "en":"Sign in with another account", "ja":"別のアカウントでログイン", "ko":"다른 계정으로 로그인", "es":"Iniciar sesión con otra cuenta", "fr":"Se connecter avec un autre compte", "de":"Mit anderem Konto anmelden", "pt":"Entrar com outra conta", "ru":"Войти с другим аккаунтом", "ar":"تسجيل الدخول بحساب آخر"},
+  switchTitle:{"zh-CN":"切换商店账户", "en":"Switch store account", "ja":"ストアアカウントを切り替え", "ko":"스토어 계정 전환", "es":"Cambiar la cuenta de la tienda", "fr":"Changer le compte de la boutique", "de":"Store-Konto wechseln", "pt":"Trocar a conta da loja", "ru":"Смена аккаунта магазина", "ar":"تبديل حساب المتجر"},
+  switchStep1:{"zh-CN":"1. 先退出当前账户", "en":"1. Sign out of the current account first", "ja":"1. まず現在のアカウントからログアウト", "ko":"1. 먼저 현재 계정에서 로그아웃", "es":"1. Cierra sesión de la cuenta actual", "fr":"1. Déconnectez d'abord le compte actuel", "de":"1. Zuerst vom aktuellen Konto abmelden", "pt":"1. Saia da conta atual primeiro", "ru":"1. Сначала выйдите из текущего аккаунта", "ar":"1. سجّل الخروج من الحساب الحالي أولًا"},
+  switchStep2:{"zh-CN":"2. 再登录另一个 GitHub 账户（点星、评论、我的仓库随新账户）", "en":"2. Then sign in with another GitHub account (stars, reviews and your repos follow the new account)", "ja":"2. 別のGitHubアカウントでログイン（スター・レビュー・自分のリポジトリは新しいアカウントに従います）", "ko":"2. 다른 GitHub 계정으로 로그인(별표·리뷰·내 저장소는 새 계정을 따릅니다)", "es":"2. Inicia sesión con otra cuenta de GitHub (favoritos, reseñas y tus repos siguen a la nueva cuenta)", "fr":"2. Connectez-vous avec un autre compte GitHub (étoiles, avis et vos dépôts suivent le nouveau compte)", "de":"2. Mit anderem GitHub-Konto anmelden (Sterne, Bewertungen und deine Repos folgen dem neuen Konto)", "pt":"2. Entre com outra conta do GitHub (favoritos, avaliações e seus repos seguem a nova conta)", "ru":"2. Войдите с другим аккаунтом GitHub (звёзды, отзывы и ваши репозитории — за новым аккаунтом)", "ar":"2. سجّل الدخول بحساب GitHub آخر (النجوم والتقييمات ومستودعاتك تتبع الحساب الجديد)"},
+  switchNote:{"zh-CN":"已安装、已下载的软件不会被删除，更新检测照常。商店只切换登录账户，不会要你的密码。", "en":"Installed and downloaded apps stay on this computer and update checks keep working. Only the signed-in account changes; the store never asks for your password.", "ja":"インストール済み・ダウンロード済みアプリは削除されず、更新確認もそのままです。切り替わるのはログインアカウントだけ。パスワードは決して聞きません。", "ko":"설치·다운로드한 앱은 삭제되지 않고 업데이트 확인도 그대로입니다. 로그인 계정만 바뀌며 비밀번호는 절대 묻지 않습니다.", "es":"Las apps instaladas y descargadas no se borran y las actualizaciones siguen igual. Solo cambia la cuenta; nunca pedimos tu contraseña.", "fr":"Les applis installées et téléchargées restent en place et les mises à jour continuent. Seul le compte change ; nous ne demandons jamais votre mot de passe.", "de":"Installierte und heruntergeladene Apps bleiben erhalten, Update-Prüfung läuft weiter. Nur das Konto wechselt; dein Passwort fragen wir nie.", "pt":"Apps instalados e baixados não são apagados e as atualizações continuam. Só a conta muda; nunca pedimos sua senha.", "ru":"Установленные и скачанные приложения не удаляются, проверка обновлений работает как прежде. Меняется только аккаунт; пароль мы никогда не спрашиваем.", "ar":"التطبيقات المثبّتة والمنزّلة لا تُحذف ويستمر التحقق من التحديثات. يتغيّر الحساب فقط؛ لا نطلب كلمة المرور أبدًا."},
+  switchConfirm:{"zh-CN":"退出并登录其他账户", "en":"Sign out and switch account", "ja":"ログアウトして切り替え", "ko":"로그아웃하고 전환", "es":"Cerrar sesión y cambiar", "fr":"Se déconnecter et changer", "de":"Abmelden und wechseln", "pt":"Sair e trocar de conta", "ru":"Выйти и сменить аккаунт", "ar":"تسجيل الخروج والتبديل"},
+  currentAccount:{"zh-CN":"当前账户", "en":"Current account", "ja":"現在のアカウント", "ko":"현재 계정", "es":"Cuenta actual", "fr":"Compte actuel", "de":"Aktuelles Konto", "pt":"Conta atual", "ru":"Текущий аккаунт", "ar":"الحساب الحالي"},
+  recentAccounts:{"zh-CN":"最近用过的账户", "en":"Recently used accounts", "ja":"最近使ったアカウント", "ko":"최근 사용한 계정", "es":"Cuentas recientes", "fr":"Comptes récents", "de":"Zuletzt verwendete Konten", "pt":"Contas recentes", "ru":"Недавние аккаунты", "ar":"الحسابات المستخدمة مؤخرًا"},
+  notSignedIn:{"zh-CN":"未登录", "en":"Not signed in", "ja":"未ログイン", "ko":"로그인 안 됨", "es":"Sin iniciar sesión", "fr":"Non connecté", "de":"Nicht angemeldet", "pt":"Não conectado", "ru":"Вы не вошли", "ar":"غير مسجّل الدخول"},
+  accountHint:{"zh-CN":"点左下角账户可查看账户页；切换账户先退出、再登录另一个。", "en":"Tap the account at bottom-left for the account page; to switch, sign out, then sign in with another account.", "ja":"左下のアカウントでアカウントページへ。切り替えはログアウトして別アカウントでログイン。", "ko":"왼쪽 아래 계정을 눌러 계정 페이지로. 전환은 로그아웃 후 다른 계정 로그인.", "es":"Toca la cuenta abajo a la izquierda para ver la página de cuenta; para cambiar, cierra sesión e inicia con otra.", "fr":"Touchez le compte en bas à gauche pour la page du compte ; pour changer, déconnectez-vous puis connectez un autre compte.", "de":"Unten links aufs Konto tippen für die Kontoseite; zum Wechseln abmelden und mit anderem Konto anmelden.", "pt":"Toque na conta no canto inferior esquerdo para a página da conta; para trocar, saia e entre com outra.", "ru":"Нажмите аккаунт внизу слева для страницы аккаунта; для смены выйдите и войдите с другим.", "ar":"اضغط الحساب أسفل اليسار لصفحة الحساب؛ للتبديل سجّل الخروج ثم ادخل بحساب آخر."},
   pinnedNote:{"zh-CN":"置顶 · 以后上传的软件都会更新到这里","en":"Pinned · every app we ship lands here","ja":"固定 · 新作はここに追加","ko":"고정 · 새 앱은 여기에 추가","es":"Fijado · cada app nueva llega aquí","fr":"Épinglé · chaque nouveauté arrive ici","de":"Angeheftet · jede neue App landet hier","pt":"Fixado · cada app novo chega aqui","ru":"Закреплено · каждое новое приложение — сюда","ar":"مثبّت · كل تطبيق جديد يصل هنا"}
 };
 let lang = localStorage.getItem("gas-lang") || "zh-CN";
@@ -633,6 +739,14 @@ async function translateOnline(items, attempt){
 }
 const fmt = n => n >= 1000 ? (n/1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/,"") + "k" : String(n ?? 0);
 let toastTimer;
+function animatePage(detail){
+  const page = $("#page"); if(!page) return;
+  page.classList.remove("enter","enter-detail"); void page.offsetWidth;
+  const targets = page.querySelectorAll(".hero,.ecard,.dhead,section,.cattile,.pcard");
+  targets.forEach((el,i)=>{ el.classList.add("stagger");
+    el.style.setProperty("--i", Math.min(i,12)); });
+  page.classList.add(detail ? "enter-detail" : "enter");
+}
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),3200); }
 function detectOS(){ const p=(navigator.platform+" "+navigator.userAgent).toLowerCase();
@@ -666,29 +780,50 @@ async function loadAuth(){
       authUser = JSON.parse(localStorage.getItem("gas-gh-user") || "null");
     }
   } catch(e){ authUser = null; }
+  if (authUser) rememberAccount(authUser);
   renderSide();
+  if (["account","library","starred","myrepos"].includes(view.kind)) render();
   loadStarredSet();
+}
+function avatarUrl(u, size){
+  const a = (u && u.avatar_url) || "";
+  return a.startsWith("http") ? a + (a.includes("?") ? "&" : "?") + "s=" + size : a;
+}
+function rememberAccount(u){
+  if (!u || !u.login) return;
+  try {
+    let list = JSON.parse(localStorage.getItem("gas-recent-accounts") || "[]");
+    list = list.filter(x => x.login !== u.login);
+    list.unshift({login:u.login, name:u.name || "", avatar_url:u.avatar_url || ""});
+    localStorage.setItem("gas-recent-accounts", JSON.stringify(list.slice(0,5)));
+  } catch(e){}
+}
+function recentAccounts(){
+  try { return JSON.parse(localStorage.getItem("gas-recent-accounts") || "[]"); }
+  catch(e){ return []; }
 }
 function renderAccount(){
   const box = $("#account"); if (!box) return;
   if (authUser){
-    box.innerHTML = `<button class="acctbtn" id="libraryBtn"><div class="acct">
-      <img src="${esc(authUser.avatar_url)}${(authUser.avatar_url||"").startsWith("http") ? ((authUser.avatar_url).includes("?") ? "&" : "?") + "s=68" : ""}" alt="">
+    box.innerHTML = `<button class="acctbtn" id="accountBtn"><div class="acct">
+      <img src="${esc(avatarUrl(authUser,68))}" alt="" onerror="this.style.visibility='hidden'">
       <div><b>${esc(authUser.name || authUser.login)}</b>
-      <span>@${esc(authUser.login)}</span></div></div></button>
-      <button class="sidebtn" id="logoutBtn">${esc(extra("logout"))}</button>`;
-    $("#libraryBtn").onclick = () => { view = {kind:"library"}; render(); };
-    $("#logoutBtn").onclick = logoutGithub;
+      <span>@${esc(authUser.login)}</span></div></div></button>`;
+    $("#accountBtn").onclick = () => { view = {kind:"account"}; render(); };
   } else {
-    box.innerHTML = `<button class="loginbtn" id="loginBtn">${GH_ICON}${esc(extra("loginGithub"))}</button>
-      <button class="sidebtn" id="libraryBtn">${esc(extra("library"))}</button>`;
-    $("#loginBtn").onclick = openLogin;
-    $("#libraryBtn").onclick = () => { view = {kind:"library"}; render(); };
+    box.innerHTML = `<button class="acctbtn" id="accountBtn"><div class="acct">
+      <img src="" alt="" style="display:none">
+      <span class="noavatar" style="width:34px;height:34px;border-radius:50%;background:var(--pill);color:var(--sub);display:flex;align-items:center;justify-content:center;flex:0 0 34px">${GH_ICON}</span>
+      <div><b>${esc(extra("loginGithub"))}</b>
+      <span>${esc(extra("notSignedIn"))}</span></div></div></button>`;
+    $("#accountBtn").onclick = () => { view = {kind:"account"}; render(); };
   }
 }
+let switchingAccount = false;
 function openLogin(){
   const m = $("#loginModal"), sh = $("#loginSheet");
-  sh.innerHTML = `<h2>${esc(extra("loginTitle"))}</h2>
+  sh.innerHTML = `<h2>${esc(extra(switchingAccount ? "loginOther" : "loginTitle"))}</h2>
+    ${switchingAccount ? `<p>${esc(extra("switchNote"))}</p>` : ""}
     <p>${esc(extra("loginWhy"))}</p>
     <div class="step">${esc(extra("loginStep1"))}</div>
     <div class="rowbtns"><a class="get big" style="text-decoration:none"
@@ -711,7 +846,7 @@ function openLogin(){
   if (db) db.onclick = startDeviceLogin;
   setTimeout(() => { const i = $("#tokenInput"); if (i) i.focus(); }, 60);
 }
-function closeLogin(){ $("#loginModal").classList.remove("show"); }
+function closeLogin(){ $("#loginModal").classList.remove("show"); switchingAccount = false; }
 async function loginWithToken(){
   const input = $("#tokenInput"), btn = $("#tokenLoginBtn");
   const token = (input.value || "").trim();
@@ -736,7 +871,7 @@ async function loginWithToken(){
     closeLogin();
     if (detailOpen && detailReopen) detailReopen(); else render();
     loadStarredSet();
-    toast(extra("loginOk") + " · @" + authUser.login);
+    rememberAccount(authUser); toast(extra("loginOk") + " · @" + authUser.login);
   } catch(e){
     btn.disabled = false; btn.textContent = extra("loginBtn");
     toast(extra("loginFailed"));
@@ -761,7 +896,7 @@ async function startDeviceLogin(){
           authUser = r.user; closeLogin();
           if (detailOpen && detailReopen) detailReopen(); else render();
           loadStarredSet();
-    toast(extra("loginOk") + " · @" + authUser.login); return;
+    rememberAccount(authUser); toast(extra("loginOk") + " · @" + authUser.login); return;
         }
         if (r.state === "expired" || r.state === "denied" || r.state === "error"){
           toast(extra("loginFailed")); return;
@@ -773,14 +908,74 @@ async function startDeviceLogin(){
     setTimeout(poll, interval);
   } catch(e){ toast(extra("loginFailed")); }
 }
-async function logoutGithub(){
+async function logoutGithub(silent){
+  if (authUser) rememberAccount(authUser);
   try { if (DESKTOP) await authPost("/api/auth/logout"); } catch(e){}
   localStorage.removeItem("gas-gh-token");
   localStorage.removeItem("gas-gh-user");
   authUser = null; starredSet = null;
   if (view.kind === "starred" || view.kind === "myrepos")
     view = {kind:"discover"};
-  render(); toast(extra("loggedOut"));
+  render(); if (!silent) toast(extra("loggedOut"));
+}
+/* Switch account, store-style: account page -> confirm sheet ->
+   sign out current -> sign in with another account. Installed and
+   downloaded apps are untouched. */
+function openSwitchAccount(){
+  const m = $("#loginModal"), sh = $("#loginSheet");
+  const cur = authUser ? (authUser.name || authUser.login) + " · @" + authUser.login : "";
+  sh.innerHTML = `<h2>${esc(extra("switchTitle"))}</h2>
+    <p>${esc(extra("currentAccount"))}：${esc(cur)}</p>
+    <div class="step">${esc(extra("switchStep1"))}</div>
+    <div class="step">${esc(extra("switchStep2"))}</div>
+    <p>${esc(extra("switchNote"))}</p>
+    <div class="rowbtns">
+      <button class="get big" id="switchGo">${esc(extra("switchConfirm"))}</button>
+      <button class="ghost" id="switchCancel">${esc(extra("cancelBtn"))}</button>
+    </div>`;
+  m.classList.add("show");
+  $("#switchCancel").onclick = closeLogin;
+  m.onclick = e => { if (e.target === m) closeLogin(); };
+  $("#switchGo").onclick = async () => {
+    await logoutGithub(true);
+    switchingAccount = true;
+    view = {kind:"account"}; render();
+    openLogin();
+  };
+}
+function pageAccount(){
+  const mine = CATALOG.apps.filter(a => isInstalled(a.id) || isDownloaded(a.id));
+  const recent = recentAccounts().filter(u => !authUser || u.login !== authUser.login);
+  const hero = authUser
+    ? `<div class="accthero"><img src="${esc(avatarUrl(authUser,184))}" alt="" onerror="this.style.visibility='hidden'">
+        <div><h1>${esc(authUser.name || authUser.login)}</h1>
+        <p class="lede">@${esc(authUser.login)} · GitHub</p></div></div>
+      <div class="acctactions">
+        <button class="get big" id="switchBtn">${esc(extra("switchAccount"))}</button>
+        <button class="ghost" id="logoutBtn2">${esc(extra("logout"))}</button>
+      </div>`
+    : `<div class="accthero"><span class="noavatar">${GH_ICON}</span>
+        <div><h1>${esc(extra("notSignedIn"))}</h1>
+        <p class="lede">${esc(extra("accountHint"))}</p></div></div>
+      <div class="acctactions">
+        <button class="get big" id="accountLogin">${esc(extra("loginGithub"))}</button>
+      </div>`;
+  const rows = `
+    <button class="acctrow" data-go="library"><span class="grow">${esc(extra("library"))}
+      <span class="sub">${esc(extra("librarySub"))}</span></span>
+      <span class="sub">${mine.length}</span><span class="chev">›</span></button>
+    ${authUser ? `<button class="acctrow" data-go="starred"><span class="grow">${esc(extra("myStarred"))}</span><span class="chev">›</span></button>
+    <button class="acctrow" data-go="myrepos"><span class="grow">${esc(extra("myRepos"))}</span><span class="chev">›</span></button>` : ""}
+    <button class="acctrow" data-go="updates"><span class="grow">${esc(extra("navUpdates"))}</span><span class="chev">›</span></button>`;
+  const recentHtml = recent.length ? `<section><div class="sec-head"><h2>${esc(extra("recentAccounts"))}</h2></div>
+    ${recent.map(u => `<button class="acctrow" data-recent="${esc(u.login)}">
+      <img src="${esc(avatarUrl(u,72))}" alt="" onerror="this.style.visibility='hidden'">
+      <span class="grow">${esc(u.name || u.login)}<span class="sub">@${esc(u.login)}</span></span>
+      <span class="sub">${esc(extra("loginOther"))}</span><span class="chev">›</span></button>`).join("")}
+    </section>` : "";
+  return `<h1>${esc(extra("account"))}</h1>${hero}
+    <section>${rows}</section>${recentHtml}
+    <p class="note" style="margin-top:18px">${esc(extra("switchNote"))}</p>${footer()}`;
 }
 async function myRepoList(kind){
   if (DESKTOP){
@@ -958,6 +1153,8 @@ function renderSide(){
   const item = (kind, key, label, icon) =>
     `<button class="nav ${view.kind===kind && (view.key||"")===key ? "on":""}"
        data-nav="${kind}" data-key="${key}">${icon}${esc(label)}</button>`;
+  const prevNav = document.querySelector("#nav .nav.on");
+  const prevRect = prevNav ? prevNav.getBoundingClientRect() : null;
   $("#nav").innerHTML =
     item("discover","",extra("navExplore"),ICONS.explore) +
     item("section","ai",extra("navCreate"),ICONS.create) +
@@ -968,6 +1165,12 @@ function renderSide(){
     `<button class="nav ${view.kind==="updates"?"on":""}" data-nav="updates" data-key="">${ICONS.updates}${esc(extra("navUpdates"))}${updateCount()?`<span class="badge">${updateCount()}</span>`:""}</button>` +
     (authUser ? item("starred","",extra("myStarred"),ICONS.explore) +
                 item("myrepos","",extra("myRepos"),ICONS.cats) : "");
+  const curNav = document.querySelector("#nav .nav.on");
+  if(prevRect && curNav && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const dy = prevRect.top - curNav.getBoundingClientRect().top;
+    if(dy) curNav.animate([{transform:`translateY(${dy}px)`},{transform:"none"}],
+      {duration:280, easing:"cubic-bezier(.32,.72,0,1)"});
+  }
   document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => {
     if (b.dataset.nav === "charts" || b.dataset.nav === "section") chartId = b.dataset.key || "top";
     view = {kind:b.dataset.nav, key:b.dataset.key}; render(); });
@@ -1134,7 +1337,7 @@ let localApps = {}, localLoaded = false;
 let detailReopen = null;
 function isDownloaded(id){ return !!(localApps[id] && localApps[id].path) || !!downloadedMap()[id]; }
 function isInstalled(id){ return !!(localApps[id] && localApps[id].installed); }
-function installLabel(){ return DESKTOP ? extra("installBtn") : extra("get"); }
+function installLabel(){ return extra("get"); }
 function appButtons(id, st){
   if (isInstalled(id)){
     const main = st.has ? `<button class="get upd" data-get="${esc(id)}" data-mode="update">${esc(extra("updateBtn"))}</button>`
@@ -1361,6 +1564,7 @@ function render(){
   page.innerHTML = storeBanner() + (view.kind === "section" ? pageSection(view.key)
     : view.kind === "categories" ? pageCategories()
     : view.kind === "library" ? pageLibrary()
+    : view.kind === "account" ? pageAccount()
     : view.kind === "cat" ? pageCat(view.key)
     : view.kind === "updates" ? pageUpdates()
     : view.kind === "charts" ? pageCharts()
@@ -1369,6 +1573,7 @@ function render(){
     : view.kind === "myrepos" ? pageMine("myrepos")
     : pageDiscover());
   $("#main").scrollTop = 0;
+  animatePage(false);
   bindStoreBanner(page);
   bindPlatBar(page);
   bindRows(page);
@@ -1378,6 +1583,17 @@ function render(){
     view = {kind:"cat", key:b.dataset.navcat}; render(); });
   page.querySelectorAll("[data-library]").forEach(b => b.onclick = () => { view = {kind:b.dataset.library}; render(); });
   const ll = $("#libraryLogin"); if (ll) ll.onclick = openLogin;
+  if (view.kind === "account"){
+    const sw = $("#switchBtn"); if (sw) sw.onclick = openSwitchAccount;
+    const lo = $("#logoutBtn2"); if (lo) lo.onclick = () => logoutGithub();
+    const al = $("#accountLogin"); if (al) al.onclick = openLogin;
+    page.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+      view = {kind:b.dataset.go}; render(); });
+    page.querySelectorAll("[data-recent]").forEach(b => b.onclick = async () => {
+      if (authUser) await logoutGithub(true);
+      switchingAccount = true; view = {kind:"account"}; render(); openLogin();
+    });
+  }
   if (view.kind === "updates"){
     const ac = $("#autoCheck");
     if (ac) ac.onchange = () => localStorage.setItem("gas-auto-check", ac.checked ? "1" : "0");
@@ -1462,6 +1678,7 @@ function detailShell(head, body){
   $("#page").innerHTML = storeBanner() + `<button class="back" id="backBtn">‹ ${esc(ui().back)}</button>${head}${body}${footer()}`;
   bindStoreBanner($("#page"));
   $("#main").scrollTop = 0;
+  animatePage(true);
   $("#backBtn").onclick = render;
   bindRows($("#page"));
 }
@@ -1815,6 +2032,16 @@ function pickAsset(assets, os){
   return best;
 }
 async function download(id, btn){
+  // Video flow: first click "Get", button turns into "Install",
+  // second click actually downloads/installs (updates skip this).
+  if (!btn.dataset.mode && !btn.dataset.armed && btn.isConnected){
+    btn.dataset.armed = "1"; btn.classList.add("armed");
+    btn.textContent = extra("installBtn");
+    setTimeout(() => { if (btn.isConnected && !btn.disabled){
+      delete btn.dataset.armed; btn.classList.remove("armed");
+      btn.textContent = extra("get"); } }, 8000);
+    return;
+  }
   const u = ui(), pinned = CATALOG.apps.find(a => a.id === id);
   const full = pinned ? CATALOG.owner + "/" + id : id;
   const old = btn.textContent; btn.disabled = true; btn.textContent = "…";
@@ -1836,7 +2063,8 @@ async function download(id, btn){
             headers:{"Content-Type":"application/json"},
             body: JSON.stringify({id: progressId})});
           const pd = await pr.json();
-          if (pd.pct != null) btn.textContent = pd.pct + "%";
+          if (pd.pct != null) btn.innerHTML =
+            `<span class="ring" style="--p:${pd.pct}"></span>${pd.pct}%`;
         } catch(e){}
       }, 400);
       let r, d;
@@ -2066,7 +2294,7 @@ async function checkStoreUpdate(manual){
 }
 
 const _params = new URLSearchParams(location.search);
-if (["charts","updates","categories","library"].includes(_params.get("view")))
+if (["charts","updates","categories","library","account"].includes(_params.get("view")))
   view = {kind:_params.get("view")};
 if (_params.get("view") === "section")
   view = {kind:"section", key:_params.get("section") || "ai"};

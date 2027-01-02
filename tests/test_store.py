@@ -165,5 +165,7 @@ class TestAllGithub(unittest.TestCase):
     def test_html_all_github(self):
         html=(ROOT/"index.html").read_text(encoding="utf-8")
         for token in ["search/repositories","chartQuery","data-chart","loadMore",
-                      "pinned","pickAsset","assetScore","gas-search:"]:
+                      "pinned","pickAsset","assetScore","gas-search:",
+                      "motion system","animatePage","prefers-reduced-motion",
+                      "enter-detail","cubic-bezier(.32,.72,0,1)"]:
             self.assertIn(token,html)

@@ -29,7 +29,9 @@ class WebuiTest(unittest.TestCase):
         for token in ("pageSection", "pageCategories", "pageLibrary",
                       "previewSection", "whatsNewSection", "loadReleaseInfo",
                       "autoCheck", "pinnedResults", "onlineResults",
-                      "我的软件库", "按主题浏览软件", "预览", "最新动态"):
+                      "我的软件库", "按主题浏览软件", "预览", "最新动态",
+                      "pageAccount", "openSwitchAccount", "切换账户",
+                      "最近用过的账户", "退出并登录其他账户"):
             self.assertIn(token, html)
 
     def test_exported_pages_match_render(self):
