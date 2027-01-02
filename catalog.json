@@ -644,8 +644,72 @@
     "Магазин GitHub: все приложения закреплены, поиск, загрузка в один клик",
     "متجر GitHub: كل تطبيقاتنا مثبّتة، بحث وتنزيل بنقرة واحدة"
    ],
+   "desc": [
+    "离雨全部软件置顶展示，并可搜索全 GitHub 公开软件、看分类榜单、页内看代码，按系统一键下载最新版安装包。简约窗口，10 大语言，商店自身在线更新。",
+    "All of our software pinned up top, plus search across public GitHub, category charts, in-page source browsing and one-click download of the latest installer for your OS. Clean window, 10 languages, self-updating store.",
+    "自作ソフトをすべて上部に固定表示。GitHub全体の公開ソフト検索、カテゴリ別ランキング、ページ内でのソース閲覧、お使いのOS向け最新インストーラーのワンクリックダウンロードに対応。すっきりした画面、10言語、ストア自体の自動更新。",
+    "우리 소프트웨어를 모두 상단에 고정하고, 공개 GitHub 전체 검색, 카테고리 차트, 페이지 내 소스 보기, OS에 맞는 최신 설치 파일 원클릭 다운로드를 제공합니다. 깔끔한 창, 10개 언어, 자체 업데이트되는 스토어.",
+    "Todo nuestro software fijado arriba, además de búsqueda en todo GitHub público, listas por categoría, código fuente dentro de la página y descarga con un clic del instalador más reciente para tu sistema. Ventana limpia, 10 idiomas y tienda que se actualiza sola.",
+    "Tous nos logiciels épinglés en haut, plus la recherche dans tout GitHub public, les classements par catégorie, le code source dans la page et le téléchargement en un clic du dernier installateur pour votre système. Fenêtre épurée, 10 langues, boutique qui se met à jour toute seule.",
+    "Unsere gesamte Software oben angeheftet, dazu Suche im öffentlichen GitHub, Kategorie-Charts, Quellcode direkt auf der Seite und Ein-Klick-Download des neuesten Installers für dein System. Aufgeräumtes Fenster, 10 Sprachen, Store mit Selbst-Update.",
+    "Todo o nosso software fixado no topo, além de busca em todo o GitHub público, rankings por categoria, código-fonte na própria página e download com um clique do instalador mais recente para o seu sistema. Janela limpa, 10 idiomas e loja que se atualiza sozinha.",
+    "Все наши программы закреплены сверху, плюс поиск по всему публичному GitHub, чарты по категориям, просмотр исходного кода прямо на странице и загрузка новейшего установщика для вашей ОС в один клик. Чистое окно, 10 языков, магазин обновляет сам себя.",
+    "كل برامجنا مثبّتة في الأعلى، إضافة إلى البحث في GitHub العام بأكمله، وقوائم التصنيفات، وتصفح الشيفرة داخل الصفحة، وتنزيل أحدث مثبّت لنظامك بنقرة واحدة. نافذة نظيفة، 10 لغات، ومتجر يحدّث نفسه."
+   ],
    "desc_zh": "离雨全部软件置顶展示，并可搜索全 GitHub 公开软件、看分类榜单、页内看代码，按系统一键下载最新版安装包。简约窗口，10 大语言，商店自身在线更新。",
    "desc_en": "All of our software pinned up top, plus search across public GitHub, category charts, in-page source browsing and one-click download of the latest installer for your OS. Clean window, 10 languages, self-updating store.",
+   "feat": [
+    [
+     "全部软件置顶",
+     "全 GitHub 搜索+分类榜单",
+     "页内看代码·一键下载"
+    ],
+    [
+     "All our apps pinned",
+     "Search all GitHub + charts",
+     "In-page code · one-click download"
+    ],
+    [
+     "自作アプリをすべて固定",
+     "GitHub全体を検索＋ランキング",
+     "ページ内でコード閲覧・ワンクリックDL"
+    ],
+    [
+     "우리 앱 모두 고정",
+     "GitHub 전체 검색 + 차트",
+     "페이지 내 코드 · 원클릭 다운로드"
+    ],
+    [
+     "Todas nuestras apps fijadas",
+     "Busca en todo GitHub + listas",
+     "Código en la página · descarga con un clic"
+    ],
+    [
+     "Toutes nos applis épinglées",
+     "Recherche GitHub + classements",
+     "Code dans la page · téléchargement en un clic"
+    ],
+    [
+     "Alle unsere Apps angeheftet",
+     "Ganz GitHub durchsuchen + Charts",
+     "Code auf der Seite · Ein-Klick-Download"
+    ],
+    [
+     "Todos os nossos apps fixados",
+     "Busca em todo o GitHub + rankings",
+     "Código na página · download com um clique"
+    ],
+    [
+     "Все наши приложения закреплены",
+     "Поиск по всему GitHub + чарты",
+     "Код на странице · загрузка в один клик"
+    ],
+    [
+     "كل تطبيقاتنا مثبّتة",
+     "بحث في GitHub كله + قوائم",
+     "الشيفرة داخل الصفحة · تنزيل بنقرة واحدة"
+    ]
+   ],
    "feat_zh": [
     "全部软件置顶",
     "全 GitHub 搜索+分类榜单",
@@ -690,8 +754,72 @@
     "Агент Liyu: локальная модель + долгая память + инструменты, анимированный кот, есть Android",
     "وكيل Liyu: نموذج محلي + ذاكرة طويلة + أدوات، قطة متحركة، مع أندرويد"
    ],
+   "desc": [
+    "个人智能体聊天软件：连家里电脑的本地大模型自由聊天，长期记忆越用越懂你，计算/待办/笔记/联网搜索等工具，流式打字、思考卡片、语音输入朗读、文件拖入，动漫猫虚拟形象会眨眼动嘴。数据只存本机，含安卓版 APK，10大语言。",
+    "Personal AI agent chat: talks to the local model on your home computer, long-term memory, tools (calculator, todos, notes, web search), streaming replies, thinking cards, voice input/read-aloud, file drop, and an animated cat avatar. Data stays local. Android APK included, 10 languages.",
+    "個人用AIエージェントチャット：自宅パソコンのローカルモデルと自由に会話でき、長期記憶、ツール（計算・ToDo・メモ・Web検索）、ストリーミング返信、思考カード、音声入力・読み上げ、ファイルのドラッグ＆ドロップ、アニメ猫アバター付き。データは端末内のみ。Android版APK同梱、10言語対応。",
+    "개인 AI 에이전트 채팅: 집 컴퓨터의 로컬 모델과 자유롭게 대화하고, 장기 기억, 도구(계산기·할 일·메모·웹 검색), 스트리밍 답변, 사고 카드, 음성 입력·읽어주기, 파일 끌어다 놓기, 움직이는 고양이 아바타를 제공합니다. 데이터는 기기에만 저장. Android APK 포함, 10개 언어.",
+    "Chat con tu agente de IA personal: habla con el modelo local de tu ordenador de casa, memoria a largo plazo, herramientas (calculadora, tareas, notas, búsqueda web), respuestas en streaming, tarjetas de pensamiento, entrada de voz y lectura en voz alta, arrastrar archivos y un avatar de gato animado. Los datos se quedan en tu equipo. Incluye APK de Android, 10 idiomas.",
+    "Discussion avec votre agent IA personnel : il parle au modèle local de votre ordinateur à la maison, mémoire à long terme, outils (calculatrice, tâches, notes, recherche web), réponses en streaming, cartes de réflexion, saisie vocale et lecture à voix haute, glisser-déposer de fichiers et avatar de chat animé. Les données restent en local. APK Android inclus, 10 langues.",
+    "Persönlicher KI-Agenten-Chat: spricht mit dem lokalen Modell auf deinem Heimcomputer, Langzeitgedächtnis, Werkzeuge (Rechner, To-dos, Notizen, Websuche), Streaming-Antworten, Denk-Karten, Spracheingabe/Vorlesen, Dateien per Drag-and-drop und animierter Katzen-Avatar. Daten bleiben lokal. Android-APK inklusive, 10 Sprachen.",
+    "Chat com seu agente de IA pessoal: conversa com o modelo local do seu computador em casa, memória de longo prazo, ferramentas (calculadora, tarefas, notas, busca na web), respostas em streaming, cartões de pensamento, entrada de voz e leitura em voz alta, arrastar arquivos e avatar de gato animado. Os dados ficam no aparelho. APK Android incluído, 10 idiomas.",
+    "Чат с личным ИИ-агентом: общается с локальной моделью на вашем домашнем компьютере, долговременная память, инструменты (калькулятор, задачи, заметки, веб-поиск), потоковые ответы, карточки размышлений, голосовой ввод и озвучка, перетаскивание файлов и анимированный аватар-кошка. Данные остаются на устройстве. APK для Android в комплекте, 10 языков.",
+    "محادثة مع وكيل ذكاء اصطناعي شخصي: يتحدث مع النموذج المحلي على حاسوبك في المنزل، ذاكرة طويلة الأمد، أدوات (آلة حاسبة، مهام، ملاحظات، بحث ويب)، ردود متدفقة، بطاقات تفكير، إدخال صوتي وقراءة بصوت عالٍ، سحب الملفات وإفلاتها، وصورة قطة متحركة. البيانات تبقى محلية. يتضمن APK لأندرويد، 10 لغات."
+   ],
    "desc_zh": "个人智能体聊天软件：连家里电脑的本地大模型自由聊天，长期记忆越用越懂你，计算/待办/笔记/联网搜索等工具，流式打字、思考卡片、语音输入朗读、文件拖入，动漫猫虚拟形象会眨眼动嘴。数据只存本机，含安卓版 APK，10大语言。",
    "desc_en": "Personal AI agent chat: talks to the local model on your home computer, long-term memory, tools (calculator, todos, notes, web search), streaming replies, thinking cards, voice input/read-aloud, file drop, and an animated cat avatar. Data stays local. Android APK included, 10 languages.",
+   "feat": [
+    [
+     "本地模型+长期记忆",
+     "动漫猫会眨眼动嘴",
+     "含安卓版APK"
+    ],
+    [
+     "Local model + memory",
+     "Animated cat avatar",
+     "Android APK included"
+    ],
+    [
+     "ローカルモデル＋長期記憶",
+     "アニメ猫アバター",
+     "Android版APK同梱"
+    ],
+    [
+     "로컬 모델 + 장기 기억",
+     "움직이는 고양이 아바타",
+     "Android APK 포함"
+    ],
+    [
+     "Modelo local + memoria",
+     "Avatar de gato animado",
+     "APK de Android incluido"
+    ],
+    [
+     "Modèle local + mémoire",
+     "Avatar de chat animé",
+     "APK Android inclus"
+    ],
+    [
+     "Lokales Modell + Gedächtnis",
+     "Animierter Katzen-Avatar",
+     "Android-APK inklusive"
+    ],
+    [
+     "Modelo local + memória",
+     "Avatar de gato animado",
+     "APK Android incluído"
+    ],
+    [
+     "Локальная модель + память",
+     "Анимированный аватар-кошка",
+     "APK для Android в комплекте"
+    ],
+    [
+     "نموذج محلي + ذاكرة",
+     "صورة قطة متحركة",
+     "APK أندرويد مرفق"
+    ]
+   ],
    "feat_zh": [
     "本地模型+长期记忆",
     "动漫猫会眨眼动嘴",
@@ -736,8 +864,72 @@
     "Локальная ИИ-студия: 39 инструментов монтажа, рисования и комиксов, учится на ходу",
     "استوديو ذكاء اصطناعي محلي: 39 أداة للمونتاج والرسم والقصص، يتطور مع الاستخدام"
    ],
+   "desc": [
+    "本地大模型工具箱：专业剪辑、专业绘画、AI 漫剧、视频生成、写作翻译、答案核查、内容标识等 39 个工具，自动检测硬件与模型适配，记忆进化越用越聪明，全部本机运行。",
+    "A local-model toolbox with 39 tools: pro video editing, pro painting, AI comic drama, video generation, writing, translation, answer checking and AI labeling. Auto-detects hardware and model fit; evolving memory; everything runs locally.",
+    "ローカルモデル用ツール箱、39種のツールを搭載：本格動画編集、本格ペイント、AIコミックドラマ、動画生成、執筆、翻訳、回答チェック、AIラベル付け。ハードウェアとモデルの適合を自動検出、記憶は進化し、すべて端末内で動作。",
+    "로컬 모델 도구함, 39가지 도구: 전문 영상 편집, 전문 페인팅, AI 만화 드라마, 영상 생성, 글쓰기, 번역, 답변 검증, AI 표시. 하드웨어와 모델 적합도를 자동 감지하고, 기억이 진화하며, 모두 기기에서 실행됩니다.",
+    "Caja de herramientas de modelo local con 39 herramientas: edición de vídeo profesional, pintura profesional, drama cómico con IA, generación de vídeo, escritura, traducción, verificación de respuestas y etiquetado de IA. Detecta el hardware y el modelo adecuado; memoria que evoluciona; todo funciona en local.",
+    "Boîte à outils pour modèle local avec 39 outils : montage vidéo pro, peinture pro, drama BD IA, génération de vidéo, écriture, traduction, vérification de réponses et étiquetage IA. Détecte le matériel et le modèle adapté ; mémoire évolutive ; tout tourne en local.",
+    "Werkzeugkasten für lokale Modelle mit 39 Werkzeugen: Profi-Videoschnitt, Profi-Malerei, KI-Comicdrama, Videogenerierung, Schreiben, Übersetzung, Antwortprüfung und KI-Kennzeichnung. Erkennt Hardware und passendes Modell automatisch; wachsendes Gedächtnis; alles läuft lokal.",
+    "Caixa de ferramentas de modelo local com 39 ferramentas: edição de vídeo profissional, pintura profissional, drama em quadrinhos com IA, geração de vídeo, escrita, tradução, verificação de respostas e rotulagem de IA. Detecta o hardware e o modelo adequado; memória que evolui; tudo roda localmente.",
+    "Набор инструментов локальной модели из 39 инструментов: профессиональный видеомонтаж, профессиональная живопись, ИИ-комикс-драма, генерация видео, письмо, перевод, проверка ответов и маркировка ИИ. Автоматически определяет железо и подходящую модель; память развивается; всё работает локально.",
+    "صندوق أدوات نموذج محلي فيه 39 أداة: تحرير فيديو احترافي، رسم احترافي، دراما مصورة بالذكاء الاصطناعي، توليد فيديو، كتابة، ترجمة، التحقق من الإجابات ووضع علامة الذكاء الاصطناعي. يكتشف العتاد وملاءمة النموذج تلقائيًا؛ ذاكرة تتطور؛ كل شيء يعمل محليًا."
+   ],
    "desc_zh": "本地大模型工具箱：专业剪辑、专业绘画、AI 漫剧、视频生成、写作翻译、答案核查、内容标识等 39 个工具，自动检测硬件与模型适配，记忆进化越用越聪明，全部本机运行。",
    "desc_en": "A local-model toolbox with 39 tools: pro video editing, pro painting, AI comic drama, video generation, writing, translation, answer checking and AI labeling. Auto-detects hardware and model fit; evolving memory; everything runs locally.",
+   "feat": [
+    [
+     "39个工具·专业剪辑绘画",
+     "硬件/模型自动适配",
+     "记忆进化越用越聪明"
+    ],
+    [
+     "39 tools · pro editing & painting",
+     "Hardware/model auto-fit",
+     "Evolving memory"
+    ],
+    [
+     "39ツール・本格編集とペイント",
+     "ハードウェア/モデル自動適合",
+     "進化する記憶"
+    ],
+    [
+     "39가지 도구 · 전문 편집·페인팅",
+     "하드웨어/모델 자동 적합",
+     "진화하는 기억"
+    ],
+    [
+     "39 herramientas · edición y pintura pro",
+     "Ajuste automático de hardware/modelo",
+     "Memoria que evoluciona"
+    ],
+    [
+     "39 outils · montage et peinture pro",
+     "Adaptation auto matériel/modèle",
+     "Mémoire évolutive"
+    ],
+    [
+     "39 Werkzeuge · Profi-Schnitt & Malerei",
+     "Hardware/Modell automatisch passend",
+     "Wachsendes Gedächtnis"
+    ],
+    [
+     "39 ferramentas · edição e pintura pro",
+     "Ajuste automático de hardware/modelo",
+     "Memória que evolui"
+    ],
+    [
+     "39 инструментов · проф. монтаж и живопись",
+     "Авто-подбор железа и модели",
+     "Развивающаяся память"
+    ],
+    [
+     "39 أداة · تحرير ورسم احترافي",
+     "ملاءمة تلقائية للعتاد/النموذج",
+     "ذاكرة تتطور"
+    ]
+   ],
    "feat_zh": [
     "39个工具·专业剪辑绘画",
     "硬件/模型自动适配",
@@ -782,8 +974,72 @@
     "AI Sheet Maker: одна фраза — таблица Excel, 27 шаблонов, редактируемо",
     "AI Sheet Maker: جملة واحدة تصنع Excel، 27 قالبًا، قابل للتحرير"
    ],
+   "desc": [
+    "输入想要的效果，一键生成带公式、图表、样式和下拉选项的 Excel；27 种模板，生成后像 Excel 一样直接编辑，也可上传已有 xlsx/csv 修改后保存。本地模型优先、离线可用。",
+    "Describe the sheet you want and get an .xlsx with formulas, charts, styles and dropdowns. 27 templates, Excel-like editing in the window, upload existing xlsx/csv to edit and save. Local-model aware, works offline.",
+    "欲しい表を説明するだけで、数式・グラフ・スタイル・ドロップダウン付きの.xlsxを生成。27種のテンプレート、ウィンドウ内でExcelのように編集でき、既存のxlsx/csvをアップロードして編集・保存も可能。ローカルモデル優先、オフライン対応。",
+    "원하는 표를 설명하면 수식·차트·스타일·드롭다운이 있는 .xlsx를 만들어 줍니다. 템플릿 27종, 창 안에서 엑셀처럼 편집하고, 기존 xlsx/csv를 올려 수정해 저장할 수도 있습니다. 로컬 모델 우선, 오프라인 사용 가능.",
+    "Describe la hoja que quieres y obtén un .xlsx con fórmulas, gráficos, estilos y desplegables. 27 plantillas, edición tipo Excel en la ventana y subida de xlsx/csv existentes para editarlos y guardarlos. Aprovecha el modelo local y funciona sin conexión.",
+    "Décrivez le tableau souhaité et obtenez un .xlsx avec formules, graphiques, styles et listes déroulantes. 27 modèles, édition façon Excel dans la fenêtre, envoi de xlsx/csv existants pour les modifier et enregistrer. Modèle local pris en charge, fonctionne hors ligne.",
+    "Beschreibe die gewünschte Tabelle und erhalte eine .xlsx mit Formeln, Diagrammen, Stilen und Dropdowns. 27 Vorlagen, Excel-ähnliche Bearbeitung im Fenster, vorhandene xlsx/csv hochladen, bearbeiten und speichern. Lokales Modell wird genutzt, funktioniert offline.",
+    "Descreva a planilha que você quer e receba um .xlsx com fórmulas, gráficos, estilos e listas suspensas. 27 modelos, edição estilo Excel na janela e envio de xlsx/csv existentes para editar e salvar. Usa modelo local e funciona offline.",
+    "Опишите нужную таблицу — и получите .xlsx с формулами, диаграммами, стилями и выпадающими списками. 27 шаблонов, редактирование как в Excel прямо в окне, загрузка существующих xlsx/csv для правки и сохранения. Учитывает локальную модель, работает офлайн.",
+    "صِف الجدول الذي تريده واحصل على ملف .xlsx فيه صيغ ورسوم بيانية وتنسيقات وقوائم منسدلة. 27 قالبًا، تحرير شبيه بإكسل داخل النافذة، ورفع ملفات xlsx/csv موجودة لتحريرها وحفظها. يستفيد من النموذج المحلي ويعمل دون اتصال."
+   ],
    "desc_zh": "输入想要的效果，一键生成带公式、图表、样式和下拉选项的 Excel；27 种模板，生成后像 Excel 一样直接编辑，也可上传已有 xlsx/csv 修改后保存。本地模型优先、离线可用。",
    "desc_en": "Describe the sheet you want and get an .xlsx with formulas, charts, styles and dropdowns. 27 templates, Excel-like editing in the window, upload existing xlsx/csv to edit and save. Local-model aware, works offline.",
+   "feat": [
+    [
+     "一句话生成带公式图表",
+     "27模板·窗口内编辑",
+     "上传文件修改保存"
+    ],
+    [
+     "One sentence to formulas & charts",
+     "27 templates · in-window editing",
+     "Upload, edit, save"
+    ],
+    [
+     "一文から数式とグラフを生成",
+     "27テンプレート・ウィンドウ内編集",
+     "アップロードして編集・保存"
+    ],
+    [
+     "한 문장으로 수식과 차트 생성",
+     "템플릿 27종 · 창 안 편집",
+     "업로드해 수정·저장"
+    ],
+    [
+     "Una frase a fórmulas y gráficos",
+     "27 plantillas · edición en ventana",
+     "Sube, edita y guarda"
+    ],
+    [
+     "Une phrase vers formules et graphiques",
+     "27 modèles · édition dans la fenêtre",
+     "Envoyer, modifier, enregistrer"
+    ],
+    [
+     "Ein Satz zu Formeln & Diagrammen",
+     "27 Vorlagen · Bearbeiten im Fenster",
+     "Hochladen, bearbeiten, speichern"
+    ],
+    [
+     "Uma frase vira fórmulas e gráficos",
+     "27 modelos · edição na janela",
+     "Envie, edite e salve"
+    ],
+    [
+     "Одно предложение — формулы и диаграммы",
+     "27 шаблонов · правка в окне",
+     "Загрузить, править, сохранить"
+    ],
+    [
+     "جملة واحدة إلى صيغ ورسوم",
+     "27 قالبًا · تحرير داخل النافذة",
+     "ارفع وحرّر واحفظ"
+    ]
+   ],
    "feat_zh": [
     "一句话生成带公式图表",
     "27模板·窗口内编辑",
@@ -828,8 +1084,72 @@
     "Social Radar: 313 платформ и форумов, публичный поиск по имени/почте/телефону",
     "Social Radar: 313 منصة ومنتدى، بحث عام بالاسم/البريد/الهاتف مع تقارير"
    ],
+   "desc": [
+    "一次搜索 313 个全球平台与论坛（含 68 个国内平台、193 个论坛），用户名/邮箱/手机号/关键词/品牌五种模式，置信度分级并生成报告。只查公开信息，邮箱手机号脱敏保存。",
+    "Search 313 global platforms and forums (68 China platforms, 193 forums) by username, email, phone, keyword or brand, with confidence levels and generated reports. Public content only; email/phone stored masked.",
+    "世界313のプラットフォームとフォーラム（中国の68プラットフォーム、193フォーラムを含む）を、ユーザー名・メール・電話番号・キーワード・ブランドで検索し、信頼度レベルとレポートを生成。公開情報のみ対象で、メールと電話番号はマスクして保存。",
+    "전 세계 313개 플랫폼과 포럼(중국 플랫폼 68개, 포럼 193개 포함)을 사용자명·이메일·전화번호·키워드·브랜드로 검색하고, 신뢰도 등급과 보고서를 생성합니다. 공개 정보만 조회하며 이메일·전화번호는 가려서 저장합니다.",
+    "Busca en 313 plataformas y foros de todo el mundo (68 plataformas de China, 193 foros) por usuario, correo, teléfono, palabra clave o marca, con niveles de confianza e informes generados. Solo contenido público; correo y teléfono se guardan enmascarados.",
+    "Recherchez sur 313 plateformes et forums dans le monde (68 plateformes chinoises, 193 forums) par nom d'utilisateur, e-mail, téléphone, mot-clé ou marque, avec niveaux de confiance et rapports générés. Contenu public uniquement ; e-mail et téléphone stockés masqués.",
+    "Durchsuche 313 Plattformen und Foren weltweit (68 China-Plattformen, 193 Foren) nach Benutzername, E-Mail, Telefon, Stichwort oder Marke, mit Vertrauensstufen und generierten Berichten. Nur öffentliche Inhalte; E-Mail/Telefon werden maskiert gespeichert.",
+    "Pesquise em 313 plataformas e fóruns do mundo todo (68 plataformas da China, 193 fóruns) por nome de usuário, e-mail, telefone, palavra-chave ou marca, com níveis de confiança e relatórios gerados. Só conteúdo público; e-mail e telefone guardados mascarados.",
+    "Поиск по 313 платформам и форумам мира (68 китайских платформ, 193 форума) по имени пользователя, почте, телефону, ключевому слову или бренду, с уровнями уверенности и готовыми отчётами. Только публичный контент; почта и телефон хранятся в маскированном виде.",
+    "ابحث في 313 منصة ومنتدى حول العالم (68 منصة صينية و193 منتدى) باسم المستخدم أو البريد أو الهاتف أو الكلمة المفتاحية أو العلامة، مع مستويات ثقة وتقارير مُنشأة. محتوى عام فقط؛ البريد والهاتف يُحفظان مقنّعين."
+   ],
    "desc_zh": "一次搜索 313 个全球平台与论坛（含 68 个国内平台、193 个论坛），用户名/邮箱/手机号/关键词/品牌五种模式，置信度分级并生成报告。只查公开信息，邮箱手机号脱敏保存。",
    "desc_en": "Search 313 global platforms and forums (68 China platforms, 193 forums) by username, email, phone, keyword or brand, with confidence levels and generated reports. Public content only; email/phone stored masked.",
+   "feat": [
+    [
+     "313平台·68国内·193论坛",
+     "五种搜索模式",
+     "置信度分级+报告导出"
+    ],
+    [
+     "313 platforms · 68 China · 193 forums",
+     "Five search modes",
+     "Confidence levels + report export"
+    ],
+    [
+     "313プラットフォーム・中国68・193フォーラム",
+     "5つの検索モード",
+     "信頼度レベル＋レポート出力"
+    ],
+    [
+     "313개 플랫폼 · 중국 68 · 포럼 193",
+     "다섯 가지 검색 모드",
+     "신뢰도 등급 + 보고서 내보내기"
+    ],
+    [
+     "313 plataformas · 68 de China · 193 foros",
+     "Cinco modos de búsqueda",
+     "Niveles de confianza + exportar informe"
+    ],
+    [
+     "313 plateformes · 68 Chine · 193 forums",
+     "Cinq modes de recherche",
+     "Niveaux de confiance + export de rapport"
+    ],
+    [
+     "313 Plattformen · 68 China · 193 Foren",
+     "Fünf Suchmodi",
+     "Vertrauensstufen + Bericht-Export"
+    ],
+    [
+     "313 plataformas · 68 China · 193 fóruns",
+     "Cinco modos de busca",
+     "Níveis de confiança + exportar relatório"
+    ],
+    [
+     "313 платформ · 68 Китай · 193 форума",
+     "Пять режимов поиска",
+     "Уровни уверенности + экспорт отчёта"
+    ],
+    [
+     "313 منصة · 68 صينية · 193 منتدى",
+     "خمسة أوضاع بحث",
+     "مستويات ثقة + تصدير تقرير"
+    ]
+   ],
    "feat_zh": [
     "313平台·68国内·193论坛",
     "五种搜索模式",
@@ -874,8 +1194,72 @@
     "Win Optimizer: удаление мусорного ПО и упрямых файлов, очистка Windows",
     "Win Optimizer: إزالة البرامج المزعجة والملفات العنيدة وتنظيف Windows"
    ],
+   "desc": [
+    "扫描流氓/捆绑软件并评分卸载，顽固文件查占用、解锁、重启删除，垃圾清理与可逆优化；操作前还原点提示、全部需确认，系统关键文件与进程永不触碰。",
+    "Scans and scores bundled/junk software for uninstall, force-deletes stubborn files (unlock, reboot-delete), cleans junk and applies reversible tweaks. Restore-point prompts and confirmations; critical system files/processes are never touched.",
+    "バンドル/不要ソフトをスキャンしてスコア付けしアンインストール、頑固なファイルを強制削除（ロック解除・再起動時削除）、ゴミ掃除と元に戻せる最適化を実行。復元ポイントの案内と確認付きで、重要なシステムファイル/プロセスには決して触れません。",
+    "번들/쓰레기 소프트웨어를 검사해 점수를 매기고 제거하며, 지워지지 않는 파일을 강제 삭제(잠금 해제·재부팅 삭제)하고, 쓰레기 정리와 되돌릴 수 있는 최적화를 적용합니다. 복원 지점 안내와 확인 절차가 있으며, 핵심 시스템 파일/프로세스는 절대 건드리지 않습니다.",
+    "Escanea y puntúa el software basura o incluido para desinstalarlo, borra a la fuerza archivos rebeldes (desbloqueo, borrado al reiniciar), limpia la basura y aplica ajustes reversibles. Avisos de punto de restauración y confirmaciones; nunca toca archivos ni procesos críticos del sistema.",
+    "Analyse et note les logiciels indésirables ou préinstallés pour les désinstaller, supprime de force les fichiers récalcitrants (déverrouillage, suppression au redémarrage), nettoie les déchets et applique des réglages réversibles. Points de restauration et confirmations ; les fichiers et processus système critiques ne sont jamais touchés.",
+    "Scannt und bewertet mitgelieferte/Junk-Software zur Deinstallation, löscht hartnäckige Dateien zwangsweise (Entsperren, Löschen beim Neustart), räumt Müll auf und wendet umkehrbare Optimierungen an. Wiederherstellungspunkt-Hinweise und Bestätigungen; kritische Systemdateien/-prozesse werden nie angerührt.",
+    "Escaneia e pontua softwares indesejados ou pré-instalados para desinstalar, apaga à força arquivos teimosos (desbloquear, apagar ao reiniciar), limpa o lixo e aplica ajustes reversíveis. Avisos de ponto de restauração e confirmações; arquivos e processos críticos do sistema nunca são tocados.",
+    "Сканирует и оценивает предустановленный/мусорный софт для удаления, принудительно удаляет упрямые файлы (разблокировка, удаление при перезагрузке), чистит мусор и применяет обратимые настройки. Подсказки о точках восстановления и подтверждения; критические системные файлы и процессы никогда не трогаются.",
+    "يفحص البرامج المرفقة/غير المرغوبة ويقيّمها لإلغاء تثبيتها، ويحذف الملفات العنيدة قسرًا (فك القفل، الحذف عند إعادة التشغيل)، وينظّف المخلفات ويطبّق تحسينات قابلة للتراجع. تنبيهات لنقاط الاستعادة وتأكيدات؛ لا يمسّ أبدًا ملفات أو عمليات النظام الحرجة."
+   ],
    "desc_zh": "扫描流氓/捆绑软件并评分卸载，顽固文件查占用、解锁、重启删除，垃圾清理与可逆优化；操作前还原点提示、全部需确认，系统关键文件与进程永不触碰。",
    "desc_en": "Scans and scores bundled/junk software for uninstall, force-deletes stubborn files (unlock, reboot-delete), cleans junk and applies reversible tweaks. Restore-point prompts and confirmations; critical system files/processes are never touched.",
+   "feat": [
+    [
+     "流氓软件评分卸载",
+     "顽固文件强制删除",
+     "清理优化可恢复"
+    ],
+    [
+     "Junkware scoring & uninstall",
+     "Force-delete stubborn files",
+     "Cleanup with undo"
+    ],
+    [
+     "不要ソフトのスコア付けと削除",
+     "頑固なファイルの強制削除",
+     "元に戻せる掃除"
+    ],
+    [
+     "쓰레기 소프트웨어 점수·제거",
+     "지워지지 않는 파일 강제 삭제",
+     "되돌릴 수 있는 정리"
+    ],
+    [
+     "Puntuación y desinstalación de basura",
+     "Borrado forzado de archivos rebeldes",
+     "Limpieza con deshacer"
+    ],
+    [
+     "Notation et désinstallation des indésirables",
+     "Suppression forcée des fichiers récalcitrants",
+     "Nettoyage annulable"
+    ],
+    [
+     "Junkware bewerten & deinstallieren",
+     "Hartnäckige Dateien zwangsweise löschen",
+     "Aufräumen mit Rückgängig"
+    ],
+    [
+     "Pontuação e desinstalação de lixo",
+     "Apagar à força arquivos teimosos",
+     "Limpeza com desfazer"
+    ],
+    [
+     "Оценка и удаление мусорного софта",
+     "Принудительное удаление упрямых файлов",
+     "Чистка с откатом"
+    ],
+    [
+     "تقييم البرامج غير المرغوبة وإزالتها",
+     "حذف قسري للملفات العنيدة",
+     "تنظيف مع تراجع"
+    ]
+   ],
    "feat_zh": [
     "流氓软件评分卸载",
     "顽固文件强制删除",
@@ -920,8 +1304,72 @@
     "Sign Guard: подпись файлов, проверка подписей и сертификатов, офлайн",
     "Sign Guard: توقيع الملفات والتحقق من التوقيع وإدارة الشهادات دون اتصال"
    ],
+   "desc": [
+    "给任何文件一键签名证明没被改过，校验签名真伪与信任状态，管理签名证书与信任列表，查看真实 X.509 证书。全部本机离线；本地信任签名不替代系统级代码签名证书。",
+    "One-click file signing to prove files are unchanged, signature and trust verification, certificate and trust-list management, real X.509 inspection. Fully local and offline; local trust signing does not replace OS code-signing certificates.",
+    "ワンクリックでファイルに署名して未改変を証明し、署名と信頼状態を検証、証明書と信頼リストを管理、本物のX.509証明書を表示。完全ローカル・オフライン動作で、ローカル信頼署名はOSのコード署名証明書の代わりにはなりません。",
+    "원클릭 파일 서명으로 파일이 바뀌지 않았음을 증명하고, 서명과 신뢰 상태를 검증하며, 인증서와 신뢰 목록을 관리하고 실제 X.509 인증서를 보여줍니다. 완전히 로컬·오프라인이며, 로컬 신뢰 서명은 OS 코드 서명 인증서를 대체하지 않습니다.",
+    "Firma de archivos con un clic para probar que no han cambiado, verificación de firma y confianza, gestión de certificados y lista de confianza e inspección real de X.509. Totalmente local y sin conexión; la firma de confianza local no sustituye los certificados de firma de código del sistema.",
+    "Signature de fichiers en un clic pour prouver qu'ils sont inchangés, vérification de signature et de confiance, gestion des certificats et de la liste de confiance, inspection réelle X.509. Entièrement local et hors ligne ; la signature de confiance locale ne remplace pas les certificats de signature de code du système.",
+    "Dateien mit einem Klick signieren, um Unverändertheit zu beweisen, Signatur- und Vertrauensprüfung, Zertifikats- und Vertrauenslisten-Verwaltung, echte X.509-Ansicht. Vollständig lokal und offline; lokale Vertrauenssignatur ersetzt keine Code-Signing-Zertifikate des Systems.",
+    "Assinatura de arquivos com um clique para provar que não foram alterados, verificação de assinatura e confiança, gestão de certificados e lista de confiança e inspeção real de X.509. Totalmente local e offline; a assinatura de confiança local não substitui certificados de assinatura de código do sistema.",
+    "Подпись файлов в один клик, чтобы доказать, что они не изменены, проверка подписи и доверия, управление сертификатами и списком доверия, настоящий просмотр X.509. Полностью локально и офлайн; локальная подпись доверия не заменяет сертификаты подписи кода ОС.",
+    "توقيع الملفات بنقرة واحدة لإثبات أنها لم تتغير، والتحقق من التوقيع والثقة، وإدارة الشهادات وقائمة الثقة، وعرض شهادات X.509 الحقيقية. محلي بالكامل ودون اتصال؛ التوقيع المحلي الموثوق لا يحل محل شهادات توقيع الشيفرة في نظام التشغيل."
+   ],
    "desc_zh": "给任何文件一键签名证明没被改过，校验签名真伪与信任状态，管理签名证书与信任列表，查看真实 X.509 证书。全部本机离线；本地信任签名不替代系统级代码签名证书。",
    "desc_en": "One-click file signing to prove files are unchanged, signature and trust verification, certificate and trust-list management, real X.509 inspection. Fully local and offline; local trust signing does not replace OS code-signing certificates.",
+   "feat": [
+    [
+     "一键签名·改一字节即检出",
+     "证书/信任列表管理",
+     "X.509查看·离线零依赖"
+    ],
+    [
+     "One-click signing, tamper-evident",
+     "Certificates & trust list",
+     "X.509 inspection · offline"
+    ],
+    [
+     "ワンクリック署名、改ざん検出",
+     "証明書と信頼リスト",
+     "X.509表示・オフライン"
+    ],
+    [
+     "원클릭 서명, 변조 감지",
+     "인증서와 신뢰 목록",
+     "X.509 보기 · 오프라인"
+    ],
+    [
+     "Firma con un clic, evidencia de manipulación",
+     "Certificados y lista de confianza",
+     "Inspección X.509 · sin conexión"
+    ],
+    [
+     "Signature en un clic, anti-altération",
+     "Certificats et liste de confiance",
+     "Inspection X.509 · hors ligne"
+    ],
+    [
+     "Ein-Klick-Signatur, manipulationssicher",
+     "Zertifikate & Vertrauensliste",
+     "X.509-Ansicht · offline"
+    ],
+    [
+     "Assinatura com um clique, anti-adulteração",
+     "Certificados e lista de confiança",
+     "Inspeção X.509 · offline"
+    ],
+    [
+     "Подпись в один клик, видна подделка",
+     "Сертификаты и список доверия",
+     "Просмотр X.509 · офлайн"
+    ],
+    [
+     "توقيع بنقرة واحدة يكشف العبث",
+     "الشهادات وقائمة الثقة",
+     "عرض X.509 · دون اتصال"
+    ]
+   ],
    "feat_zh": [
     "一键签名·改一字节即检出",
     "证书/信任列表管理",
@@ -966,8 +1414,72 @@
     "Проверка навыков ИИ перед установкой",
     "تدقيق مهارات الذكاء الاصطناعي قبل التثبيت"
    ],
+   "desc": [
+    "静态扫描 SKILL.md 与附带脚本，标出读 cookie、curl|sh、外传、遥测等风险，给严重程度、原因与修复建议。零依赖、不执行被扫代码、不联网，在线版可直接在浏览器用。",
+    "Static scan of SKILL.md and bundled scripts: cookie access, curl|sh, exfiltration, telemetry — with severity, why it matters and fixes. Zero dependencies, never executes scanned code, fully offline; an online checker runs in your browser.",
+    "SKILL.mdと同梱スクリプトを静的スキャン：cookieアクセス、curl|sh、外部送信、テレメトリを検出し、深刻度・理由・修正方法を提示。依存ゼロ、スキャン対象コードは実行せず、完全オフライン。ブラウザで使えるオンラインチェッカー付き。",
+    "SKILL.md와 함께 들어 있는 스크립트를 정적으로 검사합니다: 쿠키 접근, curl|sh, 외부 유출, 텔레메트리를 심각도·이유·수정 방법과 함께 표시. 의존성 없음, 검사 대상 코드는 실행하지 않으며 완전 오프라인. 브라우저에서 쓰는 온라인 검사기도 있습니다.",
+    "Análisis estático de SKILL.md y los scripts incluidos: acceso a cookies, curl|sh, exfiltración y telemetría, con gravedad, por qué importa y soluciones. Sin dependencias, nunca ejecuta el código analizado y funciona sin conexión; un comprobador en línea corre en tu navegador.",
+    "Analyse statique de SKILL.md et des scripts inclus : accès aux cookies, curl|sh, exfiltration, télémétrie — avec gravité, explications et correctifs. Zéro dépendance, n'exécute jamais le code analysé, entièrement hors ligne ; un vérificateur en ligne tourne dans votre navigateur.",
+    "Statischer Scan von SKILL.md und mitgelieferten Skripten: Cookie-Zugriff, curl|sh, Datenabfluss, Telemetrie — mit Schweregrad, Begründung und Fixes. Keine Abhängigkeiten, führt gescannten Code nie aus, vollständig offline; ein Online-Checker läuft im Browser.",
+    "Análise estática do SKILL.md e dos scripts incluídos: acesso a cookies, curl|sh, exfiltração e telemetria — com gravidade, por que importa e correções. Zero dependências, nunca executa o código analisado, totalmente offline; um verificador online roda no seu navegador.",
+    "Статический скан SKILL.md и вложенных скриптов: доступ к cookie, curl|sh, утечка данных, телеметрия — с серьёзностью, объяснением и исправлениями. Ноль зависимостей, сканируемый код никогда не выполняется, полностью офлайн; онлайн-проверка работает в браузере.",
+    "فحص ثابت لملف SKILL.md والسكربتات المرفقة: الوصول إلى ملفات تعريف الارتباط، curl|sh، تسريب البيانات، القياس عن بُعد — مع الخطورة وسبب الأهمية والإصلاحات. بلا تبعيات، لا ينفّذ الشيفرة المفحوصة أبدًا، دون اتصال تمامًا؛ وأداة فحص عبر الإنترنت تعمل في متصفحك."
+   ],
    "desc_zh": "静态扫描 SKILL.md 与附带脚本，标出读 cookie、curl|sh、外传、遥测等风险，给严重程度、原因与修复建议。零依赖、不执行被扫代码、不联网，在线版可直接在浏览器用。",
    "desc_en": "Static scan of SKILL.md and bundled scripts: cookie access, curl|sh, exfiltration, telemetry — with severity, why it matters and fixes. Zero dependencies, never executes scanned code, fully offline; an online checker runs in your browser.",
+   "feat": [
+    [
+     "10条危险规则+否定表述不误报",
+     "JSON/SARIF输出接CI",
+     "在线版浏览器直接用"
+    ],
+    [
+     "10 danger rules, negation-aware",
+     "JSON/SARIF for CI",
+     "Online checker in browser"
+    ],
+    [
+     "危険ルール10種、否定表現に対応",
+     "CI向けJSON/SARIF",
+     "ブラウザで使えるオンラインチェッカー"
+    ],
+    [
+     "위험 규칙 10가지, 부정 표현 인식",
+     "CI용 JSON/SARIF",
+     "브라우저 온라인 검사기"
+    ],
+    [
+     "10 reglas de peligro, entiende negaciones",
+     "JSON/SARIF para CI",
+     "Comprobador en línea en el navegador"
+    ],
+    [
+     "10 règles de danger, gère les négations",
+     "JSON/SARIF pour la CI",
+     "Vérificateur en ligne dans le navigateur"
+    ],
+    [
+     "10 Gefahrenregeln, verneinungsbewusst",
+     "JSON/SARIF für CI",
+     "Online-Checker im Browser"
+    ],
+    [
+     "10 regras de perigo, entende negações",
+     "JSON/SARIF para CI",
+     "Verificador online no navegador"
+    ],
+    [
+     "10 правил опасности, учитывает отрицания",
+     "JSON/SARIF для CI",
+     "Онлайн-проверка в браузере"
+    ],
+    [
+     "10 قواعد خطر تراعي النفي",
+     "JSON/SARIF للتكامل المستمر",
+     "فحص عبر الإنترنت في المتصفح"
+    ]
+   ],
    "feat_zh": [
     "10条危险规则+否定表述不误报",
     "JSON/SARIF输出接CI",
@@ -1012,8 +1524,72 @@
     "Привратник навыков/MCP: оценка и блокировка",
     "حارس المهارات/MCP: تقييم وسماح أو حظر"
    ],
+   "desc": [
+    "安装前体检技能与 MCP 配置，14条规则扫描，权限翻译成人话，0–100安全分与放行/限制/拦截裁决，附禁用清单。密钥脱敏，只显键名。",
+    "Pre-install check for skills and MCP configs: 14 rules, permissions in plain language, 0–100 score with ALLOW / RESTRICT / BLOCK verdict and a disable checklist. Secrets redacted.",
+    "スキルとMCP設定のインストール前チェック：14のルール、権限を分かりやすい言葉で説明、0〜100点のスコアと許可/制限/ブロックの判定、無効化チェックリスト付き。秘密情報は伏せ字表示。",
+    "스킬과 MCP 설정 설치 전 점검: 규칙 14가지, 권한을 쉬운 말로 설명, 0–100점 점수와 허용/제한/차단 판정, 비활성화 체크리스트 제공. 비밀 정보는 가려서 표시합니다.",
+    "Revisión previa a la instalación de habilidades y configuraciones MCP: 14 reglas, permisos en lenguaje sencillo, puntuación de 0 a 100 con veredicto PERMITIR / RESTRINGIR / BLOQUEAR y lista de desactivación. Secretos ocultos.",
+    "Contrôle avant installation des compétences et configurations MCP : 14 règles, permissions en langage simple, score de 0 à 100 avec verdict AUTORISER / RESTREINDRE / BLOQUER et liste de désactivation. Secrets masqués.",
+    "Prüfung von Skills und MCP-Konfigurationen vor der Installation: 14 Regeln, Berechtigungen in einfacher Sprache, 0–100 Punkte mit Urteil ERLAUBEN / EINSCHRÄNKEN / BLOCKIEREN und Deaktivierungs-Checkliste. Geheimnisse werden geschwärzt.",
+    "Verificação pré-instalação de habilidades e configurações MCP: 14 regras, permissões em linguagem simples, pontuação de 0 a 100 com veredito PERMITIR / RESTRINGIR / BLOQUEAR e lista de desativação. Segredos ocultados.",
+    "Проверка навыков и конфигураций MCP перед установкой: 14 правил, разрешения простым языком, оценка 0–100 с вердиктом РАЗРЕШИТЬ / ОГРАНИЧИТЬ / БЛОКИРОВАТЬ и чек-лист отключения. Секреты скрыты.",
+    "فحص قبل التثبيت للمهارات وإعدادات MCP: 14 قاعدة، أذونات بلغة بسيطة، درجة من 0 إلى 100 مع حكم سماح / تقييد / حظر وقائمة تعطيل. الأسرار مخفية."
+   ],
    "desc_zh": "安装前体检技能与 MCP 配置，14条规则扫描，权限翻译成人话，0–100安全分与放行/限制/拦截裁决，附禁用清单。密钥脱敏，只显键名。",
    "desc_en": "Pre-install check for skills and MCP configs: 14 rules, permissions in plain language, 0–100 score with ALLOW / RESTRICT / BLOCK verdict and a disable checklist. Secrets redacted.",
+   "feat": [
+    [
+     "权限说人话",
+     "0–100分+A–F评级",
+     "禁用清单可照做"
+    ],
+    [
+     "Plain-language permissions",
+     "0–100 score, A–F grade",
+     "Actionable disable checklist"
+    ],
+    [
+     "権限を分かりやすい言葉で",
+     "0〜100点、A〜F評価",
+     "そのまま使える無効化チェックリスト"
+    ],
+    [
+     "쉬운 말로 설명하는 권한",
+     "0–100점, A–F 등급",
+     "바로 실행할 비활성화 체크리스트"
+    ],
+    [
+     "Permisos en lenguaje sencillo",
+     "Puntuación 0–100, nota A–F",
+     "Lista de desactivación accionable"
+    ],
+    [
+     "Permissions en langage simple",
+     "Score 0–100, note A–F",
+     "Liste de désactivation concrète"
+    ],
+    [
+     "Berechtigungen in einfacher Sprache",
+     "0–100 Punkte, Note A–F",
+     "Umsetzbare Deaktivierungs-Checkliste"
+    ],
+    [
+     "Permissões em linguagem simples",
+     "Pontuação 0–100, nota A–F",
+     "Lista de desativação prática"
+    ],
+    [
+     "Разрешения простым языком",
+     "Оценка 0–100, градация A–F",
+     "Практичный чек-лист отключения"
+    ],
+    [
+     "أذونات بلغة بسيطة",
+     "درجة 0–100 وتقدير A–F",
+     "قائمة تعطيل قابلة للتنفيذ"
+    ]
+   ],
    "feat_zh": [
     "权限说人话",
     "0–100分+A–F评级",
@@ -1058,8 +1634,72 @@
     "Предохранитель агента: снимки, опасные команды, откат",
     "صمام أمان الوكيل: لقطات وأوامر خطيرة وتراجع"
    ],
+   "desc": [
+    "Agent 开工前自动快照，16条危险命令规则只判断不执行，改坏一键 diff/恢复，恢复前再快照，误恢复也能撤销。",
+    "Snapshot before your agent works, judge 16 dangerous-command patterns without executing them, diff and restore in one step — restore itself is undoable.",
+    "エージェントが作業する前にスナップショットを作成し、16種の危険コマンドパターンを実行せずに判定、差分表示と復元をワンステップで実行。復元自体も取り消せます。",
+    "에이전트가 작업하기 전에 스냅샷을 만들고, 위험 명령 패턴 16가지를 실행하지 않고 판단하며, 차이 확인과 복원을 한 단계로 합니다. 복원 자체도 되돌릴 수 있습니다.",
+    "Instantánea antes de que tu agente trabaje, evalúa 16 patrones de comandos peligrosos sin ejecutarlos y muestra diferencias y restaura en un paso; la propia restauración se puede deshacer.",
+    "Instantané avant le travail de votre agent, évaluation de 16 motifs de commandes dangereuses sans les exécuter, diff et restauration en une étape — la restauration elle-même est annulable.",
+    "Snapshot, bevor dein Agent arbeitet, 16 gefährliche Befehlmuster beurteilen, ohne sie auszuführen, Diff und Wiederherstellung in einem Schritt — die Wiederherstellung selbst ist rückgängig machbar.",
+    "Instantâneo antes de o agente trabalhar, avalia 16 padrões de comandos perigosos sem executá-los, mostra diferenças e restaura em um passo — a própria restauração pode ser desfeita.",
+    "Снимок перед работой агента, оценка 16 шаблонов опасных команд без их выполнения, diff и восстановление в один шаг — само восстановление тоже можно отменить.",
+    "لقطة قبل أن يعمل وكيلك، وتقييم 16 نمطًا من الأوامر الخطرة دون تنفيذها، وعرض الفروق والاستعادة في خطوة واحدة — والاستعادة نفسها قابلة للتراجع."
+   ],
    "desc_zh": "Agent 开工前自动快照，16条危险命令规则只判断不执行，改坏一键 diff/恢复，恢复前再快照，误恢复也能撤销。",
    "desc_en": "Snapshot before your agent works, judge 16 dangerous-command patterns without executing them, diff and restore in one step — restore itself is undoable.",
+   "feat": [
+    [
+     "增量快照硬链接复用",
+     "退出码接hook熔断",
+     "恢复前自动快照"
+    ],
+    [
+     "Incremental hard-link snapshots",
+     "Hook-friendly exit codes",
+     "Pre-restore auto-snapshot"
+    ],
+    [
+     "ハードリンクによる増分スナップショット",
+     "フック連携しやすい終了コード",
+     "復元前の自動スナップショット"
+    ],
+    [
+     "하드링크 증분 스냅샷",
+     "훅 연동에 좋은 종료 코드",
+     "복원 전 자동 스냅샷"
+    ],
+    [
+     "Instantáneas incrementales con enlaces duros",
+     "Códigos de salida para hooks",
+     "Instantánea automática antes de restaurar"
+    ],
+    [
+     "Instantanés incrémentaux par liens durs",
+     "Codes de sortie adaptés aux hooks",
+     "Instantané auto avant restauration"
+    ],
+    [
+     "Inkrementelle Hardlink-Snapshots",
+     "Hook-freundliche Exit-Codes",
+     "Auto-Snapshot vor Wiederherstellung"
+    ],
+    [
+     "Instantâneos incrementais com links rígidos",
+     "Códigos de saída para hooks",
+     "Instantâneo automático antes de restaurar"
+    ],
+    [
+     "Инкрементные снимки на жёстких ссылках",
+     "Коды выхода для хуков",
+     "Автоснимок перед восстановлением"
+    ],
+    [
+     "لقطات تزايدية بروابط صلبة",
+     "رموز خروج مناسبة للخطافات",
+     "لقطة تلقائية قبل الاستعادة"
+    ]
+   ],
    "feat_zh": [
     "增量快照硬链接复用",
     "退出码接hook熔断",
@@ -1104,8 +1744,72 @@
     "Скрывайте личные данные перед ИИ и восстанавливайте",
     "إخفاء البيانات الخاصة قبل الذكاء الاصطناعي واستعادتها"
    ],
+   "desc": [
+    "本地检测14类敏感信息（身份证/银行卡/API密钥/手机号等，校验位防误报），打码/占位符/假数据三种替换，占位符可把 AI 回复一键还原。零依赖不联网。",
+    "Detect 14 kinds of sensitive data locally (ID, bank card, API keys, phone… with checksum guards), replace by mask/placeholder/fake data, then restore placeholders in the AI reply. Offline, zero dependencies.",
+    "14種の機密データをローカルで検出（身分証、銀行カード、APIキー、電話番号など、チェックサムで誤検出防止）、マスク/プレースホルダー/ダミーデータに置換し、AIの返信内のプレースホルダーを元に戻せます。オフライン、依存ゼロ。",
+    "민감 데이터 14종을 로컬에서 탐지하고(신분증, 은행 카드, API 키, 전화번호 등, 체크섬으로 오탐 방지), 마스크/자리표시자/가짜 데이터로 바꾸며, AI 답변 속 자리표시자를 되돌릴 수 있습니다. 오프라인, 의존성 없음.",
+    "Detecta localmente 14 tipos de datos sensibles (identidad, tarjeta bancaria, claves API, teléfono… con controles de suma de verificación), los sustituye por máscara, marcador o datos falsos y luego restaura los marcadores en la respuesta de la IA. Sin conexión, sin dependencias.",
+    "Détectez localement 14 types de données sensibles (identité, carte bancaire, clés API, téléphone… avec contrôles de somme), remplacez-les par masque, marqueur ou fausses données, puis restaurez les marqueurs dans la réponse de l'IA. Hors ligne, zéro dépendance.",
+    "Erkenne lokal 14 Arten sensibler Daten (Ausweis, Bankkarte, API-Schlüssel, Telefon… mit Prüfsummen-Schutz), ersetze sie durch Maske/Platzhalter/Fake-Daten und stelle Platzhalter in der KI-Antwort wieder her. Offline, keine Abhängigkeiten.",
+    "Detecte localmente 14 tipos de dados sensíveis (identidade, cartão bancário, chaves de API, telefone… com verificação de soma), substitua por máscara, marcador ou dados falsos e depois restaure os marcadores na resposta da IA. Offline, zero dependências.",
+    "Локально находит 14 видов чувствительных данных (удостоверение, банковская карта, ключи API, телефон… с защитой контрольной суммой), заменяет маской/заполнителем/фейковыми данными, затем восстанавливает заполнители в ответе ИИ. Офлайн, ноль зависимостей.",
+    "اكتشف محليًا 14 نوعًا من البيانات الحساسة (الهوية، البطاقة المصرفية، مفاتيح API، الهاتف… مع حماية بالمجموع الاختباري)، واستبدلها بقناع/عنصر نائب/بيانات وهمية، ثم استعد العناصر النائبة في رد الذكاء الاصطناعي. دون اتصال، بلا تبعيات."
+   ],
    "desc_zh": "本地检测14类敏感信息（身份证/银行卡/API密钥/手机号等，校验位防误报），打码/占位符/假数据三种替换，占位符可把 AI 回复一键还原。零依赖不联网。",
    "desc_en": "Detect 14 kinds of sensitive data locally (ID, bank card, API keys, phone… with checksum guards), replace by mask/placeholder/fake data, then restore placeholders in the AI reply. Offline, zero dependencies.",
+   "feat": [
+    [
+     "校验位防误报",
+     "可还原占位符",
+     "--check退出码接脚本"
+    ],
+    [
+     "Checksum-guarded detection",
+     "Restorable placeholders",
+     "Scriptable --check exit codes"
+    ],
+    [
+     "チェックサムで誤検出防止",
+     "復元できるプレースホルダー",
+     "スクリプト連携できる--check終了コード"
+    ],
+    [
+     "체크섬으로 오탐 방지",
+     "복원 가능한 자리표시자",
+     "스크립트용 --check 종료 코드"
+    ],
+    [
+     "Detección con suma de verificación",
+     "Marcadores restaurables",
+     "Códigos de salida --check para scripts"
+    ],
+    [
+     "Détection protégée par somme de contrôle",
+     "Marqueurs restaurables",
+     "Codes de sortie --check scriptables"
+    ],
+    [
+     "Erkennung mit Prüfsummen-Schutz",
+     "Wiederherstellbare Platzhalter",
+     "Skriptfähige --check-Exit-Codes"
+    ],
+    [
+     "Detecção com soma de verificação",
+     "Marcadores restauráveis",
+     "Códigos de saída --check para scripts"
+    ],
+    [
+     "Поиск с контрольной суммой",
+     "Восстанавливаемые заполнители",
+     "Коды выхода --check для скриптов"
+    ],
+    [
+     "كشف محمي بالمجموع الاختباري",
+     "عناصر نائبة قابلة للاستعادة",
+     "رموز خروج --check للسكربتات"
+    ]
+   ],
    "feat_zh": [
     "校验位防误报",
     "可还原占位符",
@@ -1150,8 +1854,72 @@
     "Кошелёк ИИ: расходы, бюджеты, предупреждения, экономия",
     "محفظة الذكاء الاصطناعي: تكاليف وميزانيات وتنبيهات وتوفير"
    ],
+   "desc": [
+    "统一记录各 AI 工具 token 用量与花费，内置12个模型价目表自动算人民币，每日/每月/单工具预算，80%警告超支报警，省钱报告揪闲置订阅。账本只存本机。",
+    "Track token usage and cost across AI tools with a built-in price table for 12 models, daily/monthly/per-tool budgets, 80% warnings and overspend alerts, plus a savings report that finds idle subscriptions. Ledger stays local.",
+    "AIツール全体のトークン使用量とコストを記録し、12モデルの価格表を内蔵して自動計算。日次/月次/ツール別予算、80%到達の警告と超過アラート、使っていないサブスクを見つける節約レポート付き。台帳は端末内のみ。",
+    "AI 도구 전반의 토큰 사용량과 비용을 기록하고, 모델 12종의 가격표가 내장되어 자동 계산합니다. 일별/월별/도구별 예산, 80% 경고와 초과 알림, 쓰지 않는 구독을 찾는 절약 보고서 제공. 장부는 기기에만 저장됩니다.",
+    "Registra el uso de tokens y el coste en tus herramientas de IA con una tabla de precios integrada de 12 modelos, presupuestos diarios, mensuales y por herramienta, avisos al 80 % y alertas de exceso, además de un informe de ahorro que encuentra suscripciones sin uso. El registro se queda en local.",
+    "Suivez l'usage de tokens et les coûts de vos outils IA avec une grille tarifaire intégrée de 12 modèles, des budgets quotidiens, mensuels et par outil, des alertes à 80 % et de dépassement, plus un rapport d'économies qui repère les abonnements inutilisés. Le registre reste en local.",
+    "Verfolge Token-Verbrauch und Kosten deiner KI-Werkzeuge mit eingebauter Preistabelle für 12 Modelle, Tages-/Monats-/Werkzeug-Budgets, 80-%-Warnungen und Überschreitungsalarmen plus Sparbericht, der ungenutzte Abos findet. Das Hauptbuch bleibt lokal.",
+    "Acompanhe o uso de tokens e o custo das suas ferramentas de IA com tabela de preços integrada de 12 modelos, orçamentos diários, mensais e por ferramenta, avisos aos 80% e alertas de excesso, além de um relatório de economia que encontra assinaturas paradas. O livro-caixa fica local.",
+    "Учитывайте расход токенов и затраты по всем ИИ-инструментам: встроенная таблица цен 12 моделей, бюджеты на день/месяц/инструмент, предупреждения на 80% и тревоги о перерасходе, плюс отчёт об экономии, находящий простаивающие подписки. Журнал остаётся локально.",
+    "تتبّع استخدام الرموز والتكلفة عبر أدوات الذكاء الاصطناعي مع جدول أسعار مدمج لـ12 نموذجًا، وميزانيات يومية/شهرية/لكل أداة، وتنبيهات عند 80٪ وتجاوز الإنفاق، إضافة إلى تقرير توفير يجد الاشتراكات الخاملة. السجل يبقى محليًا."
+   ],
    "desc_zh": "统一记录各 AI 工具 token 用量与花费，内置12个模型价目表自动算人民币，每日/每月/单工具预算，80%警告超支报警，省钱报告揪闲置订阅。账本只存本机。",
    "desc_en": "Track token usage and cost across AI tools with a built-in price table for 12 models, daily/monthly/per-tool budgets, 80% warnings and overspend alerts, plus a savings report that finds idle subscriptions. Ledger stays local.",
+   "feat": [
+    [
+     "12模型价目可改",
+     "预算熔断退出码",
+     "闲置订阅清单"
+    ],
+    [
+     "Editable 12-model prices",
+     "Budget exit codes",
+     "Idle-subscription finder"
+    ],
+    [
+     "編集できる12モデル価格",
+     "予算の終了コード",
+     "未使用サブスク検出"
+    ],
+    [
+     "수정 가능한 모델 12종 가격",
+     "예산 종료 코드",
+     "미사용 구독 찾기"
+    ],
+    [
+     "Precios editables de 12 modelos",
+     "Códigos de salida de presupuesto",
+     "Detector de suscripciones sin uso"
+    ],
+    [
+     "Prix éditables de 12 modèles",
+     "Codes de sortie de budget",
+     "Détecteur d'abonnements inutilisés"
+    ],
+    [
+     "Editierbare Preise für 12 Modelle",
+     "Budget-Exit-Codes",
+     "Finder ungenutzter Abos"
+    ],
+    [
+     "Preços editáveis de 12 modelos",
+     "Códigos de saída de orçamento",
+     "Localizador de assinaturas paradas"
+    ],
+    [
+     "Редактируемые цены 12 моделей",
+     "Коды выхода бюджета",
+     "Поиск простаивающих подписок"
+    ],
+    [
+     "أسعار 12 نموذجًا قابلة للتحرير",
+     "رموز خروج الميزانية",
+     "كاشف الاشتراكات الخاملة"
+    ]
+   ],
    "feat_zh": [
     "12模型价目可改",
     "预算熔断退出码",
@@ -1196,8 +1964,72 @@
     "Локальная LLM в один клик: 25 моделей под железо",
     "نموذج محلي بنقرة واحدة: 25 نموذجًا حسب جهازك"
    ],
+   "desc": [
+    "检测内存/显存/CPU，从阿里、DeepSeek、Meta、Google、微软、OpenAI 等25个开源模型里按中文/代码/推理/看图推荐能跑的，一键装 Ollama 下载开聊。",
+    "Detect RAM/VRAM/CPU and recommend runnable models from 25 open models (Qwen, DeepSeek, Llama, Gemma, Phi, gpt-oss…) by use case, then install Ollama and download in one click.",
+    "RAM/VRAM/CPUを検出し、25のオープンモデル（Qwen、DeepSeek、Llama、Gemma、Phi、gpt-ossなど）から用途別に実行可能なモデルを推薦。Ollamaのインストールとダウンロードはワンクリック。",
+    "RAM/VRAM/CPU를 감지하고 오픈 모델 25종(Qwen, DeepSeek, Llama, Gemma, Phi, gpt-oss 등) 중에서 용도별로 실행 가능한 모델을 추천합니다. Ollama 설치와 다운로드는 원클릭.",
+    "Detecta RAM, VRAM y CPU y recomienda modelos ejecutables entre 25 modelos abiertos (Qwen, DeepSeek, Llama, Gemma, Phi, gpt-oss…) según el uso; luego instala Ollama y descarga con un clic.",
+    "Détecte RAM, VRAM et CPU et recommande les modèles exécutables parmi 25 modèles ouverts (Qwen, DeepSeek, Llama, Gemma, Phi, gpt-oss…) selon l'usage, puis installe Ollama et télécharge en un clic.",
+    "Erkennt RAM/VRAM/CPU und empfiehlt lauffähige Modelle aus 25 offenen Modellen (Qwen, DeepSeek, Llama, Gemma, Phi, gpt-oss…) nach Anwendungsfall; dann Ollama installieren und mit einem Klick herunterladen.",
+    "Detecta RAM, VRAM e CPU e recomenda modelos executáveis entre 25 modelos abertos (Qwen, DeepSeek, Llama, Gemma, Phi, gpt-oss…) por caso de uso; depois instala o Ollama e baixa com um clique.",
+    "Определяет RAM/VRAM/CPU и рекомендует запускаемые модели из 25 открытых (Qwen, DeepSeek, Llama, Gemma, Phi, gpt-oss…) по задачам, затем устанавливает Ollama и скачивает в один клик.",
+    "يكتشف RAM/VRAM/CPU ويوصي بنماذج قابلة للتشغيل من بين 25 نموذجًا مفتوحًا (Qwen وDeepSeek وLlama وGemma وPhi وgpt-oss…) حسب الاستخدام، ثم يثبّت Ollama وينزّل بنقرة واحدة."
+   ],
    "desc_zh": "检测内存/显存/CPU，从阿里、DeepSeek、Meta、Google、微软、OpenAI 等25个开源模型里按中文/代码/推理/看图推荐能跑的，一键装 Ollama 下载开聊。",
    "desc_en": "Detect RAM/VRAM/CPU and recommend runnable models from 25 open models (Qwen, DeepSeek, Llama, Gemma, Phi, gpt-oss…) by use case, then install Ollama and download in one click.",
+   "feat": [
+    [
+     "全速/可跑/跑不动三档",
+     "中文优先Qwen推理DeepSeek",
+     "确认后才安装下载"
+    ],
+    [
+     "Full-speed / runnable / no tiers",
+     "Use-case ranking",
+     "Installs only after confirmation"
+    ],
+    [
+     "フル速度/実行可能/不可の3段階",
+     "用途別ランキング",
+     "確認後にのみインストール"
+    ],
+    [
+     "풀속도 / 실행 가능 / 불가 등급",
+     "용도별 순위",
+     "확인 후에만 설치"
+    ],
+    [
+     "Niveles: velocidad total / ejecutable / no",
+     "Clasificación por uso",
+     "Instala solo tras confirmar"
+    ],
+    [
+     "Niveaux : pleine vitesse / exécutable / non",
+     "Classement par usage",
+     "Installe seulement après confirmation"
+    ],
+    [
+     "Stufen: volle Geschwindigkeit / läuft / nein",
+     "Rangfolge nach Anwendungsfall",
+     "Installiert nur nach Bestätigung"
+    ],
+    [
+     "Níveis: velocidade total / executável / não",
+     "Ranking por caso de uso",
+     "Instala só após confirmação"
+    ],
+    [
+     "Уровни: полная скорость / запускается / нет",
+     "Рейтинг по задачам",
+     "Установка только после подтверждения"
+    ],
+    [
+     "مستويات: سرعة كاملة / قابل للتشغيل / لا",
+     "ترتيب حسب الاستخدام",
+     "يثبّت فقط بعد التأكيد"
+    ]
+   ],
    "feat_zh": [
     "全速/可跑/跑不动三档",
     "中文优先Qwen推理DeepSeek",
@@ -1242,8 +2074,72 @@
     "Локальный второй мозг: заметки, поиск, ответы с источниками",
     "عقل ثانٍ محلي: ملاحظات وبحث وإجابات بالمصادر"
    ],
+   "desc": [
+    "txt/md 一键导入去重，本地 TF-IDF 全文检索，抽取式问答原句摘录带文件:行号出处，无答案明说不编造。纯 Markdown 记忆库，不联网无数据库。",
+    "Import txt/md with dedup, local TF-IDF search, and extractive Q&A quoting your own sentences with file:line citations — no answer means it says so. Plain Markdown vault, no network, no database.",
+    "txt/mdを重複除去して取り込み、ローカルTF-IDF検索と、あなたの文章をそのまま引用しファイル:行番号の出典を付ける抽出型Q&A。答えがなければ正直にそう伝えます。プレーンなMarkdown保管庫、ネットワークもデータベースも不要。",
+    "txt/md를 중복 제거해 가져오고, 로컬 TF-IDF 검색과 내 문장을 그대로 인용하며 파일:줄 출처를 다는 추출형 Q&A를 제공합니다. 답이 없으면 없다고 솔직히 말합니다. 순수 Markdown 보관함, 네트워크도 데이터베이스도 없습니다.",
+    "Importa txt/md sin duplicados, búsqueda TF-IDF local y preguntas y respuestas extractivas que citan tus propias frases con referencias archivo:línea; si no hay respuesta, lo dice. Bóveda en Markdown simple, sin red ni base de datos.",
+    "Importez txt/md sans doublons, recherche TF-IDF locale et questions-réponses extractives citant vos propres phrases avec références fichier:ligne — sans réponse, il le dit. Coffre en Markdown simple, sans réseau ni base de données.",
+    "txt/md mit Deduplizierung importieren, lokale TF-IDF-Suche und extraktive Fragen & Antworten, die deine eigenen Sätze mit Datei:Zeile-Zitaten belegen — keine Antwort heißt: es sagt es ehrlich. Reiner Markdown-Tresor, kein Netzwerk, keine Datenbank.",
+    "Importe txt/md sem duplicados, busca TF-IDF local e perguntas e respostas extrativas citando suas próprias frases com referências arquivo:linha — sem resposta, ele diz isso. Cofre em Markdown puro, sem rede nem banco de dados.",
+    "Импорт txt/md с дедупликацией, локальный поиск TF-IDF и экстрактивные вопросы-ответы с цитатами ваших же предложений и ссылками файл:строка — нет ответа, так и скажет. Чистое Markdown-хранилище, без сети и базы данных.",
+    "استورد txt/md مع إزالة التكرار، وبحث TF-IDF محلي، وأسئلة وأجوبة استخراجية تقتبس جملك نفسها مع مراجع ملف:سطر — وإن لم توجد إجابة يقول ذلك صراحة. خزنة Markdown بسيطة، بلا شبكة ولا قاعدة بيانات."
+   ],
    "desc_zh": "txt/md 一键导入去重，本地 TF-IDF 全文检索，抽取式问答原句摘录带文件:行号出处，无答案明说不编造。纯 Markdown 记忆库，不联网无数据库。",
    "desc_en": "Import txt/md with dedup, local TF-IDF search, and extractive Q&A quoting your own sentences with file:line citations — no answer means it says so. Plain Markdown vault, no network, no database.",
+   "feat": [
+    [
+     "中日文切分检索",
+     "答案必带出处",
+     "Markdown不锁定"
+    ],
+    [
+     "CJK-aware indexing",
+     "Every answer cited",
+     "No lock-in Markdown"
+    ],
+    [
+     "CJK対応インデックス",
+     "すべての回答に出典付き",
+     "ロックインなしのMarkdown"
+    ],
+    [
+     "CJK 인식 색인",
+     "모든 답변에 출처",
+     "종속 없는 Markdown"
+    ],
+    [
+     "Indexación consciente de CJK",
+     "Cada respuesta con cita",
+     "Markdown sin ataduras"
+    ],
+    [
+     "Indexation adaptée au CJK",
+     "Chaque réponse citée",
+     "Markdown sans enfermement"
+    ],
+    [
+     "CJK-bewusste Indexierung",
+     "Jede Antwort belegt",
+     "Markdown ohne Lock-in"
+    ],
+    [
+     "Indexação ciente de CJK",
+     "Toda resposta com citação",
+     "Markdown sem aprisionamento"
+    ],
+    [
+     "Индексация с учётом CJK",
+     "Каждый ответ с источником",
+     "Markdown без привязки"
+    ],
+    [
+     "فهرسة تراعي CJK",
+     "كل إجابة موثقة بمصدر",
+     "Markdown بلا احتجاز"
+    ]
+   ],
    "feat_zh": [
     "中日文切分检索",
     "答案必带出处",
@@ -1288,8 +2184,72 @@
     "Антимошенник: распознавание клонов лица и голоса",
     "مكافحة الاحتيال: كشف استنساخ الوجه والصوت"
    ],
+   "desc": [
+    "粘贴可疑消息或通话转写，14类诈骗信号检测，0–100风险分与疑似骗局类型，--for-parents 大白话模式。离线零依赖，关键词覆盖10语种。",
+    "Paste a suspicious message or call transcript: 14 scam-signal detectors, 0–100 risk score, likely scam type and plain-language advice (--for-parents). Offline, keywords in 10 languages.",
+    "怪しいメッセージや通話の文字起こしを貼るだけ：14種の詐欺信号検出、0〜100のリスクスコア、疑わしい詐欺の種類、分かりやすい言葉のアドバイス（--for-parents）。オフライン、キーワードは10言語対応。",
+    "의심스러운 메시지나 통화 기록을 붙여넣으세요: 사기 신호 탐지 14종, 0–100 위험 점수, 의심되는 사기 유형, 쉬운 말 조언(--for-parents). 오프라인, 키워드 10개 언어 지원.",
+    "Pega un mensaje sospechoso o la transcripción de una llamada: 14 detectores de señales de estafa, puntuación de riesgo de 0 a 100, tipo probable de estafa y consejos en lenguaje sencillo (--for-parents). Sin conexión, palabras clave en 10 idiomas.",
+    "Collez un message suspect ou la transcription d'un appel : 14 détecteurs de signaux d'arnaque, score de risque de 0 à 100, type d'arnaque probable et conseils en langage simple (--for-parents). Hors ligne, mots-clés en 10 langues.",
+    "Füge eine verdächtige Nachricht oder ein Anruftranskript ein: 14 Betrugssignal-Detektoren, Risikowert 0–100, wahrscheinliche Betrugsart und Ratschläge in einfacher Sprache (--for-parents). Offline, Stichwörter in 10 Sprachen.",
+    "Cole uma mensagem suspeita ou transcrição de ligação: 14 detectores de sinais de golpe, pontuação de risco de 0 a 100, tipo provável de golpe e conselhos em linguagem simples (--for-parents). Offline, palavras-chave em 10 idiomas.",
+    "Вставьте подозрительное сообщение или расшифровку звонка: 14 детекторов признаков мошенничества, оценка риска 0–100, вероятный тип обмана и советы простым языком (--for-parents). Офлайн, ключевые слова на 10 языках.",
+    "الصق رسالة مشبوهة أو نص مكالمة: 14 كاشفًا لإشارات الاحتيال، درجة خطورة من 0 إلى 100، نوع الاحتيال المرجح ونصائح بلغة بسيطة (--for-parents). دون اتصال، كلمات مفتاحية بـ10 لغات."
+   ],
    "desc_zh": "粘贴可疑消息或通话转写，14类诈骗信号检测，0–100风险分与疑似骗局类型，--for-parents 大白话模式。离线零依赖，关键词覆盖10语种。",
    "desc_en": "Paste a suspicious message or call transcript: 14 scam-signal detectors, 0–100 risk score, likely scam type and plain-language advice (--for-parents). Offline, keywords in 10 languages.",
+   "feat": [
+    [
+     "14类信号+组合加分",
+     "大白话父母模式",
+     "离线不上传"
+    ],
+    [
+     "14 signals + combo scoring",
+     "Plain-language parent mode",
+     "Fully offline"
+    ],
+    [
+     "14の信号＋組み合わせスコア",
+     "分かりやすい親向けモード",
+     "完全オフライン"
+    ],
+    [
+     "신호 14종 + 조합 점수",
+     "쉬운 말 부모 모드",
+     "완전 오프라인"
+    ],
+    [
+     "14 señales + puntuación combinada",
+     "Modo padres en lenguaje sencillo",
+     "Totalmente sin conexión"
+    ],
+    [
+     "14 signaux + score combiné",
+     "Mode parents en langage simple",
+     "Entièrement hors ligne"
+    ],
+    [
+     "14 Signale + Kombi-Bewertung",
+     "Elternmodus in einfacher Sprache",
+     "Vollständig offline"
+    ],
+    [
+     "14 sinais + pontuação combinada",
+     "Modo pais em linguagem simples",
+     "Totalmente offline"
+    ],
+    [
+     "14 признаков + комбинированная оценка",
+     "Режим для родителей простым языком",
+     "Полностью офлайн"
+    ],
+    [
+     "14 إشارة + تقييم مركّب",
+     "وضع الوالدين بلغة بسيطة",
+     "دون اتصال تمامًا"
+    ]
+   ],
    "feat_zh": [
     "14类信号+组合加分",
     "大白话父母模式",
@@ -1334,8 +2294,72 @@
     "Помощник Hackintosh: железо, совместимость, установка",
     "مساعد هاكنتوش: العتاد والتوافق والتثبيت"
    ],
+   "desc": [
+    "检测或手填 CPU/GPU/网卡，给兼容结论与最适配 macOS 版本，OpenCore 官方 macrecovery 从官方服务器下载恢复镜像，USB 启动盘与 EFI 配置建议。不打包分发 macOS 镜像。",
+    "Detect or enter CPU/GPU/network, get a compatibility verdict and best-fit macOS, download the recovery image from the official server via OpenCore macrecovery, plus USB and EFI guidance. No macOS image redistribution.",
+    "CPU/GPU/ネットワークを検出または手入力し、互換性の判定と最適なmacOSを取得。OpenCoreのmacrecoveryで公式サーバーから復旧イメージをダウンロードし、USBとEFIの案内も提供。macOSイメージの再配布はしません。",
+    "CPU/GPU/네트워크를 감지하거나 직접 입력하면 호환성 판정과 가장 잘 맞는 macOS를 알려줍니다. OpenCore macrecovery로 공식 서버에서 복구 이미지를 내려받고, USB와 EFI 안내도 제공합니다. macOS 이미지를 재배포하지 않습니다.",
+    "Detecta o introduce CPU, GPU y red, obtén un veredicto de compatibilidad y el macOS más adecuado, descarga la imagen de recuperación desde el servidor oficial con macrecovery de OpenCore y recibe guía de USB y EFI. Sin redistribución de imágenes de macOS.",
+    "Détectez ou saisissez CPU, GPU et réseau, obtenez un verdict de compatibilité et le macOS le plus adapté, téléchargez l'image de récupération depuis le serveur officiel via macrecovery d'OpenCore, avec guide USB et EFI. Aucune redistribution d'image macOS.",
+    "CPU/GPU/Netzwerk erkennen oder eingeben, Kompatibilitätsurteil und bestpassendes macOS erhalten, Wiederherstellungsimage per OpenCore macrecovery vom offiziellen Server herunterladen, plus USB- und EFI-Anleitung. Keine Weiterverbreitung von macOS-Images.",
+    "Detecte ou informe CPU, GPU e rede, receba um veredito de compatibilidade e o macOS mais adequado, baixe a imagem de recuperação do servidor oficial via macrecovery do OpenCore, com orientação de USB e EFI. Sem redistribuição de imagens do macOS.",
+    "Определите или введите CPU/GPU/сеть, получите вердикт о совместимости и наиболее подходящую macOS, скачайте образ восстановления с официального сервера через OpenCore macrecovery, плюс подсказки по USB и EFI. Образы macOS не распространяются.",
+    "اكتشف أو أدخل المعالج/بطاقة الرسوم/الشبكة، واحصل على حكم توافق وأنسب إصدار macOS، ونزّل صورة الاسترداد من الخادم الرسمي عبر macrecovery من OpenCore، مع إرشادات USB وEFI. لا إعادة توزيع لصور macOS."
+   ],
    "desc_zh": "检测或手填 CPU/GPU/网卡，给兼容结论与最适配 macOS 版本，OpenCore 官方 macrecovery 从官方服务器下载恢复镜像，USB 启动盘与 EFI 配置建议。不打包分发 macOS 镜像。",
    "desc_en": "Detect or enter CPU/GPU/network, get a compatibility verdict and best-fit macOS, download the recovery image from the official server via OpenCore macrecovery, plus USB and EFI guidance. No macOS image redistribution.",
+   "feat": [
+    [
+     "避坑判断先行",
+     "官方恢复镜像下载",
+     "SMBIOS/kext清单"
+    ],
+    [
+     "Pitfall check first",
+     "Official recovery download",
+     "SMBIOS/kext checklist"
+    ],
+    [
+     "まず落とし穴チェック",
+     "公式復旧イメージのダウンロード",
+     "SMBIOS/kextチェックリスト"
+    ],
+    [
+     "함정 점검 먼저",
+     "공식 복구 이미지 다운로드",
+     "SMBIOS/kext 체크리스트"
+    ],
+    [
+     "Primero, revisión de trampas",
+     "Descarga oficial de recuperación",
+     "Lista SMBIOS/kext"
+    ],
+    [
+     "D'abord le contrôle des pièges",
+     "Téléchargement officiel de récupération",
+     "Liste SMBIOS/kext"
+    ],
+    [
+     "Fallstrick-Prüfung zuerst",
+     "Offizieller Recovery-Download",
+     "SMBIOS/kext-Checkliste"
+    ],
+    [
+     "Primeiro a checagem de armadilhas",
+     "Download oficial de recuperação",
+     "Lista SMBIOS/kext"
+    ],
+    [
+     "Сначала проверка подводных камней",
+     "Официальная загрузка восстановления",
+     "Чек-лист SMBIOS/kext"
+    ],
+    [
+     "فحص المزالق أولًا",
+     "تنزيل الاسترداد الرسمي",
+     "قائمة SMBIOS/kext"
+    ]
+   ],
    "feat_zh": [
     "避坑判断先行",
     "官方恢复镜像下载",

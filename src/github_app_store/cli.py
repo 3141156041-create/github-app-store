@@ -8,6 +8,8 @@ Optional GITHUB_TOKEN env var raises the GitHub API rate limit.
 import argparse, base64, datetime, json, os, platform, re, sys, urllib.parse, urllib.request, webbrowser
 from pathlib import Path
 from .catalog_data import CATALOG
+from .translate import (repo_display_name,
+                        translate_repo_names_and_descriptions)
 
 LANGS = CATALOG["langs"]
 ALIASES = {"zh": "zh-CN", "cn": "zh-CN", "jp": "ja", "kr": "ko", "pt-br": "pt"}
@@ -37,6 +39,20 @@ def app_name(a, lang="zh-CN"):
     names = a.get("name") or []
     i = LANGS.index(lang) if lang in LANGS else 0
     return names[i] if i < len(names) and names[i] else (names[0] if names else a["id"])
+def app_desc(a, lang="zh-CN"):
+    """Description in the chosen language (desc[10], falls back to English)."""
+    desc = a.get("desc") or []
+    i = LANGS.index(lang) if lang in LANGS else 1
+    if i < len(desc) and desc[i]: return desc[i]
+    if len(desc) > 1 and desc[1]: return desc[1]
+    return a.get("desc_zh") if lang == "zh-CN" else a.get("desc_en", "")
+def app_feat(a, lang="zh-CN"):
+    """Feature list in the chosen language (feat[10][3], falls back to English)."""
+    feat = a.get("feat") or []
+    i = LANGS.index(lang) if lang in LANGS else 1
+    if i < len(feat) and feat[i]: return feat[i]
+    if len(feat) > 1 and feat[1]: return feat[1]
+    return a.get("feat_zh") if lang == "zh-CN" else a.get("feat_en", [])
 def detect_os():
     s = platform.system().lower()
     return "windows" if s.startswith("win") else "macos" if s == "darwin" else "linux"
@@ -79,13 +95,18 @@ def search_repositories(query, sort="stars", limit=20, page=1, opener=None):
     data = github_get_json(search_url(query, sort, limit, page), opener)
     return data.get("total_count", 0), data.get("items", [])
 
-def print_repo(r, rank=None):
+def print_repo(r, rank=None, desc=None, name=None):
     lic = (r.get("license") or {}).get("spdx_id") or ""
     meta = " · ".join(x for x in [f"★{r.get('stargazers_count',0)}",
                                    f"⑂{r.get('forks_count',0)}",
                                    r.get("language") or "", lic] if x)
-    print(f"{str(rank)+'. ' if rank else ''}{r['full_name']}  {meta}")
-    if r.get("description"): print("   ", r["description"])
+    from .safety import score_repo, label
+    audit = score_repo(r, partial=True)
+    shown = name or repo_display_name(r)
+    ident = "" if shown == r["full_name"] else f" ({r['full_name']})"
+    print(f"{str(rank)+'. ' if rank else ''}{shown}{ident}  {meta}  "
+          f"🛡{audit['score']} {label(audit['level'])}")
+    if desc or r.get("description"): print("   ", desc or r["description"])
     print("   ", r["html_url"], "· download:", r["html_url"] + "/releases")
 
 # ---- releases / download ----
@@ -159,8 +180,11 @@ def cmd_search(args):
         print(u["rateLimit"] if "403" in str(e) or "429" in str(e) else f"{u['offline']} ({e})",
               file=sys.stderr); return 1
     print(f"{total} {u['results']} · {query}")
+    # online apps: names + descriptions auto-translated into UI language
+    names, descs = translate_repo_names_and_descriptions(items, args.lang)
     base = (args.page - 1) * args.limit
-    for i, r in enumerate(items, 1): print_repo(r, base + i)
+    for i, (r, n, d) in enumerate(zip(items, names, descs), 1):
+        print_repo(r, base + i, desc=d, name=n)
     return 0
 
 def cmd_show(args):
@@ -169,16 +193,22 @@ def cmd_show(args):
     u = ui(args.lang)
     if "tag" in a:  # pinned
         print(app_name(a, args.lang), "·", tagline(a, args.lang))
-        print(a["desc_zh"] if args.lang == "zh-CN" else a["desc_en"])
+        print(app_desc(a, args.lang))
         print(u["features"] + ":")
-        for f in (a["feat_zh"] if args.lang == "zh-CN" else a["feat_en"]): print(" -", f)
+        for f in app_feat(a, args.lang): print(" -", f)
     else:
         try:
             r = github_get_json(a["api"])
-            print_repo(r)
+            names, descs = translate_repo_names_and_descriptions(
+                [r], args.lang)
+            print_repo(r, desc=descs[0], name=names[0])
             if r.get("topics"): print("topics:", ", ".join(r["topics"]))
         except Exception as e:
             print(a["id"], f"({u['offline']}: {e})")
+    try:
+        print_audit(audit_app(a), args.lang)
+    except Exception as e:
+        print(f"🛡 audit failed ({e}); not verified safe")
     print(u["repo"] + ":", a["repo"]); print(u["releases"] + ":", a["releases"])
     print(u["code"] + ":", a["repo"] + "/tree/main")
     return 0
@@ -204,10 +234,58 @@ def cmd_code(args):
             print(data.get("download_url") or data.get("html_url") or "")
     return 0
 
+def print_audit(result, lang="zh-CN"):
+    from .safety import label
+    mark = {True: "✓", False: "✗", None: "!"}
+    print(f"🛡 {label('score', lang)} {result['score']}/100 · "
+          f"{label(result['level'], lang)}")
+    for c in result["checks"]:
+        pts = f" ({c['points']}/{c['max']})" if c["max"] else ""
+        detail = f" · {c['detail']}" if c["detail"] not in ("", "ours") else ""
+        print(f"  {mark[c['ok']]} {label(c['key'], lang)}{pts}{detail}")
+    print("  " + label("note", lang))
+
+def audit_app(a):
+    """Safety audit for a pinned app (known packaging) or any repo."""
+    from .safety import audit_repo, score_repo
+    if "tag" in a:
+        result = score_repo({"full_name": f"{CATALOG['owner']}/{a['id']}",
+                             "owner": {"login": CATALOG["owner"]}},
+                            None, pinned=True)
+        result["repo"] = f"{CATALOG['owner']}/{a['id']}"
+        return result
+    return audit_repo(a["id"])
+
+def cmd_audit(args):
+    a = resolve_app(args.app)
+    if not a: print("unknown app (use a pinned id or owner/repo):", args.app, file=sys.stderr); return 2
+    try:
+        result = audit_app(a)
+    except Exception as e:
+        print(f"audit failed ({e}); not verified safe", file=sys.stderr); return 1
+    print(result["repo"])
+    print_audit(result, args.lang)
+    return 0 if result["can_download"] else 3
+
 def cmd_download(args):
     a = resolve_app(args.app)
     if not a: print("unknown app (use a pinned id or owner/repo):", args.app, file=sys.stderr); return 2
     os_key = args.os or detect_os()
+    # safety audit gate: every download is reviewed first
+    try:
+        result = audit_app(a)
+    except Exception as e:
+        if not args.force:
+            print(f"🛡 audit failed ({e}); download blocked, "
+                  "use --force to override", file=sys.stderr); return 3
+        print(f"🛡 audit failed ({e}); --force given, continuing",
+              file=sys.stderr)
+        result = None
+    if result:
+        print_audit(result, args.lang)
+        if not result["can_download"] and not args.force and not args.dry_run:
+            print("🛡 risky: download blocked, use --force to override",
+                  file=sys.stderr); return 3
     url, name, tag = download_url(a, os_key)
     print(f"{a['id']} {tag or ''} ({os_key}): {url}")
     if args.dry_run: return 0
@@ -309,6 +387,10 @@ def main(argv=None):
     p = sub.add_parser("download", help="pinned id or owner/repo: latest Release for your OS")
     p.add_argument("app"); p.add_argument("--os", choices=["windows", "macos", "linux"])
     p.add_argument("--dest"); p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--force", action="store_true",
+                   help="download even if the safety audit says risky")
+    p = sub.add_parser("audit", help="safety audit score: pinned id or owner/repo")
+    p.add_argument("app")
     p = sub.add_parser("serve"); p.add_argument("--port", type=int, default=8765)
     p.add_argument("--no-open", action="store_true")
     p = sub.add_parser("open"); p.add_argument("--no-open", action="store_true")
@@ -318,7 +400,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     args.lang = normalize_lang(args.lang)
     fn = {"list": cmd_list, "charts": cmd_charts, "search": cmd_search, "show": cmd_show,
-          "code": cmd_code, "download": cmd_download,
+          "code": cmd_code, "download": cmd_download, "audit": cmd_audit,
           "serve": cmd_serve, "open": cmd_open, "update": cmd_update,
           "updates": cmd_updates}.get(args.cmd)
     if not fn: ap.print_help(); return 0

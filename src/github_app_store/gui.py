@@ -82,7 +82,9 @@ def run_cli(argv):
 
 
 # ---------------- 卡片数据 ----------------
-from .cli import app_name as _app_name, apps as _pinned_apps, tagline as _tagline
+from .cli import (app_desc as _app_desc, app_feat as _app_feat,
+                  app_name as _app_name, apps as _pinned_apps,
+                  tagline as _tagline)
 
 # 深色科技风调色板
 BG = "#060913"          # 深空底
@@ -169,27 +171,30 @@ def pinned_cards(lang="zh-CN", category=None):
             "id": a["id"], "name": _app_name(a, lang), "glyph": a.get("glyph", "App"),
             "symbol": SYMBOLS.get(a["id"], "✦"),
             "color": a.get("color", ACCENT), "tagline": _tagline(a, lang),
-            "desc": a["desc_zh"] if lang == "zh-CN" else a["desc_en"],
-            "features": a["feat_zh"] if lang == "zh-CN" else a["feat_en"],
+            "desc": _app_desc(a, lang),
+            "features": _app_feat(a, lang),
             "cat": a["cat"], "repo": a["repo"], "releases": a["releases"],
             "meta": "3141156041-create 出品", "pinned": True, "rank": None})
     return cards
 
 
-def card_from_repo(r, rank=None):
-    """GitHub Search API 仓库 -> 统一卡片数据。"""
-    name = r.get("full_name", "?")
+def card_from_repo(r, rank=None, desc=None, name=None):
+    """GitHub Search API 仓库 -> 统一卡片数据（name/desc 为已翻译名称/简介）。"""
+    full_name = r.get("full_name", "?")
+    from .translate import repo_display_name
+    shown_name = name or repo_display_name(r) or full_name
     lic = (r.get("license") or {}).get("spdx_id") or ""
-    meta = " · ".join(x for x in [f"★ {format_count(r.get('stargazers_count'))}",
+    meta = " · ".join(x for x in [full_name if shown_name != full_name else "",
+                                   f"★ {format_count(r.get('stargazers_count'))}",
                                    f"⑂ {format_count(r.get('forks_count'))}",
                                    r.get("language") or "", lic] if x)
-    return {"id": name, "name": name,
-            "glyph": "".join(w[0].upper() for w in name.split("/")[-1]
+    return {"id": full_name, "name": shown_name, "original_name": full_name,
+            "glyph": "".join(w[0].upper() for w in full_name.split("/")[-1]
                              .replace("-", " ").replace("_", " ").split()[:2]) or "App",
             "symbol": "✦",
-            "color": _PALETTE[abs(hash(name)) % len(_PALETTE)],
-            "tagline": r.get("description") or "（暂无简介）",
-            "desc": r.get("description") or "（暂无简介）",
+            "color": _PALETTE[abs(hash(full_name)) % len(_PALETTE)],
+            "tagline": desc or r.get("description") or "（暂无简介）",
+            "desc": desc or r.get("description") or "（暂无简介）",
             "features": (["话题：" + ", ".join(r["topics"])] if r.get("topics") else []),
             "cat": "", "repo": r.get("html_url", ""),
             "releases": (r.get("html_url", "") + "/releases"),
@@ -1223,8 +1228,11 @@ class App:
         total, items = search_repositories(
             query, sort=sort, limit=30, page=page)
         base = (page - 1) * 30
-        result = (total, [card_from_repo(r, base + i + 1)
-                           for i, r in enumerate(items)])
+        from .translate import translate_repo_names_and_descriptions
+        names, descs = translate_repo_names_and_descriptions(
+            items, self.lang_var.get())
+        result = (total, [card_from_repo(r, base + i + 1, desc=d, name=n)
+                           for i, (r, n, d) in enumerate(zip(items, names, descs))])
         self._cache[key] = (time.time(), result)
         return result
 
@@ -1237,8 +1245,11 @@ class App:
         total, items = search_repositories(chart_query(chart_id),
                                            limit=30, page=page)
         base = (page - 1) * 30
-        result = (total, [card_from_repo(r, base + i + 1)
-                           for i, r in enumerate(items)])
+        from .translate import translate_repo_names_and_descriptions
+        names, descs = translate_repo_names_and_descriptions(
+            items, self.lang_var.get())
+        result = (total, [card_from_repo(r, base + i + 1, desc=d, name=n)
+                           for i, (r, n, d) in enumerate(zip(items, names, descs))])
         self._cache[key] = (time.time(), result)
         return result
 

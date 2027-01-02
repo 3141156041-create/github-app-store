@@ -263,6 +263,11 @@ def check_app_update(repo, timeout=12):
     result["latest"] = str(data.get("tag_name", "")).lstrip("v")
     result["url"] = data.get("html_url") or result["url"]
     result["asset"] = pick_app_asset(data.get("assets"))
+    from .safety import score_repo
+    owner = repo.split("/")[0]
+    result["safety"] = score_repo(
+        {"full_name": repo, "owner": {"login": owner}}, data,
+        pinned=(owner == "3141156041-create"))
     return result
 
 

@@ -238,7 +238,8 @@ def self_test():
                   "checkStoreUpdate", "/api/check-update", "bicon",
                   "checkAppUpdates", "/api/check-app-updates",
                   "/api/download-app", "pageUpdates",
-                  "/api/open-app", "/api/local-apps", "openApp"):
+                  "/api/open-app", "/api/local-apps", "openApp",
+                  "safetyScore", "safetyBadge", "safetyPanel", "auditGate"):
         assert token in html, token
     srv = make_server()
     thread = threading.Thread(target=srv.serve_forever, daemon=True)

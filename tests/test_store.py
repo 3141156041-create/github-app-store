@@ -33,6 +33,38 @@ class TestCatalog(unittest.TestCase):
             for a in CATALOG["apps"]:
                 self.assertEqual(len(a["tag"]), 10, a["id"])
                 self.assertTrue(all(a["tag"]))
+    def test_desc_feat_ten_languages(self):
+        # desc[10] / feat[10][3] in CATALOG.langs order, all non-empty,
+        # with desc_zh/desc_en/feat_zh/feat_en kept for compatibility.
+        self.assertEqual(CATALOG["langs"],
+                         ["zh-CN","en","ja","ko","es","fr","de","pt","ru","ar"])
+        self.assertEqual(len(CATALOG["apps"]), 16)
+        for a in CATALOG["apps"]:
+            self.assertEqual(len(a["desc"]), 10, a["id"])
+            self.assertTrue(all(isinstance(d, str) and d.strip()
+                                for d in a["desc"]), a["id"])
+            self.assertEqual(len(a["feat"]), 10, a["id"])
+            for feats in a["feat"]:
+                self.assertEqual(len(feats), 3, a["id"])
+                self.assertTrue(all(isinstance(f, str) and f.strip()
+                                    for f in feats), a["id"])
+            self.assertEqual(a["desc"][0], a["desc_zh"], a["id"])
+            self.assertEqual(a["desc"][1], a["desc_en"], a["id"])
+            self.assertEqual(a["feat"][0], a["feat_zh"], a["id"])
+            self.assertEqual(a["feat"][1], a["feat_en"], a["id"])
+            # every language actually localized, not a copy of English
+            for i in range(2, 10):
+                self.assertNotEqual(a["desc"][i], a["desc_en"],
+                                    (a["id"], CATALOG["langs"][i]))
+    def test_desc_feat_by_language_and_fallback(self):
+        a = cli.find("agent-guard")
+        for i, lang in enumerate(CATALOG["langs"]):
+            self.assertEqual(cli.app_desc(a, lang), a["desc"][i], lang)
+            self.assertEqual(cli.app_feat(a, lang), a["feat"][i], lang)
+        self.assertEqual(cli.app_desc(a, "xx"), a["desc_en"])  # fallback: en
+        self.assertEqual(cli.app_feat(a, "xx"), a["feat_en"])
+        self.assertEqual(cli.main(["--lang","ja","show","agent-guard"]), 0)
+        self.assertEqual(cli.main(["--lang","ar","show","agent-guard"]), 0)
     def test_catalog_json_matches(self):
         on_disk = json.loads((ROOT/"catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(on_disk, CATALOG)

@@ -55,6 +55,18 @@ class StoreCardsTest(unittest.TestCase):
             self.assertTrue(c["name"] and c["tagline"] and c["repo"])
             self.assertTrue(c["pinned"])
 
+    def test_pinned_cards_desc_feat_by_language(self):
+        from github_app_store.catalog_data import CATALOG
+        by_id = {a["id"]: a for a in CATALOG["apps"]}
+        for i, lang in enumerate(CATALOG["langs"]):
+            for card in gui.pinned_cards(lang):
+                app = by_id[card["id"]]
+                self.assertEqual(card["desc"], app["desc"][i], (lang, card["id"]))
+                self.assertEqual(card["features"], app["feat"][i],
+                                 (lang, card["id"]))
+                self.assertTrue(card["desc"].strip())
+                self.assertEqual(len(card["features"]), 3)
+
     def test_category_filter(self):
         cards = gui.pinned_cards("zh-CN", "security")
         self.assertTrue(cards)

@@ -97,6 +97,8 @@ section{margin-top:38px}
 .rtag{font-size:13px;color:var(--sub);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;
   -webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
 .rmeta{font-size:12px;color:var(--sub);margin-top:3px}
+.trnote{font-size:12px;color:var(--sub);margin-top:10px}
+.trnote button{color:var(--link);font-size:12px}
 .btns{display:flex;gap:6px;flex:none}.get{flex:0 0 auto;background:var(--pill);color:var(--link);font-weight:700;font-size:13px;
   border-radius:999px;padding:6px 20px;min-width:74px}
 .get:hover{background:var(--hover)}
@@ -129,6 +131,21 @@ footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);
 .info div{padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
 .info dt{font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
 .info dd{font-size:14px;font-weight:600;margin-top:3px;word-break:break-all}
+.safety{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+  border-radius:999px;padding:2px 9px;vertical-align:1px}
+.safety.safe{background:rgba(36,138,61,.13);color:#248a3d}
+.safety.caution{background:rgba(217,119,6,.14);color:#b45309}
+.safety.risky{background:rgba(215,0,21,.12);color:#d70015}
+@media(prefers-color-scheme:dark){.safety.safe{color:#30d158}.safety.caution{color:#ff9f0a}.safety.risky{color:#ff453a}}
+.safebar{height:8px;border-radius:999px;background:var(--pill);overflow:hidden;margin:10px 0 4px;max-width:520px}
+.safebar i{display:block;height:100%;border-radius:999px}
+.safebar .safe{background:#30d158}.safebar .caution{background:#ff9f0a}.safebar .risky{background:#ff453a}
+.safechecks{list-style:none;margin-top:6px;max-width:760px}
+.safechecks li{display:flex;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.safechecks .mk{flex:0 0 18px;text-align:center;font-weight:700}
+.safechecks .ok{color:#248a3d}.safechecks .bad{color:#d70015}.safechecks .warn{color:#b45309}
+.safechecks .pts{margin-left:auto;color:var(--sub);font-size:12px}
+.safenote{color:var(--sub);font-size:12px;margin-top:10px;max-width:760px}
 .files{list-style:none}
 .files li{border-bottom:1px solid var(--line)}
 .files button,.files span{display:block;width:100%;text-align:left;padding:9px 2px;font-size:13.5px}
@@ -198,6 +215,29 @@ const EXTRA = {
   openBtn:{"zh-CN":"打开","en":"OPEN","ja":"開く","ko":"열기","es":"ABRIR","fr":"OUVRIR","de":"ÖFFNEN","pt":"ABRIR","ru":"ОТКРЫТЬ","ar":"افتح"},
   redownload:{"zh-CN":"重新下载","en":"RE-DOWNLOAD","ja":"再入手","ko":"다시 받기","es":"DESCARGAR","fr":"RETÉLÉCHARGER","de":"NEU LADEN","pt":"BAIXAR","ru":"СКАЧАТЬ","ar":"إعادة تنزيل"},
   downloadedTo:{"zh-CN":"已下载到「下载」文件夹，运行它即可更新","en":"Downloaded to Downloads — run it to update","ja":"ダウンロードフォルダに保存。実行して更新","ko":"다운로드 폴더에 저장됨. 실행해 업데이트","es":"Descargado en Descargas: ejecútalo para actualizar","fr":"Téléchargé dans Téléchargements : lancez-le","de":"In Downloads geladen — ausführen zum Aktualisieren","pt":"Baixado em Downloads: execute para atualizar","ru":"Скачано в «Загрузки» — запустите для обновления","ar":"تم التنزيل في التنزيلات — شغّله للتحديث"},
+  autoTranslated:{"zh-CN":"名称与介绍已自动翻译","en":"Names & descriptions auto-translated","ja":"名前と紹介は自動翻訳","ko":"이름과 소개 자동 번역됨","es":"Nombres y descripciones traducidos automáticamente","fr":"Noms et descriptions traduits automatiquement","de":"Namen & Beschreibungen automatisch übersetzt","pt":"Nomes e descrições traduzidos automaticamente","ru":"Названия и описания переведены автоматически","ar":"تمت ترجمة الأسماء والأوصاف تلقائيًا"},
+  showOriginal:{"zh-CN":"查看原文","en":"Show original","ja":"原文を見る","ko":"원문 보기","es":"Ver original","fr":"Voir l'original","de":"Original anzeigen","pt":"Ver original","ru":"Показать оригинал","ar":"عرض الأصل"},
+  showTranslated:{"zh-CN":"查看译文","en":"Show translation","ja":"翻訳を見る","ko":"번역 보기","es":"Ver traducción","fr":"Voir la traduction","de":"Übersetzung anzeigen","pt":"Ver tradução","ru":"Показать перевод","ar":"عرض الترجمة"},
+  safety:{"zh-CN": "安全审核", "en": "Safety audit", "ja": "安全審査", "ko": "안전 심사", "es": "Auditoría de seguridad", "fr": "Audit de sécurité", "de": "Sicherheitsprüfung", "pt": "Auditoria de segurança", "ru": "Проверка безопасности", "ar": "تدقيق السلامة"},
+  safetySafe:{"zh-CN": "安全 · 可以下载", "en": "Safe · OK to download", "ja": "安全 · ダウンロード可", "ko": "안전 · 다운로드 가능", "es": "Seguro · se puede descargar", "fr": "Sûr · téléchargeable", "de": "Sicher · Download ok", "pt": "Seguro · pode baixar", "ru": "Безопасно · можно скачивать", "ar": "آمن · يمكن التنزيل"},
+  safetyCaution:{"zh-CN": "谨慎 · 核对后再下载", "en": "Caution · verify first", "ja": "注意 · 確認してから", "ko": "주의 · 확인 후 다운로드", "es": "Precaución · verifica antes", "fr": "Prudence · vérifiez d'abord", "de": "Vorsicht · erst prüfen", "pt": "Cuidado · verifique antes", "ru": "Осторожно · проверьте сначала", "ar": "حذر · تحقق أولًا"},
+  safetyRisky:{"zh-CN": "高风险 · 不建议下载", "en": "Risky · not recommended", "ja": "高リスク · 非推奨", "ko": "고위험 · 비추천", "es": "Riesgo alto · no recomendado", "fr": "Risqué · déconseillé", "de": "Riskant · nicht empfohlen", "pt": "Risco alto · não recomendado", "ru": "Высокий риск · не рекомендуется", "ar": "خطر عالٍ · لا يُنصح"},
+  safetyNote:{"zh-CN": "基于公开信号审核（许可证/热度/维护/发布包校验），不是杀毒保证。", "en": "Public-signal review (license/popularity/maintenance/release checksums), not an antivirus guarantee.", "ja": "公開シグナル審査（ライセンス/人気/保守/チェックサム）。ウイルス保証ではありません。", "ko": "공개 신호 심사(라이선스/인기/유지보수/체크섬). 백신 보장은 아닙니다.", "es": "Revisión de señales públicas (licencia/popularidad/mantenimiento/checksums), no es garantía antivirus.", "fr": "Revue de signaux publics (licence/popularité/maintenance/checksums), pas une garantie antivirus.", "de": "Prüfung öffentlicher Signale (Lizenz/Beliebtheit/Pflege/Prüfsummen), keine Antivirus-Garantie.", "pt": "Revisão de sinais públicos (licença/popularidade/manutenção/checksums), não é garantia antivírus.", "ru": "Проверка по публичным сигналам (лицензия/популярность/поддержка/контрольные суммы), не гарантия антивируса.", "ar": "مراجعة إشارات عامة (الترخيص/الشعبية/الصيانة/المجاميع الاختبارية)، ليست ضمان مكافحة فيروسات."},
+  safetyConfirm:{"zh-CN": "安全评分 {score}/100（{level}）。仍要下载吗？", "en": "Safety score {score}/100 ({level}). Download anyway?", "ja": "安全スコア {score}/100（{level}）。それでもダウンロードしますか？", "ko": "안전 점수 {score}/100({level}). 그래도 다운로드할까요?", "es": "Puntuación de seguridad {score}/100 ({level}). ¿Descargar igualmente?", "fr": "Score de sécurité {score}/100 ({level}). Télécharger quand même ?", "de": "Sicherheitswert {score}/100 ({level}). Trotzdem herunterladen?", "pt": "Pontuação de segurança {score}/100 ({level}). Baixar mesmo assim?", "ru": "Оценка безопасности {score}/100 ({level}). Всё равно скачать?", "ar": "درجة السلامة {score}/100 ({level}). التنزيل على أي حال؟"},
+  safetyUnknown:{"zh-CN": "安全审核失败（可能离线或限流），无法确认安全。仍要下载吗？", "en": "Safety audit failed (offline/rate-limited); safety unconfirmed. Download anyway?", "ja": "安全審査に失敗（オフライン/制限）。それでもダウンロードしますか？", "ko": "안전 심사 실패(오프라인/제한). 그래도 다운로드할까요?", "es": "La auditoría falló (sin conexión/límite); seguridad sin confirmar. ¿Descargar igualmente?", "fr": "Audit échoué (hors ligne/limite) ; sécurité non confirmée. Télécharger quand même ?", "de": "Sicherheitsprüfung fehlgeschlagen (offline/Limit); Sicherheit unbestätigt. Trotzdem laden?", "pt": "Auditoria falhou (offline/limite); segurança não confirmada. Baixar mesmo assim?", "ru": "Проверка не удалась (нет сети/лимит); безопасность не подтверждена. Всё равно скачать?", "ar": "فشل تدقيق السلامة (غير متصل/حدّ)؛ السلامة غير مؤكدة. التنزيل على أي حال؟"},
+  ckPublisher:{"zh-CN": "自研软件，发布者可信", "en": "Our own app, trusted publisher", "ja": "自作アプリ、信頼できる発行者", "ko": "자체 앱, 신뢰할 수 있는 게시자", "es": "App propia, editor de confianza", "fr": "Notre appli, éditeur de confiance", "de": "Eigene App, vertrauenswürdiger Herausgeber", "pt": "App próprio, editor confiável", "ru": "Наше приложение, надёжный издатель", "ar": "تطبيقنا، ناشر موثوق"},
+  ckPopularity:{"zh-CN": "社区热度（星数）", "en": "Community popularity (stars)", "ja": "コミュニティ人気（スター）", "ko": "커뮤니티 인기(별)", "es": "Popularidad (estrellas)", "fr": "Popularité (étoiles)", "de": "Beliebtheit (Sterne)", "pt": "Popularidade (estrelas)", "ru": "Популярность (звёзды)", "ar": "الشعبية (النجوم)"},
+  ckLicense:{"zh-CN": "开源许可证", "en": "Open-source license", "ja": "オープンソースライセンス", "ko": "오픈소스 라이선스", "es": "Licencia de código abierto", "fr": "Licence open source", "de": "Open-Source-Lizenz", "pt": "Licença de código aberto", "ru": "Открытая лицензия", "ar": "ترخيص مفتوح المصدر"},
+  ckMaintenance:{"zh-CN": "近期维护", "en": "Recently maintained", "ja": "最近も保守中", "ko": "최근 유지보수", "es": "Mantenimiento reciente", "fr": "Maintenance récente", "de": "Kürzlich gepflegt", "pt": "Manutenção recente", "ru": "Недавняя поддержка", "ar": "صيانة حديثة"},
+  ckAge:{"zh-CN": "仓库年龄", "en": "Repository age", "ja": "リポジトリの年齢", "ko": "저장소 나이", "es": "Antigüedad del repo", "fr": "Âge du dépôt", "de": "Repo-Alter", "pt": "Idade do repositório", "ru": "Возраст репозитория", "ar": "عمر المستودع"},
+  ckRelease:{"zh-CN": "正式发布包", "en": "Official release package", "ja": "公式リリース", "ko": "공식 릴리스 패키지", "es": "Paquete oficial", "fr": "Paquet officiel", "de": "Offizielles Release-Paket", "pt": "Pacote oficial", "ru": "Официальный релиз", "ar": "حزمة إصدار رسمية"},
+  ckChecksum:{"zh-CN": "校验文件（SHA256/签名）", "en": "Checksum file (SHA256/signature)", "ja": "チェックサム（SHA256/署名）", "ko": "체크섬 파일(SHA256/서명)", "es": "Checksum (SHA256/firma)", "fr": "Checksum (SHA256/signature)", "de": "Prüfsumme (SHA256/Signatur)", "pt": "Checksum (SHA256/assinatura)", "ru": "Контрольная сумма (SHA256/подпись)", "ar": "ملف المجموع الاختباري (SHA256/توقيع)"},
+  ckDescription:{"zh-CN": "有项目说明", "en": "Has a project description", "ja": "説明あり", "ko": "프로젝트 설명 있음", "es": "Tiene descripción", "fr": "A une description", "de": "Hat eine Beschreibung", "pt": "Tem descrição", "ru": "Есть описание", "ar": "يوجد وصف للمشروع"},
+  ckOriginal:{"zh-CN": "原创仓库（非 Fork）", "en": "Original repo (not a fork)", "ja": "オリジナル（非Fork）", "ko": "원본 저장소(Fork 아님)", "es": "Repo original (no fork)", "fr": "Dépôt original (pas un fork)", "de": "Original-Repo (kein Fork)", "pt": "Repo original (não é fork)", "ru": "Оригинальный репозиторий (не форк)", "ar": "مستودع أصلي (ليس نسخة)"},
+  ckSuspicious:{"zh-CN": "命中可疑关键词", "en": "Suspicious keywords found", "ja": "不審なキーワード", "ko": "의심스러운 키워드", "es": "Palabras sospechosas", "fr": "Mots-clés suspects", "de": "Verdächtige Stichwörter", "pt": "Palavras suspeitas", "ru": "Подозрительные слова", "ar": "كلمات مشبوهة"},
+  ckRiskyAsset:{"zh-CN": "安装包是脚本类文件", "en": "Package is a script-type file", "ja": "スクリプト形式のパッケージ", "ko": "스크립트형 패키지", "es": "El paquete es un script", "fr": "Le paquet est un script", "de": "Paket ist eine Skriptdatei", "pt": "Pacote é um script", "ru": "Пакет — скриптовый файл", "ar": "الحزمة ملف نصي برمجي"},
+  ckArchived:{"zh-CN": "仓库已归档/停用", "en": "Repository archived/disabled", "ja": "アーカイブ/無効化済み", "ko": "보관/비활성화됨", "es": "Repo archivado/deshabilitado", "fr": "Dépôt archivé/désactivé", "de": "Repo archiviert/deaktiviert", "pt": "Repo arquivado/desativado", "ru": "Репозиторий в архиве/отключён", "ar": "المستودع مؤرشف/معطّل"},
+  ckReleasePending:{"zh-CN": "发布包待详情页核查", "en": "Release checked on detail page", "ja": "リリースは詳細で確認", "ko": "릴리스는 상세에서 확인", "es": "Release se verifica en detalle", "fr": "Release vérifiée en détail", "de": "Release wird im Detail geprüft", "pt": "Release verificado no detalhe", "ru": "Релиз проверяется в деталях", "ar": "يُتحقق من الإصدار في التفاصيل"},
   pinnedNote:{"zh-CN":"置顶 · 以后上传的软件都会更新到这里","en":"Pinned · every app we ship lands here","ja":"固定 · 新作はここに追加","ko":"고정 · 새 앱은 여기에 추가","es":"Fijado · cada app nueva llega aquí","fr":"Épinglé · chaque nouveauté arrive ici","de":"Angeheftet · jede neue App landet hier","pt":"Fixado · cada app novo chega aqui","ru":"Закреплено · каждое новое приложение — сюда","ar":"مثبّت · كل تطبيق جديد يصل هنا"}
 };
 let lang = localStorage.getItem("gas-lang") || "zh-CN";
@@ -212,6 +252,121 @@ const extra = k => (EXTRA[k] && (EXTRA[k][lang] || EXTRA[k].en)) || k;
 const clean = s => String(s || "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").trim();
 const tagline = a => a.tag[CATALOG.langs.indexOf(lang)] || a.tag[1] || "";
 const appName = a => (a.name && (a.name[CATALOG.langs.indexOf(lang)] || a.name[0])) || a.id;
+const appDesc = a => (a.desc && (a.desc[CATALOG.langs.indexOf(lang)] || a.desc[1]))
+  || (lang === "zh-CN" ? a.desc_zh : a.desc_en) || "";
+const appFeat = a => (a.feat && (a.feat[CATALOG.langs.indexOf(lang)] || a.feat[1]))
+  || (lang === "zh-CN" ? a.feat_zh : a.feat_en) || [];
+/* ---------- online app names/descriptions: auto-translate to UI language --
+   Pinned apps ship hand-written text in 10 languages; online apps (charts /
+   search / any repo) only carry the author's original repo name/description,
+   so translate both on the fly (shared batched request): cached, original
+   kept on any failure, and owner/repo stays visible for exact identification. */
+const ONLINE_DESC = {};  // full_name -> original description
+const ONLINE_NAME = {};  // full_name -> humanised original app name
+const trCache = {};      // lang + "\n" + original -> translated
+try { Object.assign(trCache, JSON.parse(localStorage.getItem("gas-tr") || "{}")); } catch(e){}
+function saveTrCache(){
+  try { const keys = Object.keys(trCache);
+    if (keys.length > 600) keys.slice(0, keys.length - 600).forEach(k => delete trCache[k]);
+    localStorage.setItem("gas-tr", JSON.stringify(trCache)); } catch(e){}
+}
+function alreadyIn(text){
+  if (lang === "en") return /^[\x00-\x7F]*$/.test(text);
+  if (lang === "zh-CN") return /[一-鿿]/.test(text) && !/[぀-ヿ]/.test(text);
+  if (lang === "ja") return /[぀-ヿ]/.test(text);
+  if (lang === "ko") return /[가-힯]/.test(text);
+  if (lang === "ru") return /[Ѐ-ӿ]/.test(text);
+  if (lang === "ar") return /[؀-ۿ]/.test(text);
+  return false;
+}
+const trKey = text => lang + "\n" + text;
+function descFor(full){
+  const orig = ONLINE_DESC[full] || "";
+  return trCache[trKey(orig)] || orig;
+}
+function repoDisplayName(full){
+  const raw = String(full || "").split("/").pop().trim();
+  if (!raw || /[^\x00-\x7F]/.test(raw)) return raw;
+  const spaced = raw.replace(/[-_.]+/g, " ")
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2");
+  const acronyms = new Set(["ai","api","cli","cpu","css","gpu","gui","html",
+    "ide","json","obs","pdf","sdk","sql","ui","url","usb","vpn","xml"]);
+  return spaced.split(/\s+/).filter(Boolean).map(w =>
+    (acronyms.has(w.toLowerCase()) || /^[bcdfghjklmnpqrstvwxyz]{2,4}$/i.test(w)) ? w.toUpperCase()
+    : (/^[A-Z0-9+#]+$/.test(w) || /\d/.test(w)) ? w
+      : w.charAt(0).toUpperCase() + w.slice(1)).join(" ") || raw;
+}
+function registerOnline(r){
+  if (!r || !r.full_name) return;
+  ONLINE_NAME[r.full_name] = repoDisplayName(r.name || r.full_name);
+  if (r.description) ONLINE_DESC[r.full_name] = r.description;
+}
+function nameFor(full){
+  const orig = ONLINE_NAME[full] || repoDisplayName(full);
+  return trCache[trKey(orig)] || orig;
+}
+async function trBatch(texts){
+  const joined = texts.map(t => t.replace(/\s*\n\s*/g, " ")).join("\n");
+  const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t"
+    + "&tl=" + encodeURIComponent(lang) + "&q=" + encodeURIComponent(joined);
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.status);
+  const d = await r.json();
+  const lines = (d[0] || []).map(seg => seg[0] || "").join("").split("\n");
+  if (lines.length !== texts.length) throw new Error("batch mismatch");
+  return lines.map((line, i) => line.trim() || texts[i]);
+}
+async function trOne(text){
+  try { return (await trBatch([text]))[0]; } catch(e){}
+  const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text.slice(0, 450))
+    + "&langpair=" + encodeURIComponent("autodetect|" + lang);
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.status);
+  const d = await r.json();
+  const out = (d.responseData || {}).translatedText || "";
+  if (!out || /INVALID|QUERY LENGTH/.test(out)) throw new Error("translate failed");
+  return out;
+}
+async function translateOnline(items){
+  const forLang = lang;
+  const todo = [];
+  for (const r of items || []){
+    registerOnline(r);
+    for (const orig of [ONLINE_NAME[r.full_name] || "",
+                        (r.description || "").trim()]){
+      if (!orig || alreadyIn(orig) || trCache[trKey(orig)]) continue;
+      if (!todo.includes(orig)) todo.push(orig);
+    }
+  }
+  if (!todo.length) return;
+  const chunks = []; let chunk = [], size = 0;
+  for (const t of todo){
+    if (chunk.length && (chunk.length >= 15 || size + t.length > 3500)){
+      chunks.push(chunk); chunk = []; size = 0; }
+    chunk.push(t); size += t.length;
+  }
+  if (chunk.length) chunks.push(chunk);
+  for (const c of chunks){
+    let outs;
+    try { outs = await trBatch(c); }
+    catch(e){ outs = [];
+      for (const t of c){ try { outs.push(await trOne(t)); } catch(e2){ outs.push(t); } } }
+    c.forEach((t, i) => { if (outs[i] && outs[i] !== t) trCache[forLang + "\n" + t] = outs[i]; });
+  }
+  saveTrCache();
+  if (lang !== forLang) return;  // language switched meanwhile; next render uses cache
+  document.querySelectorAll("[data-tr-desc]").forEach(el => {
+    const full = el.dataset.trDesc, orig = ONLINE_DESC[full] || "";
+    const out = trCache[trKey(orig)];
+    if (out && out !== orig && !el.dataset.showingOrig) el.textContent = out;
+  });
+  document.querySelectorAll("[data-tr-name]").forEach(el => {
+    const full = el.dataset.trName, orig = ONLINE_NAME[full] || "";
+    const out = trCache[trKey(orig)];
+    if (out && out !== orig && !el.dataset.showingOrig) el.textContent = out;
+  });
+}
 const fmt = n => n >= 1000 ? (n/1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/,"") + "k" : String(n ?? 0);
 let toastTimer;
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show");
@@ -252,6 +407,149 @@ function renderSide(){
     `<option value="${l}" ${l===lang?"selected":""}>${LANG_NAMES[l]||l}</option>`).join("");
   sel.onchange = () => { lang = sel.value; localStorage.setItem("gas-lang", lang); render(); };
   $("#sidefoot").textContent = u.footer;
+}
+
+
+/* ---------- download safety audit ----------
+   Public-signal review (license / popularity / maintenance / age /
+   release + checksum / archived & suspicious flags), NOT antivirus.
+   Mirrors safety.py; list rows use partial scores, detail + download
+   run the full audit. Risky/caution downloads ask before proceeding. */
+const SUSPICIOUS = /\b(crack(ed|er)?|keygen|serial[\s_-]?key|warez|nulled|license[\s_-]?bypass|activation[\s_-]?bypass|aimbot|wallhack|game[\s_-]?cheat|stealer|rat[\s_-]?tool|phishing[\s_-]?kit)\b/i;
+const CHECKSUM_RE = /sha256|sha512|checksum|\.sig$|\.asc$|sbom/i;
+function daysSince(iso){
+  if (!iso) return null;
+  const t = Date.parse(String(iso).slice(0,10));
+  return isNaN(t) ? null : Math.floor((Date.now() - t) / 864e5);
+}
+function safetyScore(repo, release, pinned, partial){
+  repo = repo || {};
+  const checks = [];
+  const add = (key, ok, points, max, detail) =>
+    checks.push({key, ok, points, max, detail: detail || ""});
+  const stars = repo.stargazers_count || 0;
+  const owner = ((repo.owner || {}).login || "").toLowerCase();
+  if (pinned || owner === CATALOG.owner.toLowerCase()) add("publisher", true, 25, 25, "ours");
+  else if (stars >= 10000) add("popularity", true, 25, 25, String(stars));
+  else if (stars >= 1000) add("popularity", true, 21, 25, String(stars));
+  else if (stars >= 100) add("popularity", true, 16, 25, String(stars));
+  else if (stars >= 10) add("popularity", null, 8, 25, String(stars));
+  else if (stars >= 1) add("popularity", null, 5, 25, String(stars));
+  else add("popularity", false, 0, 25, "0");
+  const lic = (repo.license || {}).spdx_id || "";
+  if (lic && lic !== "NOASSERTION") add("license", true, 15, 15, lic);
+  else if (pinned) add("license", true, 15, 15, "MIT");
+  else add("license", false, 0, 15, lic || "none");
+  const pushed = daysSince(repo.pushed_at || repo.updated_at);
+  if (pinned && pushed === null) add("maintenance", true, 15, 15, "ours");
+  else if (pushed === null) add("maintenance", null, 4, 15, "unknown");
+  else if (pushed <= 90) add("maintenance", true, 15, 15, pushed + "d");
+  else if (pushed <= 365) add("maintenance", true, 11, 15, pushed + "d");
+  else if (pushed <= 730) add("maintenance", null, 6, 15, pushed + "d");
+  else add("maintenance", false, 0, 15, pushed + "d");
+  const age = daysSince(repo.created_at);
+  if (pinned && age === null) add("age", true, 8, 10, "ours");
+  else if (age === null) add("age", null, 3, 10, "unknown");
+  else if (age >= 730) add("age", true, 10, 10, age + "d");
+  else if (age >= 365) add("age", true, 8, 10, age + "d");
+  else if (age >= 90) add("age", null, 4, 10, age + "d");
+  else if (age >= 30) add("age", null, 2, 10, age + "d");
+  else add("age", false, 0, 10, age + "d");
+  const assets = (release && release.assets) || [];
+  const binaries = assets.filter(a => !CHECKSUM_RE.test(a.name || ""));
+  const sums = assets.filter(a => CHECKSUM_RE.test(a.name || ""));
+  if (partial) add("releasePending", null, 0, 0, "pending");
+  else if (release && binaries.length){
+    add("release", true, 15, 15, release.tag_name || "");
+    if (sums.length) add("checksum", true, 10, 10, sums[0].name || "");
+    else add("checksum", false, 0, 10, "none");
+  } else if (pinned){
+    add("release", true, 15, 15, "ours");
+    add("checksum", true, 10, 10, "ours");
+  } else if (release){
+    add("release", null, 6, 15, "no-binary");
+    add("checksum", false, 0, 10, "none");
+  } else {
+    add("release", false, 0, 15, "none");
+    add("checksum", false, 0, 10, "none");
+  }
+  const desc = (repo.description || "").trim();
+  add("description", !!(desc || pinned), desc || pinned ? 6 : 0, 6, desc || pinned ? "" : "none");
+  if (repo.fork) add("original", null, 1, 4, "fork");
+  else add("original", true, 4, 4, "");
+  let score = checks.reduce((n, c) => n + c.points, 0);
+  const byKey = {}; checks.forEach(c => byKey[c.key] = c);
+  if (!pinned){
+    if (!byKey.license.ok) score = Math.min(score, 69);
+    if (!partial && !(byKey.release && byKey.release.ok)) score = Math.min(score, 69);
+  }
+  const hay = [repo.full_name || "", repo.name || "", desc,
+               (repo.topics || []).join(" ")].join(" ");
+  const suspicious = !pinned && SUSPICIOUS.test(hay);
+  const riskyAsset = !pinned && binaries.some(a =>
+    /\.(scr|bat|cmd|ps1|vbs|js|jse|wsf|hta|jar|com|pif)$/i.test(a.name || "") ||
+    /\.[a-z0-9]{2,4}\.(exe|msi|dmg|pkg)$/i.test(a.name || ""));
+  let blocked = !!(repo.archived || repo.disabled);
+  if (suspicious){ add("suspicious", false, 0, 0, "keyword"); score = Math.min(score, 30); blocked = true; }
+  if (riskyAsset){ add("riskyAsset", false, 0, 0, "script-ext"); score = Math.min(score, 44); }
+  if (repo.archived){ add("archived", false, 0, 0, "archived"); score = Math.min(score, 30); }
+  if (repo.disabled){ add("archived", false, 0, 0, "disabled"); score = Math.min(score, 10); }
+  if (partial){
+    score = Math.round(score * 100 / 75);
+    if (suspicious || repo.archived || repo.disabled) score = Math.min(score, 30);
+  }
+  score = Math.max(0, Math.min(100, score));
+  const level = blocked || score < 45 ? "risky" : score >= 70 ? "safe" : "caution";
+  return {score, level, blocked, can_download: level !== "risky", checks};
+}
+const ckLabel = key => extra("ck" + key.charAt(0).toUpperCase() + key.slice(1));
+const levelLabel = level => extra(level === "safe" ? "safetySafe"
+  : level === "caution" ? "safetyCaution" : "safetyRisky");
+function safetyBadge(audit){
+  if (!audit) return "";
+  return `<span class="safety ${audit.level}" title="${esc(extra("safety"))} · ${esc(levelLabel(audit.level))}">🛡 ${audit.score}</span>`;
+}
+function pinnedSafety(id){
+  const known = (typeof appLatest !== "undefined" && appLatest[id]) || {};
+  return known.safety || safetyScore({owner:{login:CATALOG.owner}}, null, true, false);
+}
+function safetyPanel(audit){
+  if (!audit) return "";
+  const rows = audit.checks.map(c => {
+    const mk = c.ok === true ? ["✓","ok"] : c.ok === false ? ["✗","bad"] : ["!","warn"];
+    const detail = c.detail && c.detail !== "ours" ? ` · ${esc(c.detail)}` : "";
+    return `<li><span class="mk ${mk[1]}">${mk[0]}</span><span>${esc(ckLabel(c.key))}${detail}</span>${c.max?`<span class="pts">${c.points}/${c.max}</span>`:""}</li>`;
+  }).join("");
+  return `<section><div class="sec-head"><h2>🛡 ${esc(extra("safety"))}</h2>
+    <span class="hint">${esc(levelLabel(audit.level))}</span></div>
+    <div class="safebar"><i class="${audit.level}" style="width:${audit.score}%"></i></div>
+    <b>${audit.score}/100</b>
+    <ul class="safechecks">${rows}</ul>
+    <p class="safenote">${esc(extra("safetyNote"))}</p></section>`;
+}
+const auditCache = {};
+async function auditGate(full, pinnedId){
+  let audit = null;
+  if (pinnedId) audit = pinnedSafety(pinnedId);
+  else {
+    try {
+      if (!auditCache[full]){
+        const [repo, release] = await Promise.all([
+          gh(`${API}/repos/${full}`),
+          gh(`${API}/repos/${full}/releases/latest`).catch(() => null)]);
+        auditCache[full] = safetyScore(repo, release, false, false);
+      }
+      audit = auditCache[full];
+    } catch(e){
+      return confirm(extra("safetyUnknown"));
+    }
+  }
+  if (audit.level === "safe") return true;
+  const bad = audit.checks.filter(c => c.ok === false)
+    .map(c => "✗ " + ckLabel(c.key)).join("\n");
+  return confirm(extra("safetyConfirm")
+    .replace("{score}", audit.score).replace("{level}", levelLabel(audit.level))
+    + (bad ? "\n" + bad : ""));
 }
 
 /* ---------- rows ---------- */
@@ -296,19 +594,20 @@ function pinnedRow(a){
     ${iconHTML(a)}
     <div class="rmid"><div class="rname">${esc(appName(a))}</div>
       <div class="rtag">${esc(tagline(a))}</div>
-      <div class="rmeta">${esc(u[a.cat]||"")} · ${esc(u.pinnedBadge)}${st.latest?` · v${esc(st.latest)}`:""}${st.has?` · <span class="st-upd">${esc(extra("hasUpdate"))}</span>`:""}</div></div>
+      <div class="rmeta">${safetyBadge(pinnedSafety(a.id))} ${esc(u[a.cat]||"")} · ${esc(u.pinnedBadge)}${st.latest?` · v${esc(st.latest)}`:""}${st.has?` · <span class="st-upd">${esc(extra("hasUpdate"))}</span>`:""}</div></div>
     ${appButtons(a.id, st)}</div>`;
 }
 function repoRow(r, rank){
   const u = ui();
-  const meta = [`★ ${fmt(r.stargazers_count)}`, r.language, (r.license||{}).spdx_id]
-    .filter(Boolean).join(" · ");
+  registerOnline(r);
+  const meta = [r.full_name, `★ ${fmt(r.stargazers_count)}`, r.language,
+                (r.license||{}).spdx_id].filter(Boolean).join(" · ");
   return `<div class="row" data-repo="${esc(r.full_name)}" role="button" tabindex="0">
     ${rank ? `<div class="rank">${rank}</div>` : ""}
     <div class="icon"><img src="${esc(r.owner.avatar_url)}&s=124" alt="" loading="lazy"></div>
-    <div class="rmid"><div class="rname">${esc(r.full_name)}</div>
-      <div class="rtag">${esc(r.description || u.noDesc)}</div>
-      <div class="rmeta">${esc(meta)}</div></div>
+    <div class="rmid"><div class="rname" data-tr-name="${esc(r.full_name)}" title="${esc(r.full_name)}">${esc(nameFor(r.full_name))}</div>
+      <div class="rtag" data-tr-desc="${esc(r.full_name)}">${esc(descFor(r.full_name) || u.noDesc)}</div>
+      <div class="rmeta">${safetyBadge(safetyScore(r, null, false, true))} ${esc(meta)}</div></div>
     <button class="get" data-getrepo="${esc(r.full_name)}">${esc(extra("get"))}</button></div>`;
 }
 function bindRows(scope){
@@ -360,7 +659,7 @@ function pageUpdates(){
       ${iconHTML(a)}
       <div class="rmid"><div class="rname">${esc(appName(a))}</div>
         <div class="rtag">${esc(tagline(a))}</div>
-        <div class="rmeta ${st.has?"st-upd":""}">${esc(meta)}</div></div>${btn}</div>`;
+        <div class="rmeta ${st.has?"st-upd":""}">${safetyBadge(pinnedSafety(a.id))} ${esc(meta)}</div></div>${btn}</div>`;
   }).join("");
   return `<h1>${esc(extra("updates"))}</h1><p class="lede">${esc(extra("updatesNote"))}</p>
     <div class="updbar">
@@ -428,6 +727,7 @@ async function loadChart(page, append){
     const html = d.items.map((r,i) => repoRow(r, (page-1)*30 + i + 1)).join("");
     if (append) box.insertAdjacentHTML("beforeend", html); else box.innerHTML = html || `<p class="note">${esc(ui().empty)}</p>`;
     bindRows(box);
+    translateOnline(d.items);
     const more = $("#chartMore");
     more.hidden = page * 30 >= Math.min(d.total_count, 1000);
     more.onclick = () => loadChart(page + 1, true);
@@ -440,6 +740,7 @@ async function loadSearch(page, append){
     const html = d.items.map(r => repoRow(r)).join("");
     if (append) box.insertAdjacentHTML("beforeend", html); else box.innerHTML = html || `<p class="note">${esc(ui().empty)}</p>`;
     bindRows(box);
+    translateOnline(d.items);
     const more = $("#searchMore");
     more.hidden = page * 30 >= Math.min(d.total_count, 1000);
     more.onclick = () => loadSearch(page + 1, true);
@@ -502,9 +803,10 @@ function openPinned(id){
       <a class="ghost" href="${esc(a.repo)}" target="_blank" rel="noopener">${esc(u.repo)}</a>
       <a class="ghost" href="${esc(a.releases)}" target="_blank" rel="noopener">${esc(u.releases)}</a></div>
     </div></div>`,
-    `<section><p class="desc">${esc(lang==="zh-CN" ? a.desc_zh : a.desc_en)}</p></section>
+    `<section><p class="desc">${esc(appDesc(a))}</p></section>
      <section><div class="sec-head"><h2>${esc(u.features)}</h2></div>
-       <ul class="feats">${(lang==="zh-CN" ? a.feat_zh : a.feat_en).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>
+       <ul class="feats">${appFeat(a).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>
+     ${safetyPanel(pinnedSafety(a.id))}
      ${infoGrid([[extra("ours"), u[a.cat]],[u.license,"MIT"],[u.lang,"10"],[u.pinnedBadge, extra("ours")]])}
      ${codeSection(full)}`);
   loadCode(full, "");
@@ -514,17 +816,39 @@ async function openRepo(full){
   detailShell(`<p class="note">${esc(u.loading)}</p>`, "");
   try {
     const r = await gh(`${API}/repos/${full}`);
+    const rel = await gh(`${API}/repos/${full}/releases/latest`).catch(() => null);
+    const audit = safetyScore(r, rel, false, false);
+    auditCache[full] = audit;
+    registerOnline(r);
     detailShell(
       `<div class="dhead"><div class="icon dicon"><img src="${esc(r.owner.avatar_url)}&s=248" alt=""></div>
-       <div><h1>${esc(r.full_name)}</h1><p class="lede">${esc(r.description || u.noDesc)}</p>
+       <div><h1 data-tr-name="${esc(full)}" title="${esc(full)}">${esc(nameFor(full))}</h1>
+       <p class="trnote">${esc(full)}</p>
+       <p class="lede" data-tr-desc="${esc(full)}">${esc(descFor(full) || u.noDesc)}</p>
+       ${((ONLINE_NAME[full] && !alreadyIn(ONLINE_NAME[full])) ||
+          (r.description && !alreadyIn(r.description))) ? `<p class="trnote">${esc(extra("autoTranslated"))} · <button id="trToggle">${esc(extra("showOriginal"))}</button></p>` : ""}
        <div class="dactions"><button class="get big" data-getrepo="${esc(full)}">${esc(extra("get"))}</button>
        <a class="ghost" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(u.repo)}</a>
        <a class="ghost" href="${esc(r.html_url)}/releases" target="_blank" rel="noopener">${esc(u.releases)}</a></div>
        </div></div>`,
-      `${infoGrid([[u.stars, fmt(r.stargazers_count)],[u.forks, fmt(r.forks_count)],
+      `${safetyPanel(audit)}
+       ${infoGrid([[u.stars, fmt(r.stargazers_count)],[u.forks, fmt(r.forks_count)],
         [u.language, r.language||""],[u.license, (r.license||{}).spdx_id||""],
         [u.updated, (r.updated_at||"").slice(0,10)]])}
        ${codeSection(full)}`);
+    const tg = $("#trToggle");
+    if (tg){ let showingOrig = false;
+      tg.onclick = () => { showingOrig = !showingOrig;
+        const el = document.querySelector("[data-tr-desc]");
+        if (el){ el.dataset.showingOrig = showingOrig ? "1" : "";
+          el.textContent = showingOrig ? (ONLINE_DESC[full] || "")
+                                             : (descFor(full) || ""); }
+        const nameEl = document.querySelector("[data-tr-name]");
+        if (nameEl){ nameEl.dataset.showingOrig = showingOrig ? "1" : "";
+          nameEl.textContent = showingOrig ? (ONLINE_NAME[full] || full)
+                                           : nameFor(full); }
+        tg.textContent = extra(showingOrig ? "showTranslated" : "showOriginal"); }; }
+    translateOnline([r]);
     loadCode(full, "");
   } catch(e){ detailShell(apiError(e), ""); }
 }
@@ -557,6 +881,10 @@ async function download(id, btn){
   const u = ui(), pinned = CATALOG.apps.find(a => a.id === id);
   const full = pinned ? CATALOG.owner + "/" + id : id;
   const old = btn.textContent; btn.disabled = true; btn.textContent = "…";
+  toast(extra("safety") + "…");
+  if (!(await auditGate(full, pinned ? id : null))){
+    btn.disabled = false; btn.textContent = old; return;
+  }
   toast(u.checking);
   try {
     // cached installer link from the update check: skip the API round-trip
@@ -651,7 +979,7 @@ async function checkAppUpdates(manual, force){
       const d = await r.json();
       (d.apps || []).forEach(x => { appLatest[x.id] =
         {latest: x.latest || "", error: x.error || "",
-         asset: x.asset || null, t: Date.now()}; });
+         asset: x.asset || null, safety: x.safety || null, t: Date.now()}; });
     } else {
       await Promise.all(CATALOG.apps.map(async a => {
         try {
@@ -659,6 +987,7 @@ async function checkAppUpdates(manual, force){
           const asset = pickAsset(rel.assets, detectOS());
           appLatest[a.id] = {latest: String(rel.tag_name || "").replace(/^v/, ""),
             asset: asset ? {name: asset.name, url: asset.browser_download_url} : null,
+            safety: safetyScore({owner:{login:CATALOG.owner}}, rel, true, false),
             t: Date.now(), error: ""};
         } catch(e){ appLatest[a.id] = {latest: "", error: String(e.message || e)}; }
       }));
