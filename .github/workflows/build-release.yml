@@ -87,7 +87,7 @@ jobs:
           python tools/make_installer_bitmap.py
           $root = (Get-Location).Path
           $makensis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
-          & $makensis "/DVERSION=${{ steps.version.outputs.version }}" "/DAPP_EXE=$root\dist\github-app-store.exe" "/DOUTFILE=$root\github-app-store-windows-setup.exe" "/DAPP_ICON=$root\assets\icon.ico" "/DWELCOME_BITMAP=$root\installer\welcome.bmp" "/DHEADER_BITMAP=$root\installer\header.bmp" installer\github-app-store.nsi
+          & $makensis "/DAPP_VERSION=${{ steps.version.outputs.version }}" "/DAPP_EXE=$root\dist\github-app-store.exe" "/DOUTPUT_FILE=$root\github-app-store-windows-setup.exe" "/DAPP_ICON=$root\assets\icon.ico" "/DLICENSE_FILE=$root\LICENSE" "/DWELCOME_BITMAP=$root\installer\welcome.bmp" "/DHEADER_BITMAP=$root\installer\header.bmp" installer\github-app-store.nsi
           if ($LASTEXITCODE -ne 0) { throw "makensis failed with $LASTEXITCODE" }
           $setup = Get-Item github-app-store-windows-setup.exe
           if ($setup.Length -le 0) { throw 'setup exe is empty' }
@@ -114,7 +114,7 @@ jobs:
           elif [ -d dist/github-app-store.app ]; then
             ditto -c -k --keepParent dist/github-app-store.app release/${{ matrix.artifact }}.zip
           else
-            cp dist/github-app-store* release/${{ matrix.artifact }}
+            cp dist/github-app-store release/${{ matrix.artifact }}
           fi
           python - <<'PY'
           import hashlib, pathlib
