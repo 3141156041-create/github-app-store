@@ -96,10 +96,23 @@ def translate_texts(texts, lang="zh-CN", opener=None):
             result[i] = _CACHE[key]
         else:
             todo.append((i, text))
-    # chunk by count and total length so one request stays well-formed
+    # Group by script first: comments arrive in many languages at once
+    # and the endpoint auto-detects one source language per request, so
+    # mixing e.g. Japanese and Arabic in one batch mistranslates.
+    def script_of(text):
+        for name, rx in (("kana", _KANA), ("hangul", _HANGUL),
+                         ("cyrillic", _CYRILLIC), ("arabic", _ARABIC),
+                         ("cjk", _CJK)):
+            if rx.search(text):
+                return name
+        return "latin"
+    todo.sort(key=lambda item: script_of(item[1]))
+    # chunk by count and total length so one request stays well-formed;
+    # never let a chunk span two scripts
     chunks, chunk, size = [], [], 0
     for item in todo:
-        if chunk and (len(chunk) >= 15 or size + len(item[1]) > 3500):
+        if chunk and (len(chunk) >= 15 or size + len(item[1]) > 3500
+                      or script_of(chunk[0][1]) != script_of(item[1])):
             chunks.append(chunk)
             chunk, size = [], 0
         chunk.append(item)

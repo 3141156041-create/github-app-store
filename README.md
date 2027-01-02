@@ -6,6 +6,8 @@
 
 ## 📥 Download & run
 
+- **Sign in with your own GitHub account**: sidebar → "Sign in with GitHub", create a token on github.com (scopes pre-selected) and paste it back — never a password. Rate limits jump (core API 60/hour → 5000/hour); see My starred / My repositories and star apps from detail pages. The token is stored only on this computer and deleted on sign-out.
+
 - **No-install**: download `github-app-store-windows.exe` / `-macos` / `-linux` from **Releases**, or just open the single-file **`index.html`** in a browser (also deployable via GitHub Pages from `docs/`).
 - **Source one-click** (Python 3.10+): `start-windows.bat` / `start-mac.command` / `./start-linux.sh` — opens the store.
 - Packaging notes: [PACKAGING.md](PACKAGING.md)
@@ -42,6 +44,13 @@ github-app-store code yt-dlp/yt-dlp              # browse/read code
 github-app-store download yt-dlp/yt-dlp          # latest Release, auto-detect OS
 github-app-store download agent-guard            # auto-detect OS, latest Release
 github-app-store download ai-wallet-guard --os windows --dry-run
+github-app-store login                           # sign in with your GitHub account
+github-app-store whoami                          # current account
+github-app-store starred                         # my starred repos
+github-app-store my-repos                        # my own repos
+github-app-store logout                          # sign out
+github-app-store comments agent-guard            # reviews, auto-translated
+github-app-store comments yt-dlp/yt-dlp --post "Great" --rating 5  # post (login)
 github-app-store serve --port 8765              # local web store
 github-app-store open                           # open index.html
 github-app-store update                         # update the store itself (--check = check only)

@@ -7,6 +7,8 @@
 ## 📥 下载直接使用
 
 - **商店内一键安装到本地**：桌面版商店点「安装」，软件会装到本机程序目录并创建桌面/开始菜单快捷方式，可在商店里打开、更新、卸载；MSI/DMG 等真安装包会打开系统安装程序。
+- **登录自己的 GitHub 账号**：侧边栏点「使用 GitHub 登录」，按提示在 GitHub 官网创建令牌粘贴回来即可（永远不要密码）。登录后搜索/榜单限流大幅放宽（核心接口 60 次/小时 → 5000 次/小时），可看「我的收藏」「我的仓库」，详情页可收藏软件；令牌只存在本机，退出即删。
+- **所有应用都能评论**：详情页可打分写评论（登录 GitHub 后发表），评论不管什么国家的语言，都会自动翻译成你选择的语言，可切换查看原文。评论公开保存在商店仓库的 Issues 里。
 - **商店本身免安装**：Releases 下载 `github-app-store-windows.exe` / `-macos` / `-linux` 双击即用；双击打开 简约式干净商店窗口；或用浏览器打开单文件 **`index.html`**（也可 GitHub Pages 部署 `docs/`）。
 - **源码一键启动**（Python 3.10+）：双击 `start-windows.bat` / `start-mac.command`，或 `./start-linux.sh`，自动打开商店。
 - 打包说明见 [PACKAGING.md](PACKAGING.md)。
@@ -43,6 +45,13 @@ github-app-store code yt-dlp/yt-dlp              # 看代码（可加路径读�
 github-app-store download yt-dlp/yt-dlp          # 一键下最新版（自动识别系统）
 github-app-store download agent-guard            # 自动识别系统下最新版
 github-app-store download ai-wallet-guard --os windows --dry-run
+github-app-store login                           # 登录自己的 GitHub 账号
+github-app-store whoami                          # 看当前登录账号
+github-app-store starred                         # 我的收藏
+github-app-store my-repos                        # 我的仓库
+github-app-store logout                          # 退出登录
+github-app-store comments agent-guard            # 看评论（自动翻译）
+github-app-store comments yt-dlp/yt-dlp --post "很好用" --rating 5  # 发评论（需登录）
 github-app-store serve --port 8765              # 本地网页商店
 github-app-store open                           # 打开 index.html
 python -m github_app_store --lang ja list

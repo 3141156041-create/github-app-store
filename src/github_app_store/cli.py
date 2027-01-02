@@ -3,7 +3,8 @@
 """Local GitHub Software Store: our pinned 16 + search all of GitHub.
 
 list / charts / search / show / code / download / serve / open. Zero dependencies.
-Optional GITHUB_TOKEN env var raises the GitHub API rate limit.
+Log in with your own GitHub account (`login`) to raise the API rate
+limit and see your starred / own repos; GITHUB_TOKEN env var also works.
 """
 import argparse, base64, datetime, json, os, platform, re, sys, urllib.parse, urllib.request, webbrowser
 from pathlib import Path
@@ -70,9 +71,8 @@ def resolve_app(name):
     return None
 
 def github_get_json(url, opener=None):
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "github-app-store"}
-    token = os.environ.get("GITHUB_TOKEN")
-    if token: headers["Authorization"] = "Bearer " + token
+    from . import auth
+    headers = auth.auth_headers()  # stored login token or GITHUB_TOKEN
     req = urllib.request.Request(url, headers=headers)
     with (opener or urllib.request.urlopen)(req, timeout=20) as r:
         return json.loads(r.read().decode("utf-8"))
@@ -291,9 +291,11 @@ def cmd_download(args):
     if args.dry_run: return 0
     dest = Path(args.dest or ".").expanduser(); dest.mkdir(parents=True, exist_ok=True)
     out = dest / name
+    from . import auth
     headers = {"User-Agent": "github-app-store"}
-    if os.environ.get("GITHUB_TOKEN") and "api.github.com" in url:
-        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    token = auth.get_token()
+    if token and "api.github.com" in url:
+        headers["Authorization"] = "Bearer " + token
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=300) as r, open(out, "wb") as f:
         while True:
@@ -404,6 +406,128 @@ def cmd_updates(args):
             print(f"{a['id']}: v{info['latest']}" + (f"  {asset}" if asset else ""))
     return 0
 
+# ---- GitHub account login ----
+def cmd_login(args):
+    """Log in with your own GitHub account (never a password)."""
+    from . import auth
+    zh = args.lang == "zh-CN"
+    if args.device or auth.client_id():
+        if not auth.client_id():
+            print("device login needs GITHUB_APP_STORE_CLIENT_ID "
+                  "(an OAuth app client id)", file=sys.stderr)
+            return 2
+        import time as _time
+        flow = auth.start_device_flow()
+        print(("在浏览器打开 %s ，输入代码：%s" if zh else
+               "Open %s and enter code: %s")
+              % (flow["verification_uri"], flow["user_code"]))
+        if not args.no_open:
+            webbrowser.open(flow["verification_uri"])
+        interval = flow["interval"]
+        deadline = _time.time() + flow["expires_in"]
+        while _time.time() < deadline:
+            _time.sleep(interval)
+            state, user, interval = auth.poll_device_flow(
+                flow["device_code"])
+            if state == "done":
+                print(("已登录：%s (@%s)" if zh else "Logged in: %s (@%s)")
+                      % (user["name"] or user["login"], user["login"]))
+                return 0
+            if state in ("expired", "denied", "error"):
+                print(f"login {state}", file=sys.stderr); return 1
+        print("login expired", file=sys.stderr); return 1
+    import getpass
+    print(("先在 GitHub 创建令牌（已预选权限）：%s" if zh else
+           "Create a token on GitHub first (scopes pre-selected): %s")
+          % auth.TOKEN_CREATE_URL)
+    if not args.no_open:
+        webbrowser.open(auth.TOKEN_CREATE_URL)
+    token = getpass.getpass("粘贴令牌（输入不显示）: " if zh
+                            else "Paste token (hidden): ")
+    try:
+        user = auth.login_with_token(token)
+    except Exception as e:
+        print(("登录失败：%s" if zh else "Login failed: %s") % e,
+              file=sys.stderr)
+        return 1
+    print(("已登录：%s (@%s)，令牌只存在本机" if zh else
+           "Logged in: %s (@%s); token stored only on this computer")
+          % (user["name"] or user["login"], user["login"]))
+    return 0
+
+def cmd_logout(args):
+    from . import auth
+    auth.clear_auth()
+    print("已退出登录，本机令牌已删除" if args.lang == "zh-CN"
+          else "Logged out; local token deleted")
+    return 0
+
+def cmd_whoami(args):
+    from . import auth
+    user = auth.current_user()
+    if not user:
+        print("未登录（运行 login 登录自己的 GitHub 账号）"
+              if args.lang == "zh-CN" else "Not logged in (run: login)")
+        return 1
+    print(f"{user['name'] or user['login']} (@{user['login']}) "
+          f"{user['html_url']}")
+    return 0
+
+def _print_my_repos(repos, lang):
+    names, descs = translate_repo_names_and_descriptions(repos, lang)
+    for i, (r, n, d) in enumerate(zip(repos, names, descs), 1):
+        print_repo(r, i, desc=d, name=n)
+    return 0
+
+def cmd_starred(args):
+    from . import auth
+    try:
+        repos = auth.starred_repos()
+    except Exception as e:
+        print(f"starred failed ({e}); login first", file=sys.stderr)
+        return 1
+    print(f"{len(repos)} starred")
+    return _print_my_repos(repos, args.lang)
+
+def cmd_my_repos(args):
+    from . import auth
+    try:
+        repos = auth.my_repos()
+    except Exception as e:
+        print(f"my-repos failed ({e}); login first", file=sys.stderr)
+        return 1
+    print(f"{len(repos)} repos")
+    return _print_my_repos(repos, args.lang)
+
+
+def cmd_comments(args):
+    """Reviews for any app, auto-translated; --post needs login."""
+    from . import comments
+    a = resolve_app(args.app)
+    if not a:
+        print("unknown app (use a pinned id or owner/repo):", args.app,
+              file=sys.stderr); return 2
+    full = a["id"] if "/" in a["id"] else f"{CATALOG['owner']}/{a['id']}"
+    zh = args.lang == "zh-CN"
+    try:
+        if args.post:
+            c = comments.post_comment(full, args.post, rating=args.rating)
+            print(("评论已发表" if zh else "Review posted"),
+                  "★" * c["rating"], c["body"])
+            return 0
+        out = comments.list_comments(full, lang=args.lang)
+    except Exception as e:
+        print(f"comments failed ({e})", file=sys.stderr); return 1
+    print(f"{full} · {out['count']} " + ("条评论" if zh else "reviews")
+          + (f" · ★{out['average']}" if out["average"] else ""))
+    for c in out["comments"]:
+        stars = "★" * c["rating"] + "☆" * (5 - c["rating"]) \
+            if c["rating"] else ""
+        print(f"- @{c['author']} {stars} {c['created_at'][:10]}")
+        print("  " + c.get("body_translated", c["body"]))
+    return 0
+
+
 def cmd_serve(args):
     import functools, http.server, socketserver
     p = index_html_path()
@@ -456,10 +580,21 @@ def main(argv=None):
     p.add_argument("app")
     p = sub.add_parser("audit", help="safety audit score: pinned id or owner/repo")
     p.add_argument("app")
+    p = sub.add_parser("comments", help="app reviews, auto-translated (pinned id or owner/repo)")
+    p.add_argument("app"); p.add_argument("--post", help="post a review (login required)")
+    p.add_argument("--rating", type=int, default=5, choices=[1, 2, 3, 4, 5])
     p = sub.add_parser("serve"); p.add_argument("--port", type=int, default=8765)
     p.add_argument("--no-open", action="store_true")
     p = sub.add_parser("open"); p.add_argument("--no-open", action="store_true")
     sub.add_parser("updates", help="check latest versions of all pinned apps")
+    p = sub.add_parser("login", help="log in with your own GitHub account")
+    p.add_argument("--device", action="store_true",
+                   help="OAuth device flow (needs GITHUB_APP_STORE_CLIENT_ID)")
+    p.add_argument("--no-open", action="store_true")
+    sub.add_parser("logout", help="log out and delete the local token")
+    sub.add_parser("whoami", help="show the logged-in GitHub account")
+    sub.add_parser("starred", help="your starred repos (login required)")
+    sub.add_parser("my-repos", help="your own repos (login required)")
     p = sub.add_parser("update", help="check/download a newer store itself")
     p.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
@@ -469,7 +604,10 @@ def main(argv=None):
           "install": cmd_install, "uninstall": cmd_uninstall,
           "installed": cmd_installed, "launch": cmd_launch,
           "serve": cmd_serve, "open": cmd_open, "update": cmd_update,
-          "updates": cmd_updates}.get(args.cmd)
+          "updates": cmd_updates, "login": cmd_login,
+          "logout": cmd_logout, "whoami": cmd_whoami,
+          "starred": cmd_starred, "my-repos": cmd_my_repos,
+          "comments": cmd_comments}.get(args.cmd)
     if not fn: ap.print_help(); return 0
     return fn(args)
 

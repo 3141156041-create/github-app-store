@@ -36,6 +36,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 #app{display:flex;height:100vh;overflow:hidden}
+
 /* ---------- sidebar ---------- */
 #side{width:236px;flex:0 0 236px;background:var(--side);border-right:1px solid var(--line);
   padding:18px 14px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
@@ -154,6 +155,53 @@ footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);
 pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;
   font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto;
   max-height:520px;white-space:pre;margin-top:12px}
+/* ---------- app comments / reviews ---------- */
+.review{display:flex;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.review img{width:36px;height:36px;border-radius:50%;flex:0 0 36px}
+.review .rbody{flex:1;min-width:0}
+.review .rhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.review .rhead b{font-size:13.5px}
+.review .rhead span{font-size:12px;color:var(--sub)}
+.review .rstars{color:#f5a623;font-size:13px;letter-spacing:1px}
+.review .rtext{font-size:14px;line-height:1.6;margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.review .rtr{font-size:12px;color:var(--sub);margin-top:5px}
+.review .rtr button{color:var(--link);font-size:12px}
+.rsummary{display:flex;gap:10px;align-items:baseline;margin:4px 0 6px}
+.rsummary .ravg{font-size:26px;font-weight:700}
+.rsummary .rstars{color:#f5a623;letter-spacing:1px}
+.rsummary span{color:var(--sub);font-size:12.5px}
+.rform{margin-top:16px;max-width:760px}
+.rform textarea{width:100%;border:1px solid var(--line);background:var(--card);
+  color:var(--text);border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;
+  outline:0;resize:vertical;min-height:76px}
+.rform .rrow{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.star-pick{display:flex;gap:2px}
+.star-pick button{font-size:22px;color:var(--line);line-height:1;padding:2px}
+.star-pick button.on{color:#f5a623}
+/* ---------- GitHub account ---------- */
+#account{margin:14px 2px 10px;border-top:1px solid var(--line);padding-top:12px}
+.acct{display:flex;align-items:center;gap:9px;padding:2px 8px 8px}
+.acct img{width:34px;height:34px;border-radius:50%;flex:0 0 34px}
+.acct b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.acct span{display:block;font-size:11px;color:var(--sub)}
+.loginbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  background:var(--text);color:var(--bg);font-weight:600;font-size:13px;
+  border-radius:9px;padding:8px 10px}
+.loginbtn:hover{opacity:.88}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;
+  align-items:center;justify-content:center;z-index:20;padding:20px}
+.modal.show{display:flex}
+.sheet{background:var(--bg);color:var(--text);border-radius:16px;max-width:440px;
+  width:100%;padding:26px 26px 22px;box-shadow:0 18px 50px rgba(0,0,0,.25);
+  max-height:90vh;overflow-y:auto}
+.sheet h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.sheet p{font-size:13.5px;line-height:1.6;color:var(--sub);margin-top:10px}
+.sheet .step{margin-top:16px;font-size:13.5px;line-height:1.6}
+.sheet input[type=password]{width:100%;border:1px solid var(--line);background:var(--card);
+  color:var(--text);border-radius:9px;padding:9px 11px;font-size:13px;outline:0;margin-top:8px}
+.sheet .rowbtns{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.sheet .code{font-size:26px;font-weight:700;letter-spacing:.18em;text-align:center;
+  background:var(--pill);border-radius:12px;padding:14px;margin-top:14px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:rgba(29,29,31,.92);
   color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;
   transition:.22s ease;max-width:82vw;text-align:center;z-index:9}
@@ -174,11 +222,13 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
     <div id="nav"></div>
     <button class="sidebtn" id="updsw"></button>
     <div class="spacer"></div>
+    <div id="account"></div>
     <select id="lang" aria-label="Language"></select>
     <div class="sidefoot" id="sidefoot"></div>
   </aside>
   <main id="main"><div class="page" id="page"></div></main>
 </div>
+<div class="modal" id="loginModal"><div class="sheet" id="loginSheet"></div></div>
 <div id="toast"></div>
 <script>
 "use strict";
@@ -248,6 +298,38 @@ const EXTRA = {
   ckRiskyAsset:{"zh-CN": "安装包是脚本类文件", "en": "Package is a script-type file", "ja": "スクリプト形式のパッケージ", "ko": "스크립트형 패키지", "es": "El paquete es un script", "fr": "Le paquet est un script", "de": "Paket ist eine Skriptdatei", "pt": "Pacote é um script", "ru": "Пакет — скриптовый файл", "ar": "الحزمة ملف نصي برمجي"},
   ckArchived:{"zh-CN": "仓库已归档/停用", "en": "Repository archived/disabled", "ja": "アーカイブ/無効化済み", "ko": "보관/비활성화됨", "es": "Repo archivado/deshabilitado", "fr": "Dépôt archivé/désactivé", "de": "Repo archiviert/deaktiviert", "pt": "Repo arquivado/desativado", "ru": "Репозиторий в архиве/отключён", "ar": "المستودع مؤرشف/معطّل"},
   ckReleasePending:{"zh-CN": "发布包待详情页核查", "en": "Release checked on detail page", "ja": "リリースは詳細で確認", "ko": "릴리스는 상세에서 확인", "es": "Release se verifica en detalle", "fr": "Release vérifiée en détail", "de": "Release wird im Detail geprüft", "pt": "Release verificado no detalhe", "ru": "Релиз проверяется в деталях", "ar": "يُتحقق من الإصدار في التفاصيل"},
+  loginGithub:{"zh-CN":"使用 GitHub 登录","en":"Sign in with GitHub","ja":"GitHubでログイン","ko":"GitHub로 로그인","es":"Iniciar sesión con GitHub","fr":"Se connecter avec GitHub","de":"Mit GitHub anmelden","pt":"Entrar com GitHub","ru":"Войти через GitHub","ar":"تسجيل الدخول عبر GitHub"},
+  logout:{"zh-CN":"退出登录","en":"Sign out","ja":"ログアウト","ko":"로그아웃","es":"Cerrar sesión","fr":"Se déconnecter","de":"Abmelden","pt":"Sair","ru":"Выйти","ar":"تسجيل الخروج"},
+  myStarred:{"zh-CN":"我的收藏","en":"My starred","ja":"スター済み","ko":"내 즐겨찾기","es":"Mis favoritos","fr":"Mes favoris","de":"Meine Sterne","pt":"Meus favoritos","ru":"Мои звёзды","ar":"المفضلة لدي"},
+  myRepos:{"zh-CN":"我的仓库","en":"My repositories","ja":"自分のリポジトリ","ko":"내 저장소","es":"Mis repositorios","fr":"Mes dépôts","de":"Meine Repos","pt":"Meus repositórios","ru":"Мои репозитории","ar":"مستودعاتي"},
+  loginTitle:{"zh-CN":"登录自己的 GitHub 账号","en":"Sign in to your GitHub account","ja":"自分のGitHubアカウントでログイン","ko":"내 GitHub 계정으로 로그인","es":"Inicia sesión en tu cuenta de GitHub","fr":"Connectez-vous à votre compte GitHub","de":"Mit deinem GitHub-Konto anmelden","pt":"Entre na sua conta do GitHub","ru":"Вход в ваш аккаунт GitHub","ar":"سجّل الدخول إلى حساب GitHub الخاص بك"},
+  loginWhy:{"zh-CN":"登录后搜索/榜单限流大幅放宽（核心接口 60 次/小时 → 5000 次/小时），还能看你的收藏和自己的仓库、在详情页收藏软件。商店永远不会要你的密码。","en":"Signing in raises GitHub rate limits a lot (core API 60/hour → 5000/hour) and shows your starred and own repos; you can also star apps from detail pages. The store never asks for your password.","ja":"ログインすると制限が大幅に緩和され（60回/時→5000回/時）、スター済みと自分のリポジトリが見られます。パスワードは決して聞きません。","ko":"로그인하면 제한이 크게 완화되고(시간당 60회→5000회) 즐겨찾기와 내 저장소를 볼 수 있습니다. 비밀번호는 절대 묻지 않습니다.","es":"Al iniciar sesión, los límites suben mucho (60/hora → 5000/hora) y ves tus favoritos y repos. Nunca pedimos tu contraseña.","fr":"La connexion relève fortement les limites (60/h → 5000/h) et affiche vos favoris et dépôts. Nous ne demandons jamais votre mot de passe.","de":"Anmeldung hebt die Limits stark an (60/Stunde → 5000/Stunde) und zeigt deine Sterne und Repos. Dein Passwort fragen wir nie.","pt":"Entrar eleva muito os limites (60/hora → 5000/hora) e mostra favoritos e seus repos. Nunca pedimos sua senha.","ru":"Вход сильно поднимает лимиты (60/час → 5000/час) и показывает ваши звёзды и репозитории. Пароль мы никогда не спрашиваем.","ar":"تسجيل الدخول يرفع الحدود كثيرًا (60/ساعة ← 5000/ساعة) ويعرض مفضلتك ومستودعاتك. لا نطلب كلمة المرور أبدًا."},
+  loginStep1:{"zh-CN":"1. 点下面按钮，在 GitHub 官网创建令牌（权限已预选：读资料 + 收藏公开仓库），复制生成的令牌。","en":"1. Tap below to create a token on github.com (scopes pre-selected: read profile + star public repos), then copy it.","ja":"1. 下のボタンでGitHub公式にトークンを作成し（権限は選択済み）、コピーしてください。","ko":"1. 아래 버튼으로 GitHub에서 토큰을 만들고(권한 미리 선택됨) 복사하세요.","es":"1. Toca abajo para crear un token en github.com (permisos preseleccionados) y cópialo.","fr":"1. Touchez ci-dessous pour créer un jeton sur github.com (droits présélectionnés), puis copiez-le.","de":"1. Unten auf github.com ein Token erstellen (Rechte vorausgewählt) und kopieren.","pt":"1. Toque abaixo para criar um token no github.com (permissões pré-selecionadas) e copie.","ru":"1. Нажмите ниже, создайте токен на github.com (права уже выбраны) и скопируйте его.","ar":"1. اضغط أدناه لإنشاء رمز على github.com (الصلاحيات محددة مسبقًا) ثم انسخه."},
+  createToken:{"zh-CN":"去 GitHub 创建令牌","en":"Create token on GitHub","ja":"GitHubでトークン作成","ko":"GitHub에서 토큰 만들기","es":"Crear token en GitHub","fr":"Créer le jeton sur GitHub","de":"Token auf GitHub erstellen","pt":"Criar token no GitHub","ru":"Создать токен на GitHub","ar":"إنشاء رمز على GitHub"},
+  loginStep2:{"zh-CN":"2. 把令牌粘贴到这里登录。令牌只保存在这台电脑上，只发给 GitHub 官方接口，退出登录即删除。","en":"2. Paste the token here to sign in. It is stored only on this computer, sent only to GitHub's API, and deleted on sign-out.","ja":"2. トークンを貼ってログイン。保存はこのパソコンのみ、送信先はGitHub公式APIのみ、ログアウトで削除。","ko":"2. 토큰을 붙여넣어 로그인하세요. 이 컴퓨터에만 저장되고 GitHub API로만 전송되며 로그아웃 시 삭제됩니다.","es":"2. Pega el token para entrar. Solo se guarda en este equipo, solo va a la API de GitHub y se borra al salir.","fr":"2. Collez le jeton pour vous connecter. Stocké uniquement ici, envoyé seulement à l'API GitHub, supprimé à la déconnexion.","de":"2. Token hier einfügen. Nur auf diesem Computer gespeichert, nur an die GitHub-API gesendet, bei Abmeldung gelöscht.","pt":"2. Cole o token para entrar. Guardado só neste computador, enviado só à API do GitHub, apagado ao sair.","ru":"2. Вставьте токен для входа. Хранится только на этом компьютере, отправляется только в API GitHub, удаляется при выходе.","ar":"2. الصق الرمز هنا للدخول. يُحفظ على هذا الكمبيوتر فقط، ويُرسل إلى واجهة GitHub فقط، ويُحذف عند الخروج."},
+  pasteToken:{"zh-CN":"粘贴 GitHub 令牌…","en":"Paste GitHub token…","ja":"GitHubトークンを貼る…","ko":"GitHub 토큰 붙여넣기…","es":"Pega el token de GitHub…","fr":"Collez le jeton GitHub…","de":"GitHub-Token einfügen…","pt":"Cole o token do GitHub…","ru":"Вставьте токен GitHub…","ar":"الصق رمز GitHub…"},
+  loginBtn:{"zh-CN":"登录","en":"Sign in","ja":"ログイン","ko":"로그인","es":"Entrar","fr":"Se connecter","de":"Anmelden","pt":"Entrar","ru":"Войти","ar":"دخول"},
+  cancelBtn:{"zh-CN":"取消","en":"Cancel","ja":"キャンセル","ko":"취소","es":"Cancelar","fr":"Annuler","de":"Abbrechen","pt":"Cancelar","ru":"Отмена","ar":"إلغاء"},
+  loggingIn:{"zh-CN":"正在登录…","en":"Signing in…","ja":"ログイン中…","ko":"로그인 중…","es":"Iniciando sesión…","fr":"Connexion…","de":"Anmeldung läuft…","pt":"Entrando…","ru":"Вход…","ar":"جارٍ الدخول…"},
+  loginOk:{"zh-CN":"已登录 GitHub","en":"Signed in to GitHub","ja":"GitHubにログインしました","ko":"GitHub에 로그인했습니다","es":"Sesión iniciada en GitHub","fr":"Connecté à GitHub","de":"Bei GitHub angemeldet","pt":"Conectado ao GitHub","ru":"Вы вошли в GitHub","ar":"تم الدخول إلى GitHub"},
+  loginFailed:{"zh-CN":"登录失败：令牌不对或已过期，重新创建一个再试","en":"Sign-in failed: token wrong or expired — create a new one and retry","ja":"ログイン失敗：トークンが違うか期限切れです","ko":"로그인 실패: 토큰이 틀렸거나 만료됐습니다","es":"Fallo al entrar: token incorrecto o caducado","fr":"Échec : jeton incorrect ou expiré","de":"Anmeldung fehlgeschlagen: Token falsch oder abgelaufen","pt":"Falha ao entrar: token errado ou expirado","ru":"Не удалось войти: токен неверен или истёк","ar":"فشل الدخول: الرمز غير صحيح أو منتهٍ"},
+  loggedOut:{"zh-CN":"已退出登录","en":"Signed out","ja":"ログアウトしました","ko":"로그아웃했습니다","es":"Sesión cerrada","fr":"Déconnecté","de":"Abgemeldet","pt":"Saiu","ru":"Вы вышли","ar":"تم الخروج"},
+  deviceLogin:{"zh-CN":"用设备码登录","en":"Sign in with a device code","ja":"デバイスコードでログイン","ko":"기기 코드로 로그인","es":"Entrar con código de dispositivo","fr":"Connexion par code d'appareil","de":"Mit Gerätecode anmelden","pt":"Entrar com código do dispositivo","ru":"Вход по коду устройства","ar":"الدخول برمز الجهاز"},
+  deviceHint:{"zh-CN":"在 GitHub 页面输入这个代码并批准，商店会自动登录：","en":"Enter this code on GitHub and approve; the store signs in automatically:","ja":"GitHubでこのコードを入力して承認すると自動ログインします：","ko":"GitHub에서 이 코드를 입력하고 승인하면 자동 로그인됩니다:","es":"Introduce este código en GitHub y aprueba; entrarás automáticamente:","fr":"Entrez ce code sur GitHub et approuvez ; connexion automatique :","de":"Diesen Code auf GitHub eingeben und bestätigen; Anmeldung erfolgt automatisch:","pt":"Digite este código no GitHub e aprove; o login é automático:","ru":"Введите этот код на GitHub и подтвердите — вход выполнится сам:","ar":"أدخل هذا الرمز على GitHub ووافق؛ سيتم الدخول تلقائيًا:"},
+  starBtn:{"zh-CN":"☆ 收藏","en":"☆ Star","ja":"☆ スター","ko":"☆ 즐겨찾기","es":"☆ Favorito","fr":"☆ Favori","de":"☆ Stern","pt":"☆ Favoritar","ru":"☆ В звёзды","ar":"☆ المفضلة"},
+  starredBtn:{"zh-CN":"★ 已收藏","en":"★ Starred","ja":"★ スター済み","ko":"★ 즐겨찾기됨","es":"★ Favorito","fr":"★ Favori","de":"★ Markiert","pt":"★ Favoritado","ru":"★ В звёздах","ar":"★ في المفضلة"},
+  needLogin:{"zh-CN":"先登录 GitHub 账号","en":"Sign in to GitHub first","ja":"まずGitHubにログイン","ko":"먼저 GitHub에 로그인하세요","es":"Primero inicia sesión en GitHub","fr":"Connectez-vous d'abord à GitHub","de":"Bitte zuerst bei GitHub anmelden","pt":"Entre no GitHub primeiro","ru":"Сначала войдите в GitHub","ar":"سجّل الدخول إلى GitHub أولًا"},
+  commentTranslated:{"zh-CN":"评论已自动翻译","en":"Comment auto-translated","ja":"コメント自動翻訳済み","ko":"댓글 자동 번역됨","es":"Comentario traducido automáticamente","fr":"Commentaire traduit automatiquement","de":"Kommentar automatisch übersetzt","pt":"Comentário traduzido automaticamente","ru":"Комментарий переведён автоматически","ar":"تمت ترجمة التعليق تلقائيًا"},
+  reviews:{"zh-CN":"评论","en":"Reviews","ja":"レビュー","ko":"리뷰","es":"Reseñas","fr":"Avis","de":"Bewertungen","pt":"Avaliações","ru":"Отзывы","ar":"التقييمات"},
+  writeReview:{"zh-CN":"写评论","en":"Write a review","ja":"レビューを書く","ko":"리뷰 쓰기","es":"Escribir reseña","fr":"Écrire un avis","de":"Bewertung schreiben","pt":"Escrever avaliação","ru":"Написать отзыв","ar":"اكتب تقييمًا"},
+  reviewPlaceholder:{"zh-CN":"用任何语言写都可以，别人看到时会自动翻译成他的语言…","en":"Write in any language — readers see it auto-translated into theirs…","ja":"どの言語でもOK。読む人の言語に自動翻訳されます…","ko":"어떤 언어로 써도 읽는 사람 언어로 자동 번역됩니다…","es":"Escribe en cualquier idioma: se traducirá automáticamente…","fr":"Écrivez dans n'importe quelle langue, traduction automatique…","de":"In jeder Sprache schreiben — wird automatisch übersetzt…","pt":"Escreva em qualquer idioma, tradução automática…","ru":"Пишите на любом языке — переведётся автоматически…","ar":"اكتب بأي لغة وستُترجم تلقائيًا للقارئ…"},
+  postReview:{"zh-CN":"发表评论","en":"Post review","ja":"投稿","ko":"게시","es":"Publicar","fr":"Publier","de":"Veröffentlichen","pt":"Publicar","ru":"Опубликовать","ar":"نشر"},
+  loginToReview:{"zh-CN":"登录 GitHub 后就能评论","en":"Sign in with GitHub to review","ja":"GitHubにログインしてレビュー","ko":"GitHub 로그인 후 리뷰","es":"Inicia sesión para reseñar","fr":"Connectez-vous pour commenter","de":"Mit GitHub anmelden zum Bewerten","pt":"Entre com GitHub para avaliar","ru":"Войдите через GitHub, чтобы оценить","ar":"سجّل الدخول عبر GitHub للتعليق"},
+  noReviews:{"zh-CN":"还没有评论，来写第一条","en":"No reviews yet — write the first","ja":"レビューはまだありません","ko":"아직 리뷰가 없습니다","es":"Aún no hay reseñas","fr":"Aucun avis pour le moment","de":"Noch keine Bewertungen","pt":"Ainda sem avaliações","ru":"Отзывов пока нет","ar":"لا تقييمات بعد"},
+  reviewsNote:{"zh-CN":"所有应用都能评论；评论不管什么语言，都会自动翻译成你选择的语言。评论公开保存在商店仓库的 Issues 里，以你的 GitHub 账号发表。","en":"Every app can be reviewed; comments in any language auto-translate into your language. Reviews are public in the store repo's Issues, posted as your GitHub account.","ja":"全アプリにレビュー可能。どの言語のコメントもあなたの言語に自動翻訳されます。レビューはストアリポジトリのIssuesに公開されます。","ko":"모든 앱에 리뷰 가능. 어떤 언어든 선택한 언어로 자동 번역됩니다. 리뷰는 스토어 저장소 Issues에 공개됩니다.","es":"Todas las apps admiten reseñas; todo comentario se traduce a tu idioma. Las reseñas son públicas en los Issues del repo de la tienda.","fr":"Toutes les applis sont commentables ; tout commentaire est traduit dans votre langue. Avis publics dans les Issues du dépôt de la boutique.","de":"Jede App ist bewertbar; Kommentare werden in deine Sprache übersetzt. Bewertungen sind öffentlich in den Issues des Store-Repos.","pt":"Todos os apps aceitam avaliações; comentários são traduzidos para o seu idioma. Avaliações públicas nas Issues do repo da loja.","ru":"Оценивать можно все приложения; комментарии переводятся на ваш язык. Отзывы публичны в Issues репозитория магазина.","ar":"كل التطبيقات قابلة للتعليق؛ تُترجم التعليقات تلقائيًا إلى لغتك. التقييمات علنية في Issues مستودع المتجر."},
+  reviewPosted:{"zh-CN":"评论已发表","en":"Review posted","ja":"レビューを投稿しました","ko":"리뷰가 게시됐습니다","es":"Reseña publicada","fr":"Avis publié","de":"Bewertung veröffentlicht","pt":"Avaliação publicada","ru":"Отзыв опубликован","ar":"تم نشر التقييم"},
+  reviewFailed:{"zh-CN":"发表失败（可能离线或限流），稍后再试","en":"Posting failed (offline/rate-limited), retry later","ja":"投稿失敗、後で再試行","ko":"게시 실패, 나중에 다시 시도","es":"Error al publicar, reintenta luego","fr":"Échec de publication, réessayez","de":"Veröffentlichen fehlgeschlagen, später erneut","pt":"Falha ao publicar, tente depois","ru":"Не удалось опубликовать, повторите позже","ar":"فشل النشر، حاول لاحقًا"},
+  reviewsCount:{"zh-CN":"条评论","en":"reviews","ja":"件のレビュー","ko":"개 리뷰","es":"reseñas","fr":"avis","de":"Bewertungen","pt":"avaliações","ru":"отзывов","ar":"تقييم"},
   pinnedNote:{"zh-CN":"置顶 · 以后上传的软件都会更新到这里","en":"Pinned · every app we ship lands here","ja":"固定 · 新作はここに追加","ko":"고정 · 새 앱은 여기에 추가","es":"Fijado · cada app nueva llega aquí","fr":"Épinglé · chaque nouveauté arrive ici","de":"Angeheftet · jede neue App landet hier","pt":"Fixado · cada app novo chega aqui","ru":"Закреплено · каждое новое приложение — сюда","ar":"مثبّت · كل تطبيق جديد يصل هنا"}
 };
 let lang = localStorage.getItem("gas-lang") || "zh-CN";
@@ -384,6 +466,213 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("sh
 function detectOS(){ const p=(navigator.platform+" "+navigator.userAgent).toLowerCase();
   return p.includes("win")?"windows":(p.includes("mac")?"macos":"linux"); }
 
+/* ---------- GitHub account login ----------
+   Desktop: token lives in the local store process (auth.json on this
+   computer); page API calls go through /api/gh-proxy so the token
+   never reaches page JS. Web: token pasted here is kept in this
+   browser's localStorage and sent only to api.github.com.
+   Never a password. */
+let authUser = null, deviceAvailable = false;
+let tokenCreateUrl = "https://github.com/settings/tokens/new?scopes=read:user,public_repo&description=GitHub%20Software%20Store";
+const GH_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>';
+async function authPost(path, body){
+  const r = await fetch(path, {method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(body || {})});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || r.status);
+  return d;
+}
+async function loadAuth(){
+  try {
+    if (DESKTOP){
+      const d = await authPost("/api/auth/status");
+      authUser = d.user || null;
+      deviceAvailable = !!d.device_available;
+      if (d.token_create_url) tokenCreateUrl = d.token_create_url;
+    } else {
+      authUser = JSON.parse(localStorage.getItem("gas-gh-user") || "null");
+    }
+  } catch(e){ authUser = null; }
+  renderSide();
+}
+function renderAccount(){
+  const box = $("#account"); if (!box) return;
+  if (authUser){
+    box.innerHTML = `<div class="acct">
+      <img src="${esc(authUser.avatar_url)}${(authUser.avatar_url||"").startsWith("http") ? ((authUser.avatar_url).includes("?") ? "&" : "?") + "s=68" : ""}" alt="">
+      <div><b>${esc(authUser.name || authUser.login)}</b>
+      <span>@${esc(authUser.login)}</span></div></div>
+      <button class="sidebtn" id="logoutBtn">${esc(extra("logout"))}</button>`;
+    $("#logoutBtn").onclick = logoutGithub;
+  } else {
+    box.innerHTML = `<button class="loginbtn" id="loginBtn">${GH_ICON}${esc(extra("loginGithub"))}</button>`;
+    $("#loginBtn").onclick = openLogin;
+  }
+}
+function openLogin(){
+  const m = $("#loginModal"), sh = $("#loginSheet");
+  sh.innerHTML = `<h2>${esc(extra("loginTitle"))}</h2>
+    <p>${esc(extra("loginWhy"))}</p>
+    <div class="step">${esc(extra("loginStep1"))}</div>
+    <div class="rowbtns"><a class="get big" style="text-decoration:none"
+      href="${esc(tokenCreateUrl)}" target="_blank" rel="noopener">${esc(extra("createToken"))}</a>
+      ${DESKTOP && deviceAvailable ? `<button class="ghost" id="deviceBtn">${esc(extra("deviceLogin"))}</button>` : ""}</div>
+    <div class="step">${esc(extra("loginStep2"))}</div>
+    <input type="password" id="tokenInput" autocomplete="off"
+      placeholder="${esc(extra("pasteToken"))}">
+    <div class="rowbtns">
+      <button class="get big" id="tokenLoginBtn">${esc(extra("loginBtn"))}</button>
+      <button class="ghost" id="loginCancel">${esc(extra("cancelBtn"))}</button>
+    </div><div id="deviceBox"></div>`;
+  m.classList.add("show");
+  $("#loginCancel").onclick = closeLogin;
+  m.onclick = e => { if (e.target === m) closeLogin(); };
+  $("#tokenLoginBtn").onclick = loginWithToken;
+  $("#tokenInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") loginWithToken(); });
+  const db = $("#deviceBtn");
+  if (db) db.onclick = startDeviceLogin;
+  setTimeout(() => { const i = $("#tokenInput"); if (i) i.focus(); }, 60);
+}
+function closeLogin(){ $("#loginModal").classList.remove("show"); }
+async function loginWithToken(){
+  const input = $("#tokenInput"), btn = $("#tokenLoginBtn");
+  const token = (input.value || "").trim();
+  if (!token){ input.focus(); return; }
+  btn.disabled = true; btn.textContent = extra("loggingIn");
+  try {
+    if (DESKTOP){
+      const d = await authPost("/api/auth/login-token", {token});
+      authUser = d.user;
+    } else {
+      const r = await fetch(API + "/user", {headers:{
+        Accept:"application/vnd.github+json",
+        Authorization:"Bearer " + token}});
+      if (!r.ok) throw new Error(r.status);
+      const u = await r.json();
+      authUser = {login:u.login, name:u.name || "",
+        avatar_url:u.avatar_url, html_url:u.html_url};
+      localStorage.setItem("gas-gh-token", token);
+      localStorage.setItem("gas-gh-user", JSON.stringify(authUser));
+    }
+    input.value = "";
+    closeLogin();
+    if (detailOpen && detailReopen) detailReopen(); else render();
+    toast(extra("loginOk") + " · @" + authUser.login);
+  } catch(e){
+    btn.disabled = false; btn.textContent = extra("loginBtn");
+    toast(extra("loginFailed"));
+  }
+}
+async function startDeviceLogin(){
+  const box = $("#deviceBox");
+  try {
+    const d = await authPost("/api/auth/device-start");
+    box.innerHTML = `<p>${esc(extra("deviceHint"))}</p>
+      <div class="code">${esc(d.user_code)}</div>
+      <div class="rowbtns"><a class="get big" style="text-decoration:none"
+        href="${esc(d.verification_uri)}" target="_blank" rel="noopener">github.com/login/device</a></div>`;
+    const deadline = Date.now() + (d.expires_in || 900) * 1000;
+    let interval = (d.interval || 5) * 1000;
+    const poll = async () => {
+      if (Date.now() > deadline || !$("#loginModal").classList.contains("show")) return;
+      try {
+        const r = await authPost("/api/auth/device-poll",
+                                 {device_code: d.device_code});
+        if (r.state === "done"){
+          authUser = r.user; closeLogin();
+          if (detailOpen && detailReopen) detailReopen(); else render();
+          toast(extra("loginOk") + " · @" + authUser.login); return;
+        }
+        if (r.state === "expired" || r.state === "denied" || r.state === "error"){
+          toast(extra("loginFailed")); return;
+        }
+        interval = Math.max(interval, (r.interval || 5) * 1000);
+      } catch(e){}
+      setTimeout(poll, interval);
+    };
+    setTimeout(poll, interval);
+  } catch(e){ toast(extra("loginFailed")); }
+}
+async function logoutGithub(){
+  try { if (DESKTOP) await authPost("/api/auth/logout"); } catch(e){}
+  localStorage.removeItem("gas-gh-token");
+  localStorage.removeItem("gas-gh-user");
+  authUser = null;
+  if (view.kind === "starred" || view.kind === "myrepos")
+    view = {kind:"discover"};
+  render(); toast(extra("loggedOut"));
+}
+async function myRepoList(kind){
+  if (DESKTOP){
+    const d = await authPost(kind === "starred" ? "/api/auth/starred"
+                                                : "/api/auth/my-repos");
+    return d.repos || [];
+  }
+  const token = localStorage.getItem("gas-gh-token") || "";
+  const path = kind === "starred"
+    ? "/user/starred?per_page=100&sort=updated"
+    : "/user/repos?per_page=100&sort=updated&type=owner";
+  const r = await fetch(API + path, {headers:{
+    Accept:"application/vnd.github+json",
+    Authorization:"Bearer " + token}});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+function pageMine(kind){
+  return `<h1>${esc(extra(kind === "starred" ? "myStarred" : "myRepos"))}</h1>
+    <p class="lede">@${esc(authUser ? authUser.login : "")}</p>
+    <section><div id="mineList"><p class="note">${esc(ui().loading)}</p></div></section>
+    ${footer()}`;
+}
+async function loadMine(kind){
+  const box = $("#mineList"); if (!box) return;
+  try {
+    const repos = await myRepoList(kind);
+    box.innerHTML = repos.length
+      ? repos.map((r, i) => repoRow(r, i + 1)).join("")
+      : `<p class="note">${esc(ui().empty)}</p>`;
+    bindRows(box);
+    translateOnline(repos);
+  } catch(e){ box.innerHTML = apiError(e); }
+}
+async function starAction(full, action){
+  if (DESKTOP){
+    return authPost("/api/auth/star", {repo: full, action});
+  }
+  const token = localStorage.getItem("gas-gh-token") || "";
+  const r = await fetch(`${API}/user/starred/${full}`, {
+    method: action === "check" ? "GET" : action === "star" ? "PUT" : "DELETE",
+    headers:{Accept:"application/vnd.github+json",
+             Authorization:"Bearer " + token}});
+  if (action === "check") return {starred: r.status === 204};
+  if (!r.ok && r.status !== 204) throw new Error(r.status);
+  return {starred: action === "star"};
+}
+async function bindStarBtn(full){
+  const btn = $("#starBtn"); if (!btn) return;
+  if (!authUser){
+    btn.onclick = openLogin;
+    return;
+  }
+  try {
+    const d = await starAction(full, "check");
+    btn.textContent = extra(d.starred ? "starredBtn" : "starBtn");
+    btn.dataset.starred = d.starred ? "1" : "";
+  } catch(e){}
+  btn.onclick = async () => {
+    const now = btn.dataset.starred === "1";
+    btn.disabled = true;
+    try {
+      const d = await starAction(full, now ? "unstar" : "star");
+      btn.dataset.starred = d.starred ? "1" : "";
+      btn.textContent = extra(d.starred ? "starredBtn" : "starBtn");
+    } catch(e){ toast(extra("loginFailed")); }
+    btn.disabled = false;
+  };
+}
+
 /* ---------- sidebar ---------- */
 const ICONS = {
   discover:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>',
@@ -407,6 +696,8 @@ function renderSide(){
     item("discover","",""+extra("discover"),ICONS.discover) +
     item("charts","",""+clean(u.charts),ICONS.charts) +
     `<button class="nav ${view.kind==="updates"?"on":""}" data-nav="updates" data-key="">${ICONS.updates}${esc(extra("updates"))}${updateCount()?`<span class="badge">${updateCount()}</span>`:""}</button>` +
+    (authUser ? item("starred","",extra("myStarred"),ICONS.cat) +
+                item("myrepos","",extra("myRepos"),ICONS.cat) : "") +
     `<div class="sidehead">${esc(extra("ours"))}</div>` +
     ["security","ai","productivity","system"].map(c =>
       item("cat",c,u[c],ICONS.cat)).join("");
@@ -417,6 +708,7 @@ function renderSide(){
     `<option value="${l}" ${l===lang?"selected":""}>${LANG_NAMES[l]||l}</option>`).join("");
   sel.onchange = () => { lang = sel.value; localStorage.setItem("gas-lang", lang); render(); };
   $("#sidefoot").textContent = u.footer;
+  renderAccount();
 }
 
 
@@ -719,6 +1011,8 @@ function render(){
     : view.kind === "updates" ? pageUpdates()
     : view.kind === "charts" ? pageCharts()
     : view.kind === "search" ? pageSearch()
+    : view.kind === "starred" ? pageMine("starred")
+    : view.kind === "myrepos" ? pageMine("myrepos")
     : pageDiscover());
   $("#main").scrollTop = 0;
   bindStoreBanner(page);
@@ -730,13 +1024,22 @@ function render(){
     const ua = $("#updateAll"); if (ua) ua.onclick = () => updateAllApps(ua);
     if (!appChecked) checkAppUpdates(false, false);
   }
+  if (view.kind === "starred" || view.kind === "myrepos")
+    loadMine(view.kind);
   if (view.kind === "charts") loadChart(1, false);
   if (view.kind === "search") loadSearch(1, false);
 }
 
 /* ---------- GitHub API ---------- */
 async function gh(url){
-  const r = await fetch(url, {headers:{Accept:"application/vnd.github+json"}});
+  if (DESKTOP && authUser){
+    const d = await authPost("/api/gh-proxy", {url});
+    return d.data;
+  }
+  const headers = {Accept:"application/vnd.github+json"};
+  const token = DESKTOP ? "" : (localStorage.getItem("gas-gh-token") || "");
+  if (token) headers.Authorization = "Bearer " + token;
+  const r = await fetch(url, {headers});
   if (!r.ok) throw new Error(r.status);
   return r.json();
 }
@@ -839,14 +1142,18 @@ function openPinned(id){
       <p class="lede">${esc(tagline(a))}</p>
       <div class="dactions">${appButtons(a.id, appStatus(a.id))}
       <a class="ghost" href="${esc(a.repo)}" target="_blank" rel="noopener">${esc(u.repo)}</a>
-      <a class="ghost" href="${esc(a.releases)}" target="_blank" rel="noopener">${esc(u.releases)}</a></div>
+      <a class="ghost" href="${esc(a.releases)}" target="_blank" rel="noopener">${esc(u.releases)}</a>
+      <button class="ghost" id="starBtn">${esc(extra("starBtn"))}</button></div>
     </div></div>`,
     `<section><p class="desc">${esc(appDesc(a))}</p></section>
      <section><div class="sec-head"><h2>${esc(u.features)}</h2></div>
        <ul class="feats">${appFeat(a).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>
      ${safetyPanel(pinnedSafety(a.id))}
      ${infoGrid([[extra("ours"), u[a.cat]],[u.license,"MIT"],[u.lang,"10"],[u.pinnedBadge, extra("ours")]])}
+     ${commentsSection(full)}
      ${codeSection(full)}`);
+  bindStarBtn(full);
+  loadComments(full);
   loadCode(full, "");
 }
 async function openRepo(full){
@@ -868,13 +1175,15 @@ async function openRepo(full){
           (r.description && !alreadyIn(r.description))) ? `<p class="trnote">${esc(extra("autoTranslated"))} · <button id="trToggle">${esc(extra("showOriginal"))}</button></p>` : ""}
        <div class="dactions">${repoButtons(full)}
        <a class="ghost" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(u.repo)}</a>
-       <a class="ghost" href="${esc(r.html_url)}/releases" target="_blank" rel="noopener">${esc(u.releases)}</a></div>
+       <a class="ghost" href="${esc(r.html_url)}/releases" target="_blank" rel="noopener">${esc(u.releases)}</a>
+       <button class="ghost" id="starBtn">${esc(extra("starBtn"))}</button></div>
        </div></div>`,
       `${safetyPanel(audit)}
        ${infoGrid([[u.stars, fmt(r.stargazers_count)],[u.forks, fmt(r.forks_count)],
         [u.language, r.language||""],[u.license, (r.license||{}).spdx_id||""],
         [u.updated, (r.updated_at||"").slice(0,10)]])}
-       ${codeSection(full)}`);
+       ${commentsSection(full)}
+     ${codeSection(full)}`);
     const tg = $("#trToggle");
     if (tg){ let showingOrig = false;
       tg.onclick = () => { showingOrig = !showingOrig;
@@ -887,9 +1196,189 @@ async function openRepo(full){
           nameEl.textContent = showingOrig ? (ONLINE_NAME[full] || full)
                                            : nameFor(full); }
         tg.textContent = extra(showingOrig ? "showTranslated" : "showOriginal"); }; }
+    bindStarBtn(full);
+    loadComments(full);
     translateOnline([r]);
     loadCode(full, "");
   } catch(e){ detailShell(apiError(e), ""); }
+}
+
+
+/* ---------- app comments / reviews (all apps, auto-translated) ----------
+   Storage: one issue per app in the store repo ("[评论] owner/repo"),
+   issue comments are the reviews — public, global, no own server, and
+   nothing is posted to the reviewed app's repo. Reading needs no login;
+   posting uses the user's GitHub login. A star rating rides as the
+   first line. Whatever language a comment is in, it is shown translated
+   into the current UI language (batched, cached, original one tap away). */
+const REVIEW_REPO = STORE_REPO;
+let reviewRating = 5;
+function starsText(n){ return "★".repeat(n) + "☆".repeat(5 - n); }
+function commentsSection(full){
+  return `<section><div class="sec-head"><h2>${esc(extra("reviews"))}</h2>
+    <span class="hint" id="reviewHint"></span></div>
+    <div id="reviewBox"><p class="note">${esc(ui().loading)}</p></div>
+    <div class="rform" id="reviewForm"></div>
+    <p class="safenote">${esc(extra("reviewsNote"))}</p></section>`;
+}
+async function ghWrite(url, body){
+  if (DESKTOP){
+    const d = await authPost("/api/gh-proxy", {url, method:"POST", body});
+    return d.data;
+  }
+  const token = localStorage.getItem("gas-gh-token") || "";
+  const r = await fetch(url, {method:"POST", headers:{
+    Accept:"application/vnd.github+json",
+    "Content-Type":"application/json",
+    Authorization:"Bearer " + token},
+    body: JSON.stringify(body)});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function findReviewIssue(full){
+  const title = "[评论] " + full;
+  for (let page = 1; page <= 3; page++){
+    const items = await gh(`${API}/repos/${REVIEW_REPO}/issues?state=all&per_page=100&page=${page}`);
+    if (!Array.isArray(items) || !items.length) return null;
+    const hit = items.find(i => i.title === title && !i.pull_request);
+    if (hit) return hit;
+    if (items.length < 100) return null;
+  }
+  return null;
+}
+function parseReview(item){
+  let body = (item.body || "").trim(), rating = 0;
+  const m = body.match(/^([★☆]{5})\s*\n+/);
+  if (m){ rating = (m[1].match(/★/g) || []).length;
+          body = body.slice(m[0].length).trim(); }
+  return {author:(item.user || {}).login || "",
+          avatar:(item.user || {}).avatar_url || "",
+          rating, body, date:(item.created_at || "").slice(0, 10)};
+}
+async function translateReviews(reviews){
+  const forLang = lang;
+  const todo = [...new Set(reviews.map(r => r.body.replace(/\n/g, " "))
+    .filter(t => t && !alreadyIn(t) && !trCache[forLang + "\n" + t]))];
+  // group by script: one auto-detected source language per request,
+  // so mixed-language comments must not share a batch
+  const scriptOf = t => /[぀-ヿ]/.test(t) ? "kana"
+    : /[가-힯]/.test(t) ? "hangul" : /[Ѐ-ӿ]/.test(t) ? "cyrillic"
+    : /[؀-ۿ]/.test(t) ? "arabic" : /[一-鿿]/.test(t) ? "cjk" : "latin";
+  todo.sort((a, b) => scriptOf(a).localeCompare(scriptOf(b)));
+  const chunks = []; let chunk = [], size = 0;
+  for (const t of todo){
+    if (chunk.length && (chunk.length >= 15 || size + t.length > 3500
+        || scriptOf(chunk[0]) !== scriptOf(t))){
+      chunks.push(chunk); chunk = []; size = 0; }
+    chunk.push(t); size += t.length;
+  }
+  if (chunk.length) chunks.push(chunk);
+  for (const c of chunks){
+    let outs;
+    try { outs = await trBatch(c); }
+    catch(e){ outs = [];
+      for (const t of c){ try { outs.push(await trOne(t)); }
+                          catch(e2){ outs.push(t); } } }
+    c.forEach((t, i) => { if (outs[i] && outs[i] !== t)
+      trCache[forLang + "\n" + t] = outs[i]; });
+  }
+  if (todo.length) saveTrCache();
+  return reviews.map(r => {
+    const flat = r.body.replace(/\n/g, " ");
+    return trCache[forLang + "\n" + flat] || r.body;
+  });
+}
+function renderReviewForm(full){
+  const box = $("#reviewForm"); if (!box) return;
+  if (!authUser){
+    box.innerHTML = `<button class="get big" id="reviewLoginBtn">${esc(extra("loginToReview"))}</button>`;
+    $("#reviewLoginBtn").onclick = openLogin;
+    return;
+  }
+  reviewRating = 5;
+  box.innerHTML = `<div class="star-pick" id="starPick">${[1,2,3,4,5].map(n =>
+      `<button data-star="${n}" class="${n <= reviewRating ? "on" : ""}">★</button>`).join("")}
+    </div>
+    <textarea id="reviewText" maxlength="2000"
+      placeholder="${esc(extra("reviewPlaceholder"))}"></textarea>
+    <div class="rrow"><button class="get big" id="postReviewBtn">${esc(extra("postReview"))}</button>
+    <span class="hint">@${esc(authUser.login)}</span></div>`;
+  box.querySelectorAll("[data-star]").forEach(b => b.onclick = () => {
+    reviewRating = Number(b.dataset.star);
+    box.querySelectorAll("[data-star]").forEach(x =>
+      x.classList.toggle("on", Number(x.dataset.star) <= reviewRating));
+  });
+  $("#postReviewBtn").onclick = () => postComment(full);
+}
+async function loadComments(full){
+  const box = $("#reviewBox"); if (!box) return;
+  renderReviewForm(full);
+  try {
+    const issue = await findReviewIssue(full);
+    let reviews = [];
+    if (issue){
+      const items = await gh(`${API}/repos/${REVIEW_REPO}/issues/${issue.number}/comments?per_page=100`);
+      reviews = (Array.isArray(items) ? items : []).map(parseReview);
+    }
+    if (!$("#reviewBox")) return;
+    if (!reviews.length){
+      box.innerHTML = `<p class="note">${esc(extra("noReviews"))}</p>`;
+      return;
+    }
+    const rated = reviews.filter(r => r.rating);
+    const avg = rated.length
+      ? (rated.reduce((a, r) => a + r.rating, 0) / rated.length) : 0;
+    const hint = $("#reviewHint");
+    if (hint) hint.textContent = reviews.length + " " + extra("reviewsCount");
+    const shown = await translateReviews(reviews);
+    if (!$("#reviewBox")) return;
+    box.innerHTML =
+      (avg ? `<div class="rsummary"><span class="ravg">${avg.toFixed(1)}</span>
+        <span class="rstars">${starsText(Math.round(avg))}</span>
+        <span>${reviews.length} ${esc(extra("reviewsCount"))}</span></div>` : "") +
+      reviews.map((r, i) => `<div class="review">
+        <img src="${esc(r.avatar)}&s=72" alt="">
+        <div class="rbody"><div class="rhead"><b>@${esc(r.author)}</b>
+          ${r.rating ? `<span class="rstars">${starsText(r.rating)}</span>` : ""}
+          <span>${esc(r.date)}</span></div>
+        <div class="rtext" data-comment-body="${i}">${esc(shown[i])}</div>
+        ${shown[i] !== r.body ? `<div class="rtr">${esc(extra("commentTranslated"))} ·
+          <button data-comment-toggle="${i}">${esc(extra("showOriginal"))}</button></div>` : ""}
+        </div></div>`).join("");
+    box.querySelectorAll("[data-comment-toggle]").forEach(btn => {
+      let orig = false;
+      btn.onclick = () => { orig = !orig;
+        const i = Number(btn.dataset.commentToggle);
+        const el = box.querySelector(`[data-comment-body="${i}"]`);
+        if (el) el.textContent = orig ? reviews[i].body : shown[i];
+        btn.textContent = extra(orig ? "showTranslated" : "showOriginal");
+      };
+    });
+  } catch(e){ if ($("#reviewBox")) box.innerHTML = apiError(e); }
+}
+async function postComment(full){
+  const textEl = $("#reviewText"), btn = $("#postReviewBtn");
+  const text = (textEl.value || "").trim();
+  if (!text){ textEl.focus(); return; }
+  btn.disabled = true;
+  try {
+    let issue = await findReviewIssue(full);
+    if (!issue){
+      issue = await ghWrite(`${API}/repos/${REVIEW_REPO}/issues`, {
+        title: "[评论] " + full,
+        body: "软件商店评论区 · Store reviews for `" + full + "`\n\n" +
+          "每条评论是一条用户评价，商店界面会自动翻译成阅读者的语言。" +
+          "Comments here are app reviews; the store auto-translates " +
+          "them for readers."});
+    }
+    await ghWrite(
+      `${API}/repos/${REVIEW_REPO}/issues/${issue.number}/comments`,
+      {body: starsText(reviewRating) + "\n\n" + text});
+    textEl.value = "";
+    toast(extra("reviewPosted"));
+    await loadComments(full);
+  } catch(e){ toast(extra("reviewFailed")); }
+  if ($("#postReviewBtn")) $("#postReviewBtn").disabled = false;
 }
 
 /* ---------- download ---------- */
@@ -1150,6 +1639,7 @@ if (DESKTOP) setInterval(() => fetch("/__ping").catch(()=>{}), 4000);
 checkStoreUpdate(false);  // auto-check on open; offline never blocks
 checkAppUpdates(false, false);  // pinned apps too; cached 10 min
 loadLocalApps();
+loadAuth();  // restore GitHub login (sidebar + reviews)
 </script>
 </body>
 </html>

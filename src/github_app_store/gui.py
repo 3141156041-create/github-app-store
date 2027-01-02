@@ -1316,8 +1316,10 @@ class App:
             dest.mkdir(parents=True, exist_ok=True)
             out = dest / name
             headers = {"User-Agent": "github-app-store"}
-            if os.environ.get("GITHUB_TOKEN") and "api.github.com" in url:
-                headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+            from . import auth as _auth
+            _token = _auth.get_token()
+            if _token and "api.github.com" in url:
+                headers["Authorization"] = "Bearer " + _token
             req = urllib.request.Request(url, headers=headers)
             done = 0
             with urllib.request.urlopen(req, timeout=300) as resp, \

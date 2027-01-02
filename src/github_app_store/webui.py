@@ -15,13 +15,14 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import __version__, updates
+from . import __version__, auth, updates
 from .catalog_data import CATALOG
 from .store_html import HTML
 
@@ -181,6 +182,87 @@ def make_server(port=0):
                 if self.path == "/api/open-app":
                     return self._send_json(updates.open_app(app_id))
                 return self._send_json(updates.uninstall_app(app_id))
+            if self.path == "/api/auth/status":
+                return self._send_json(auth.status())
+            if self.path == "/api/auth/login-token":
+                try:
+                    user = auth.login_with_token(
+                        str(payload.get("token") or ""))
+                except Exception as exc:
+                    return self._send_json({"error": str(exc)}, 400)
+                return self._send_json({"ok": True, "user": user})
+            if self.path == "/api/auth/logout":
+                auth.clear_auth()
+                return self._send_json({"ok": True})
+            if self.path == "/api/auth/device-start":
+                try:
+                    flow = auth.start_device_flow()
+                except Exception as exc:
+                    return self._send_json({"error": str(exc)}, 400)
+                return self._send_json({"ok": True, **flow})
+            if self.path == "/api/auth/device-poll":
+                try:
+                    state, user, interval = auth.poll_device_flow(
+                        str(payload.get("device_code") or ""))
+                except Exception as exc:
+                    return self._send_json({"error": str(exc)}, 400)
+                return self._send_json({"state": state, "user": user,
+                                        "interval": interval})
+            if self.path in ("/api/auth/starred", "/api/auth/my-repos"):
+                try:
+                    repos = (auth.starred_repos()
+                             if self.path.endswith("starred")
+                             else auth.my_repos())
+                except Exception as exc:
+                    return self._send_json({"error": str(exc)}, 400)
+                return self._send_json({"repos": repos})
+            if self.path == "/api/auth/star":
+                repo = str(payload.get("repo") or "")
+                if not updates._REPO_RE.fullmatch(repo) or ".." in repo:
+                    return self._send_json({"error": "bad repo"}, 400)
+                action = str(payload.get("action") or "check")
+                try:
+                    if action == "check":
+                        return self._send_json(
+                            {"starred": auth.is_starred(repo)})
+                    auth.set_star(repo, star=(action == "star"))
+                    return self._send_json(
+                        {"ok": True, "starred": action == "star"})
+                except Exception as exc:
+                    return self._send_json({"error": str(exc)}, 400)
+            if self.path == "/api/gh-proxy":
+                # Page API calls go through here so the login token
+                # stays in this process and never reaches page JS.
+                url = str(payload.get("url") or "")
+                if not url.startswith("https://api.github.com/"):
+                    return self._send_json({"error": "bad url"}, 400)
+                # POST is for posting app comments as the logged-in
+                # user; only the store repo's issues may be written.
+                method = str(payload.get("method") or "GET").upper()
+                body = None
+                headers = auth.auth_headers()
+                if method == "POST":
+                    if not url.startswith(
+                            "https://api.github.com/repos/"
+                            "3141156041-create/github-app-store/issues"):
+                        return self._send_json({"error": "bad url"}, 400)
+                    body = json.dumps(payload.get("body") or {},
+                                      ensure_ascii=False).encode("utf-8")
+                    headers["Content-Type"] = "application/json"
+                elif method != "GET":
+                    return self._send_json({"error": "bad method"}, 400)
+                req = urllib.request.Request(
+                    url, data=body, headers=headers, method=method)
+                try:
+                    with urllib.request.urlopen(req, timeout=20) as resp:
+                        data = json.loads(
+                            resp.read().decode("utf-8", "replace"))
+                    return self._send_json({"ok": True, "data": data})
+                except urllib.error.HTTPError as exc:
+                    return self._send_json({"error": str(exc.code)},
+                                           exc.code)
+                except Exception as exc:
+                    return self._send_json({"error": str(exc)}, 502)
             if self.path == "/api/download-progress":
                 app_id = str(payload.get("id") or "")
                 return self._send_json(
@@ -279,7 +361,12 @@ def self_test():
                   "/api/open-app", "/api/local-apps", "openApp",
                   "/api/install-repo", "/api/install-downloaded",
                   "/api/uninstall-app", "installBtn", "uninstallApp",
-                  "safetyScore", "safetyBadge", "safetyPanel", "auditGate"):
+                  "safetyScore", "safetyBadge", "safetyPanel", "auditGate",
+                  "loginGithub", "openLogin", "authUser", "myStarred",
+                  "myRepos", "/api/auth/status", "/api/auth/login-token",
+                  "/api/auth/starred", "/api/gh-proxy", "starBtn",
+                  "commentsSection", "loadComments", "postComment",
+                  "translateReviews", "data-comment-body"):
         assert token in html, token
     srv = make_server()
     thread = threading.Thread(target=srv.serve_forever, daemon=True)

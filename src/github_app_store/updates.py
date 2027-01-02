@@ -34,7 +34,16 @@ _UA = {"User-Agent": "github-app-store",
 
 
 def _fetch_json(url, timeout=12):
-    req = urllib.request.Request(url, headers=_UA)
+    headers = dict(_UA)
+    if "api.github.com" in url:  # logged-in token raises the rate limit
+        try:
+            from . import auth
+            token = auth.get_token()
+        except Exception:
+            token = None
+        if token:
+            headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
