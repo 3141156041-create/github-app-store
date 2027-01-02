@@ -1,6 +1,6 @@
 ﻿; GitHub Software Store - Windows installer (NSIS / MUI2)
 ; Build in CI after PyInstaller creates dist/github-app-store.exe:
-;   makensis /DAPP_VERSION=0.10.9 /DAPP_EXE=<abs exe> \
+;   makensis /DAPP_VERSION=0.10.10 /DAPP_EXE=<abs exe> \
 ;            /DAPP_ICON=<abs icon.ico> /DLICENSE_FILE=<abs LICENSE> \
 ;            /DOUTPUT_FILE=<abs setup.exe> installer/github-app-store.nsi
 ;
@@ -11,7 +11,7 @@
 Unicode True
 
 !ifndef APP_VERSION
-  !define APP_VERSION "0.10.9"
+  !define APP_VERSION "0.10.10"
 !endif
 !ifndef APP_EXE
   !define APP_EXE "..\dist\github-app-store.exe"

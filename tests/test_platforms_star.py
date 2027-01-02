@@ -36,12 +36,17 @@ class TestPlatforms(unittest.TestCase):
         self.assertEqual(cli.main(["list", "--platform", "android"]), 0)
         self.assertEqual(cli.main(["list", "--platform", "apple"]), 0)
 
-    def test_page_platform_bar_and_star_pills(self):
+    def test_page_no_platform_bar_but_badges_and_star_pills(self):
         page = render_html(desktop=True)
-        for token in ("platBar", "platAndroid", "platApple", "platDesktop",
+        # platform filter bar removed (user: 没有意义); badges stay
+        for token in ("platBar", "platbar", "data-plat", "platformFilter",
+                      "platNote", "按系统分类"):
+            self.assertNotIn(token, page)
+        for token in ("platAndroid", "platApple", "platDesktop",
                       "安卓软件", "苹果软件", "电脑软件", "starPill",
                       "data-starbtn", "toggleStar", "starredSet",
-                      "点星", "已点星", "platQuery", "repoPlatforms"):
+                      "点星", "已点星", "platQuery", "repoPlatforms",
+                      'localStorage.removeItem("gas-platform")'):
             self.assertIn(token, page)
         # every row type carries a star pill
         self.assertIn('starPill(CATALOG.owner + "/" + a.id', HTML)

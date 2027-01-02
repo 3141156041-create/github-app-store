@@ -230,10 +230,6 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
   padding:6px 14px;font-size:13px;font-weight:600;color:var(--sub);background:var(--bg)}
 .starpill:hover{border-color:#f5a623;color:#f5a623}
 .starpill.on{color:#f5a623;border-color:#f5a623;background:rgba(245,166,35,.1)}
-.platbar{display:flex;gap:4px;background:var(--pill);border-radius:999px;
-  padding:4px;margin-top:20px;width:max-content;max-width:100%;flex-wrap:wrap}
-.platbar button{padding:6px 18px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--sub)}
-.platbar button.on{background:#5a5a5e;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
 .cattile{background:var(--card);border-radius:12px;padding:22px;text-align:left;min-height:118px}
 .cattile:hover{background:var(--hover)} .cattile b{font-size:19px;display:block}
@@ -322,14 +318,14 @@ pre.code{background:var(--card);border:1px solid var(--line);border-radius:12px;
 .lights i{transition:transform var(--dur-micro) var(--ease-spring)}
 .lights:hover i{transform:scale(1.18)}
 /* buttons: respond on press, settle with spring */
-.get,.tab,.platbar button,.starpill,.ghost,.loginbtn,.more,.back,.morebtn{
+.get,.tab,.starpill,.ghost,.loginbtn,.more,.back,.morebtn{
   transition:background var(--dur-micro) var(--ease),color var(--dur-micro) var(--ease),
   opacity var(--dur-micro) var(--ease),transform var(--dur-press) var(--ease-out),
   box-shadow var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease)}
-.get:active,.tab:active,.platbar button:active,.starpill:active,.ghost:active,.loginbtn:active{transform:scale(.93)}
+.get:active,.tab:active,.starpill:active,.ghost:active,.loginbtn:active{transform:scale(.93)}
 .get.armed{animation:pop .32s var(--ease-spring)}
 .get .ring{transition:--p .35s var(--ease-out)}
-.tab.on,.platbar button.on{animation:pop .28s var(--ease-spring)}
+.tab.on{animation:pop .28s var(--ease-spring)}
 .star-pick button{transition:transform var(--dur-micro) var(--ease-spring),color var(--dur-micro) var(--ease)}
 .star-pick button:hover{transform:scale(1.3) rotate(-8deg)}
 .star-pick button:active{transform:scale(.9)}
@@ -485,11 +481,9 @@ const EXTRA = {
   deviceHint:{"zh-CN":"在 GitHub 页面输入这个代码并批准，商店会自动登录：","en":"Enter this code on GitHub and approve; the store signs in automatically:","ja":"GitHubでこのコードを入力して承認すると自動ログインします：","ko":"GitHub에서 이 코드를 입력하고 승인하면 자동 로그인됩니다:","es":"Introduce este código en GitHub y aprueba; entrarás automáticamente:","fr":"Entrez ce code sur GitHub et approuvez ; connexion automatique :","de":"Diesen Code auf GitHub eingeben und bestätigen; Anmeldung erfolgt automatisch:","pt":"Digite este código no GitHub e aprove; o login é automático:","ru":"Введите этот код на GitHub и подтвердите — вход выполнится сам:","ar":"أدخل هذا الرمز على GitHub ووافق؛ سيتم الدخول تلقائيًا:"},
   starBtn:{"zh-CN":"☆ 点星","en":"☆ Star","ja":"☆ スター","ko":"☆ 즐겨찾기","es":"☆ Favorito","fr":"☆ Favori","de":"☆ Stern","pt":"☆ Favoritar","ru":"☆ В звёзды","ar":"☆ المفضلة"},
   starredBtn:{"zh-CN":"★ 已点星","en":"★ Starred","ja":"★ スター済み","ko":"★ 즐겨찾기됨","es":"★ Favorito","fr":"★ Favori","de":"★ Markiert","pt":"★ Favoritado","ru":"★ В звёздах","ar":"★ في المفضلة"},
-  platAll:{"zh-CN":"全部","en":"All","ja":"すべて","ko":"전체","es":"Todo","fr":"Tout","de":"Alle","pt":"Tudo","ru":"Все","ar":"الكل"},
   platAndroid:{"zh-CN":"安卓软件","en":"Android apps","ja":"Androidアプリ","ko":"안드로이드 앱","es":"Apps Android","fr":"Applis Android","de":"Android-Apps","pt":"Apps Android","ru":"Приложения Android","ar":"تطبيقات أندرويد"},
   platApple:{"zh-CN":"苹果软件","en":"Apple apps","ja":"Appleアプリ","ko":"Apple 앱","es":"Apps Apple","fr":"Applis Apple","de":"Apple-Apps","pt":"Apps Apple","ru":"Приложения Apple","ar":"تطبيقات Apple"},
   platDesktop:{"zh-CN":"电脑软件","en":"Computer apps","ja":"パソコンアプリ","ko":"컴퓨터 앱","es":"Apps de ordenador","fr":"Applis ordinateur","de":"Computer-Apps","pt":"Apps de computador","ru":"Программы для компьютера","ar":"تطبيقات الكمبيوتر"},
-  platNote:{"zh-CN":"按系统分类：安卓 / 苹果（iPhone·iPad·Mac）/ 电脑（Windows·Mac·Linux）","en":"By system: Android / Apple (iPhone·iPad·Mac) / Computer (Windows·Mac·Linux)","ja":"システム別：Android / Apple（iPhone・iPad・Mac）/ パソコン（Windows・Mac・Linux）","ko":"시스템별: 안드로이드 / Apple(iPhone·iPad·Mac) / 컴퓨터(Windows·Mac·Linux)","es":"Por sistema: Android / Apple (iPhone·iPad·Mac) / Ordenador (Windows·Mac·Linux)","fr":"Par système : Android / Apple (iPhone·iPad·Mac) / Ordinateur (Windows·Mac·Linux)","de":"Nach System: Android / Apple (iPhone·iPad·Mac) / Computer (Windows·Mac·Linux)","pt":"Por sistema: Android / Apple (iPhone·iPad·Mac) / Computador (Windows·Mac·Linux)","ru":"По системе: Android / Apple (iPhone·iPad·Mac) / Компьютер (Windows·Mac·Linux)","ar":"حسب النظام: أندرويد / Apple (iPhone·iPad·Mac) / الكمبيوتر (Windows·Mac·Linux)"},
   starTap:{"zh-CN":"点星","en":"Star","ja":"スター","ko":"별표","es":"Estrella","fr":"Étoile","de":"Stern","pt":"Estrela","ru":"Звезда","ar":"نجمة"},
   starDone:{"zh-CN":"已点星 ★","en":"Starred ★","ja":"スターしました ★","ko":"별표 완료 ★","es":"Estrella añadida ★","fr":"Étoile ajoutée ★","de":"Stern vergeben ★","pt":"Estrela adicionada ★","ru":"Звезда поставлена ★","ar":"تمت إضافة النجمة ★"},
   unstarDone:{"zh-CN":"已取消点星","en":"Star removed","ja":"スターを取り消しました","ko":"별표 취소됨","es":"Estrella quitada","fr":"Étoile retirée","de":"Stern entfernt","pt":"Estrela removida","ru":"Звезда убрана","ar":"أُزيلت النجمة"},
@@ -558,7 +552,7 @@ if (!CATALOG.langs.includes(lang)) lang = "zh-CN";
 let view = {kind:"discover"};
 let detailOpen = false;
 let chartId = "top", searchState = null;
-let platformFilter = localStorage.getItem("gas-platform") || "all";
+localStorage.removeItem("gas-platform");
 let starredSet = null;  // full_names the signed-in user starred (null=unknown)
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1043,7 +1037,7 @@ async function bindStarBtn(full){
   btn.onclick = () => toggleStar(full, btn);
 }
 
-/* ---------- platform categories + tap-to-star ----------
+/* ---------- platform badges + tap-to-star ----------
    Categories: android / apple (iPhone·iPad·Mac) / desktop
    (Windows·Mac·Linux). Pinned apps carry catalog `platforms`;
    online repos are classified from topics/name/description/language
@@ -1051,16 +1045,6 @@ async function bindStarBtn(full){
 const PLATFORMS = ["all","android","apple","desktop"];
 function platLabel(p){ return extra(p==="all"?"platAll":p==="android"?"platAndroid"
   :p==="apple"?"platApple":"platDesktop"); }
-function platBar(){
-  return `<div class="platbar" role="tablist">${PLATFORMS.map(p =>
-    `<button data-plat="${p}" class="${platformFilter===p?"on":""}">${esc(platLabel(p))}</button>`).join("")}</div>
-    <p class="trnote">${esc(extra("platNote"))}</p>`;
-}
-function bindPlatBar(scope){
-  scope.querySelectorAll("[data-plat]").forEach(b => b.onclick = () => {
-    platformFilter = b.dataset.plat;
-    localStorage.setItem("gas-platform", platformFilter); render(); });
-}
 function pinnedPlatforms(a){ return a.platforms || ["desktop"]; }
 function repoPlatforms(r){
   const hay = ((r.topics||[]).join(" ") + " " + (r.full_name||"") + " " +
@@ -1077,12 +1061,7 @@ function repoPlatforms(r){
 function platBadges(plats){
   return plats.map(p => `<span class="platbadge">${esc(platLabel(p))}</span>`).join("");
 }
-function platQuery(q){
-  if (platformFilter === "android") return q + " topic:android";
-  if (platformFilter === "apple") return q + " topic:ios";
-  if (platformFilter === "desktop") return q + " topic:desktop";
-  return q;
-}
+function platQuery(q){ return q; }
 function starPill(full, count){
   const on = starredSet && starredSet.has(full);
   const label = count == null ? (on ? "★ " + extra("starTap") : "☆ " + extra("starTap"))
@@ -1431,8 +1410,7 @@ const footer = () => `<footer>${esc(ui().footer)}</footer>`;
 function pageDiscover(){
   const u = ui();
   const cats = ["security","ai","productivity","system"];
-  const ours = CATALOG.apps.filter(a => platformFilter === "all"
-    || pinnedPlatforms(a).includes(platformFilter));
+  const ours = CATALOG.apps;
   const tiles = CATALOG.apps.slice(0,6).map(a => iconHTML(a)).join("");
   const aiIcons = CATALOG.apps.filter(a => a.cat === "ai").slice(0,3).map(a => iconHTML(a)).join("");
   return `<div class="hero">
@@ -1449,7 +1427,6 @@ function pageDiscover(){
         <h3>${esc(extra("tipsTitle"))}</h3><p>${esc(extra("tipsSub"))}</p></div>
         <div class="eicons">${CATALOG.apps.slice(6,9).map(a => iconHTML(a)).join("")}</div></button>
     </div>
-    ${platBar()}
     <section><div class="sec-head"><h2>${esc(extra("ours"))}</h2>
       <span class="hint">${esc(extra("pinnedNote"))}</span></div>
       <div class="grid">${ours.length ? ours.map(pinnedRow).join("")
@@ -1467,7 +1444,6 @@ function pageCat(cat){
 function pageCharts(){
   const u = ui();
   return `<h1>${esc(clean(u.charts))}</h1><p class="lede">${esc(clean(u.explore))}</p>
-    ${platBar()}
     <div class="tabs">${CATALOG.charts.map(c =>
       `<button class="tab ${c.id===chartId?"on":""}" data-chart="${c.id}">${esc(clean(u["chart_"+c.id]||c.id))}</button>`).join("")}</div>
     <section><div id="chartList"><p class="note">${esc(u.loading)}</p></div>
@@ -1487,7 +1463,6 @@ function pageSection(key){
   const cats = key === "dev" ? ["security","system"] : [key];
   const featured = CATALOG.apps.filter(a => cats.includes(a.cat)).slice(0,6);
   return `<h1>${esc(sectionTitle(key))}</h1><p class="lede">${esc(extra("categoriesSub"))}</p>
-    ${platBar()}
     ${featured.length ? `<section><div class="sec-head"><h2>${esc(extra("featuredIn"))}</h2></div>
       <div class="grid">${featured.map(pinnedRow).join("")}</div></section>` : ""}
     <section><div class="sec-head"><h2>${esc(extra("topApps"))}</h2>
@@ -1550,7 +1525,6 @@ function pageSearch(){
   const u = ui(), q = searchState.q.toLowerCase();
   const mine = CATALOG.apps.filter(a => [a.id, appName(a), tagline(a), appDesc(a)].join(" ").toLowerCase().includes(q));
   return `<h1>${esc(u.searchBtn)}</h1><p class="lede">“${esc(searchState.q)}” · ${esc(u.searchHint)}</p>
-    ${platBar()}
     ${mine.length ? `<section><div class="sec-head"><h2>${esc(extra("pinnedResults"))}</h2></div>
       <div class="grid">${mine.map(pinnedRow).join("")}</div></section>` : ""}
     <section><div class="sec-head"><h2>${esc(extra("onlineResults"))}</h2></div>
@@ -1575,7 +1549,6 @@ function render(){
   $("#main").scrollTop = 0;
   animatePage(false);
   bindStoreBanner(page);
-  bindPlatBar(page);
   bindRows(page);
   page.querySelectorAll("[data-chart]").forEach(b => b.onclick = () => {
     chartId = b.dataset.chart; view = {kind:"charts"}; render(); });
@@ -1641,7 +1614,7 @@ async function loadChart(page, append){
   chartPage = page;
   try {
     const d = await searchRepos(platQuery(chartQuery(chartId)), page);
-    const items = d.items.filter(r => platformFilter === "all" || repoPlatforms(r).includes(platformFilter));
+    const items = d.items;
     const html = items.map((r,i) => repoRow(r, (page-1)*30 + i + 1)).join("");
     if (append) box.insertAdjacentHTML("beforeend", html); else box.innerHTML = html || `<p class="note">${esc(ui().empty)}</p>`;
     bindRows(box);
@@ -1655,7 +1628,7 @@ async function loadSearch(page, append){
   const box = $("#searchList"); if (!box) return;
   try {
     const d = await searchRepos(platQuery(searchState.q), page);
-    const items = d.items.filter(r => platformFilter === "all" || repoPlatforms(r).includes(platformFilter));
+    const items = d.items;
     const html = items.map(r => repoRow(r)).join("");
     if (append) box.insertAdjacentHTML("beforeend", html); else box.innerHTML = html || `<p class="note">${esc(ui().empty)}</p>`;
     bindRows(box);
