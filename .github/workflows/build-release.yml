@@ -1,4 +1,4 @@
-name: Build downloadable binaries
+name: Build and release
 on:
   push:
     tags: ["v*"]
@@ -12,7 +12,7 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            artifact: github-app-store-windows.exe
+            artifact: github-app-store-windows-setup.exe
           - os: macos-latest
             artifact: github-app-store-macos
           - os: ubuntu-latest
@@ -23,7 +23,40 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyinstaller
+      - run: pip install pyinstaller pillow
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Building version $version"
+      - name: Generate app icon (assets/icon.png + icon.ico)
+        shell: bash
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageDraw
+          # Rasterise the brand mark from assets/icon.svg (dark rounded square,
+          # four tiles, bottom-right blue) since only the SVG is committed.
+          S = 1024
+          img = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+          d = ImageDraw.Draw(img)
+          d.rounded_rectangle([0, 0, S - 1, S - 1], radius=230, fill=(31, 39, 51, 255))
+          tile, gap, x0, y0 = 170, 70, 307, 307
+          for row in range(2):
+              for col in range(2):
+                  x = x0 + col * (tile + gap)
+                  y = y0 + row * (tile + gap)
+                  color = (90, 140, 245, 255) if (row, col) == (1, 1) else (255, 255, 255, 255)
+                  d.rounded_rectangle([x, y, x + tile, y + tile], radius=42, fill=color)
+          img.save('assets/icon.png')
+          img.save('assets/icon.ico', sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+          print('wrote assets/icon.png and assets/icon.ico')
+          PY
       - name: Build protected payload
         shell: bash
         run: |
@@ -33,15 +66,52 @@ jobs:
         shell: bash
         run: |
           sep=":"; [ "$RUNNER_OS" = "Windows" ] && sep=";"
+          icon=""; [ "$RUNNER_OS" = "Windows" ] && icon="--icon assets/icon.ico"
           args=()
           while IFS= read -r m; do [ -n "$m" ] && args+=(--hidden-import "$m"); done < build/protected/hidden_imports.txt
-          pyinstaller --onefile --windowed --name github-app-store --paths src --exclude-module github_app_store --add-data "build/protected/payload.bin${sep}protected" --add-data "build/protected/manifest.json${sep}protected" "${args[@]}" pack_entry.py
+          pyinstaller --onefile --windowed $icon --name github-app-store --paths src --exclude-module github_app_store --add-data "build/protected/payload.bin${sep}protected" --add-data "build/protected/manifest.json${sep}protected" "${args[@]}" pack_entry.py
           ls dist
+      - name: Self-test packaged binary
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then bin="dist/github-app-store.exe";
+          elif [ -d dist/github-app-store.app ]; then bin="dist/github-app-store.app/Contents/MacOS/github-app-store";
+          else bin="dist/github-app-store"; fi
+          echo "Running $bin --self-test"
+          "$bin" --self-test
+      - name: Build Windows installer (NSIS setup)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install nsis -y --no-progress
+          python tools/make_installer_bitmap.py
+          $root = (Get-Location).Path
+          $makensis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          & $makensis "/DVERSION=${{ steps.version.outputs.version }}" "/DAPP_EXE=$root\dist\github-app-store.exe" "/DOUTFILE=$root\github-app-store-windows-setup.exe" "/DAPP_ICON=$root\assets\icon.ico" "/DWELCOME_BITMAP=$root\installer\welcome.bmp" "/DHEADER_BITMAP=$root\installer\header.bmp" installer\github-app-store.nsi
+          if ($LASTEXITCODE -ne 0) { throw "makensis failed with $LASTEXITCODE" }
+          $setup = Get-Item github-app-store-windows-setup.exe
+          if ($setup.Length -le 0) { throw 'setup exe is empty' }
+          Write-Host "setup: $($setup.Name) $($setup.Length) bytes"
+      - name: Verify Windows setup (silent install + self-test)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dir = "$env:RUNNER_TEMP\github-app-store-install"
+          $p = Start-Process -FilePath .\github-app-store-windows-setup.exe -ArgumentList '/S', "/D=$dir" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "silent install failed with $($p.ExitCode)" }
+          $exe = Join-Path $dir 'github-app-store.exe'
+          if (-not (Test-Path $exe)) { throw "installed exe missing: $exe" }
+          if (-not (Test-Path (Join-Path $dir 'Uninstall.exe'))) { throw 'uninstaller missing' }
+          $t = Start-Process -FilePath $exe -ArgumentList '--self-test' -Wait -PassThru
+          if ($t.ExitCode -ne 0) { throw "installed exe --self-test failed with $($t.ExitCode)" }
+          Write-Host 'setup verified: silent install, uninstaller present, installed exe self-test passed'
       - name: Rename artifact
         shell: bash
         run: |
           mkdir -p release
-          if [ -d dist/github-app-store.app ]; then
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cp github-app-store-windows-setup.exe release/
+          elif [ -d dist/github-app-store.app ]; then
             ditto -c -k --keepParent dist/github-app-store.app release/${{ matrix.artifact }}.zip
           else
             cp dist/github-app-store* release/${{ matrix.artifact }}
